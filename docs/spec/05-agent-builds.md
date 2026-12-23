@@ -82,7 +82,7 @@ sequenceDiagram
   D->>BC: start
   BC->>BC: gokt --yes --plain doctor
   BC->>BC: gokt --yes --plain build
-  BC->>BC: go build -o /out/agent ./gen/cmd/program
+  BC->>BC: GOWORK=off go build -o /out/agent ./gen/cmd/program
   BC-->>Ar: logs (build.log + agentbuild.log)
   alt exit != 0 or timeout
     Ar->>DB: agent_build Failed(first diagnostic line)

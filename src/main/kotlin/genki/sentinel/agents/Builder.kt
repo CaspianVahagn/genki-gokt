@@ -42,13 +42,14 @@ const val BUILD_LABEL = "genki.agentbuild"
 
 // gokt doctor only reports the toolchain; the first build downloads the JDK and the compiler jars into the cache volume.
 // The first build of a fresh consumer project completes its go.mod and go.sum (gokt v0.8.0-alpha).
+// GOWORK=off: a go.work of the repo does not list .genki, and go build would refuse it.
 private const val BUILD_SCRIPT = "set -eo pipefail\n" +
     "echo '==> gokt doctor'\n" +
     "gokt --yes --plain doctor\n" +
     "echo '==> gokt build'\n" +
     "gokt --yes --plain build\n" +
     "echo '==> go build'\n" +
-    "go build -o /out/agent \"./gen/cmd/\$GENKI_PROGRAM\"\n" +
+    "GOWORK=off go build -o /out/agent \"./gen/cmd/\$GENKI_PROGRAM\"\n" +
     "echo '==> done'\n"
 
 class DockerAgentBuilder(private val image: String, private val timeoutS: Long) : AgentBuilder {

@@ -226,6 +226,9 @@ private fun consumerFiles(pipeline: String): Map<String, String> {
         ".genki/build.gradle.kts" to go.os.readFile(hello + "/build.gradle.kts").decodeToString(),
         ".genki/go.mod" to "module example.com/built/agent\n\ngo 1.26\n\nrequire " + rt + "\n",
         ".genki/src/main/kotlin/Pipeline.kt" to pipeline,
+        // The repo's own Go workspace, which does not list .genki: the agent build must ignore it.
+        "go.work" to "go 1.26\n\nuse .\n",
+        "go.mod" to "module example.com/built\n\ngo 1.26\n",
     )
 }
 
