@@ -152,3 +152,21 @@ fun textFieldEditsByRuneAndMasksPasswords() {
     assertEquals("aé ", t.press("ctrl+u").value)
     assertEquals("••▌", TextField("", true).press("x").press("y").shown(true))
 }
+
+data class Count(val n: Int = 0)
+
+// Layer 2 demo: an immutable state and the handlers that return the next one.
+fun counterDemo(): TuiModel {
+    val num = style { fg(Palette.accent); bold() }
+    return tuiApp(Count()) {
+        onKey { s, k ->
+            when (k) {
+                "j", "up" -> s.copy(n = s.n + 1) to none()
+                "k", "down" -> s.copy(n = s.n - 1) to none()
+                "q", "ctrl+c" -> s to quit()
+                else -> s to none()
+            }
+        }
+        render { s -> keyHints("j/k count", "q quit") + "\n" + "count: " + text(s.n.toString(), num) }
+    }
+}

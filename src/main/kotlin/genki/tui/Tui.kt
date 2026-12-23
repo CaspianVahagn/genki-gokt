@@ -21,26 +21,3 @@ object Theme {
 fun runTui(model: TuiModel) {
     newProgram(model).run()
 }
-
-// The temporary `genki tui-demo` subcommand (P0-S2): a counter on the terminal. j / k count, q quits.
-fun runTuiDemo() {
-    runTui(counterDemo())
-}
-
-data class Count(val n: Int = 0)
-
-// Layer 2 demo: an immutable state and the handlers that return the next one. Used by the tui-demo subcommand and by the headless test.
-fun counterDemo(): TuiModel {
-    val num = style { fg(Palette.accent); bold() }
-    return tuiApp(Count()) {
-        onKey { s, k ->
-            when (k) {
-                "j", "up" -> s.copy(n = s.n + 1) to none()
-                "k", "down" -> s.copy(n = s.n - 1) to none()
-                "q", "ctrl+c" -> s to quit()
-                else -> s to none()
-            }
-        }
-        render { s -> keyHints("j/k count", "q quit") + "\n" + "count: " + text(s.n.toString(), num) }
-    }
-}

@@ -1,8 +1,6 @@
 package genki.cli
 
-import genki.dsl.runAgent
 import genki.sentinel.sentinel
-import genki.tui.runTuiDemo
 import go.os.exit
 
 // Single `genki` binary (decision D23). Subcommands: docs/spec/01-architecture.md
@@ -39,16 +37,12 @@ const val USAGE = """usage: genki <command>
   tui [--url u]         connect to a Sentinel: repos, runs, start a run, live RunView, secrets, triggers, agent builds (needs a terminal)
   local [dir] [--only s] [--from s] [--param k=v] [--plain]
                         run a .genki pipeline locally (RunView, or plain lines)
-  tui-demo              temporary (P0-S2): a counter on the terminal, j/k count, q quits
-  demo-pipeline [flags] temporary (P1-02): sample pipeline through the agent contract (--describe, --param, --no-docker, ...)
 """
 
 fun main(args: Array<String>) {
     val cmd = if (args.isEmpty()) "" else args[0]
     when (cmd) {
         "sentinel" -> sentinel(args.drop(1)) { }
-        "tui-demo" -> runTuiDemo()
-        "demo-pipeline" -> exit(runAgent(args.drop(1), demoPipeline()))
         "local" -> exit(local(args.drop(1)))
         "login" -> exit(login(args.drop(1)))
         "agent" -> exit(agentCommand(args.drop(1)))

@@ -2107,13 +2107,6 @@ genki/tui: func ColRows(*Grid, int) []int
 genki/tui: func ColorIcons(string) string
 genki/tui: func Column(...string) string
 genki/tui: func CommitSearch(*RunViewState) *RunViewState
-genki/tui: type Count struct
-genki/tui: field Count.N int
-genki/tui: method (*Count) Copy(int) *Count
-genki/tui: method (*Count) Equals(any) bool
-genki/tui: method (*Count) HashCode() int
-genki/tui: method (*Count) String() string
-genki/tui: func CounterDemo() TuiModel
 genki/tui: func CutTo(string, int) string
 genki/tui: func DiagnosticKind(string) string
 genki/tui: func DiagnosticLine(string) string
@@ -2237,7 +2230,6 @@ genki/tui: method (*MessageBatch) HashCode() int
 genki/tui: method (*MessageBatch) String() string
 genki/tui: func MoveFocus(*RunViewState, int) *RunViewState
 genki/tui: func NewClockTick(int64) *ClockTick
-genki/tui: func NewCount(int) *Count
 genki/tui: func NewDrawnGraph([]string, int, int, int, int) *DrawnGraph
 genki/tui: func NewErrorMsg(string) *ErrorMsg
 genki/tui: func NewGraphCell(string, int, int) *GraphCell
@@ -2312,7 +2304,6 @@ genki/tui: func RunIsOver(*RunViewState) bool
 genki/tui: func RunLayout(*RunViewState) *RunViewLayout
 genki/tui: func RunTopBar(*RunViewState) string
 genki/tui: func RunTui(TuiModel)
-genki/tui: func RunTuiDemo()
 genki/tui: func RunView(*RunViewState, func(), func() func() uv.Event, func(int64, bool)) TuiModel
 genki/tui: func RunViewHintList(*RunViewState) []string
 genki/tui: func RunViewHints(*RunViewState) string

@@ -16,7 +16,7 @@ import gokotlin.json.toJson
 // Agent entrypoint (P1-02). Spec: docs/spec/02-pipeline-dsl.md "Agent CLI contract", "Two phases inside the binary";
 // docs/spec/03-run-protocol.md "Handshake". Exit codes: 0 succeeded, 1 failed, 2 cancelled, 3 protocol or usage error.
 
-const val AGENT_VERSION = "0.1.0-poc"
+const val AGENT_VERSION = "0.1.0"
 
 const val AGENT_USAGE = "usage: <pipeline> [--describe] [--param k=v]... [--only <stage>] [--from <stage>] [--workspace <dir>] [--no-docker]"
 
