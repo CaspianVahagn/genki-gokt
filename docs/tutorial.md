@@ -34,7 +34,7 @@ Requirements:
 go install github.com/CaspianVahagn/gokotlin/gokt@v0.17.0-alpha   # puts gokt in $(go env GOPATH)/bin
 gokt doctor                                                      # checks Go, JDK, network
 
-git clone --branch v0.1.0 https://github.com/CaspianVahagn/genki-gokt.git ~/src/genki
+git clone --branch v0.2.0 https://github.com/CaspianVahagn/genki-gokt.git ~/src/genki
 cd ~/src/genki/app
 gokt --plain build && go build -o genki ./gen/cmd/genki
 sudo install genki /usr/local/bin/genki                          # or keep it anywhere on PATH
@@ -62,7 +62,7 @@ source: src/main/kotlin
 
 # The genki library, fetched as a Go module
 dependencies:
-  - module: github.com/CaspianVahagn/genki-gokt@v0.1.0
+  - module: github.com/CaspianVahagn/genki-gokt@v0.2.0
 
 # go build -o out/agent ./gen/cmd/agent
 program: agent
@@ -104,14 +104,48 @@ DSL reference (full spec: `docs/spec/02-pipeline-dsl.md`):
 | `stage(name) { }` | pipeline, `parallel` | one stage in the graph |
 | `parallel { }` | pipeline | stages that run at the same time |
 | `post { always { }; success { }; failure { } }` | pipeline | steps after the run |
-| `docker(image) { sh(..); env(k, v); archive(path) }` | stage | steps in one container, workspace mounted |
-| `sh(cmd)` | stage | a step on the host, no container |
+| `docker(image) { exec(..); execOutput(..); sh(..); env(k, v); workdir(p); user(u); archive(path) }` | stage | steps in one container, workspace mounted |
+| `exec(cmd..., dir, env)` | stage, `docker { }` | a step with no shell: the arguments reach the command as they are; `dir` and `env` are optional, `user` only in `docker { }` |
+| `execOutput(cmd..., dir, env)` | stage, `docker { }` | like `exec`, returns the stdout without its trailing line breaks (not logged); over 10 MiB the step fails |
+| `sh(cmd)` | stage | a step on the host, no container, through `sh -c` |
 | `param(name)` | stage | the value of a parameter |
 | `secret(name)` | stage | a secret; its value is masked in every log line |
 | `data(key)` | stage | a plain config value |
 | `input(prompt)` | stage | waits for approval |
 | `onlyIf { cond }` | stage | skips the stage when `cond` is false |
 | `archive(path)` | stage | keeps a file as a run artifact |
+| `workspace.readText(p)`, `writeText`, `appendText`, `exists`, `glob(pattern)`, `path(p)` | stage | the files of the workspace; a path relative to it, a path that leaves it fails |
+| `log(line)` / `warn(line)` | stage | a line of the stage on stdout / a `WARNING:` line on stderr |
+| `dockerBuild(tag, dir, dockerfile, buildArgs)` | stage | the image of a Dockerfile in the workspace, built by the daemon and kept after the run; the classic builder: `RUN --mount` and heredocs need BuildKit and fail. Never a secret in `buildArgs`: it stays in the image history |
+
+A stage can keep its work in helper functions, also in other files. A failure in a helper names the helper's line, and the line of the stage that calls it:
+
+```kotlin
+// Pipeline.kt
+stage("version") { bumpVersion(param("version")) }
+
+// Versions.kt
+fun StageScope.bumpVersion(version: String) {
+    val text = workspace.readText("gradle.properties")
+    workspace.writeText("gradle.properties", text.replace("0.1.0", version))
+    if (!workspace.exists("CHANGELOG.md")) warn("no changelog")
+}
+```
+
+A failure there reads `step 3 exited with 1 (at Versions.kt:24, from Pipeline.kt:52)`.
+
+A pipeline whose image comes from its own Dockerfile builds it first, then runs steps in it:
+
+```kotlin
+stage("assets") {
+    dockerBuild("my-tool-gh:local", "scripts/docker/gh", buildArgs = mapOf("GH_VERSION" to "2.106.1"))
+    docker("my-tool-gh:local") { exec("gh", "--version") }
+}
+```
+
+The build context is the directory; its `.dockerignore` applies. With `--no-docker` the build is skipped.
+
+Prefer `exec` to `sh` for one command: the arguments reach the command as they are, so nothing needs quoting. Use `sh` for pipes, redirections and `&&`. The log shows a step's command quoted for a shell, so it can be copied. In `docker { }`, `workdir(path)` and `user(name)` set the defaults of all its steps; they and `env` come before the first step.
 
 Where `secret`, `data` and `input` come from:
 
@@ -412,7 +446,7 @@ api $URL/api/repos/1/runs/1                                          # "inputs":
 
 ### 8.4 Actions
 
-`action(name, args)` in a stage calls Kotlin code that runs inside the Sentinel, with the Sentinel's credentials (a deploy, a notification). The stock binary has no actions; unknown names fail with `unknown action`. A custom Sentinel installs them. It is a gokt program project with `dependencies: - module: github.com/CaspianVahagn/genki-gokt@v0.1.0` and `program: mysentinel`, like the agent in section 2:
+`action(name, args)` in a stage calls Kotlin code that runs inside the Sentinel, with the Sentinel's credentials (a deploy, a notification). The stock binary has no actions; unknown names fail with `unknown action`. A custom Sentinel installs them. It is a gokt program project with `dependencies: - module: github.com/CaspianVahagn/genki-gokt@v0.2.0` and `program: mysentinel`, like the agent in section 2:
 
 ```kotlin
 import genki.sentinel.*

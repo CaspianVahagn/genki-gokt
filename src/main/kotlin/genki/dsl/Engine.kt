@@ -10,6 +10,9 @@ import gokotlin.concurrent.*
 import gokotlin.exec.command
 import gokotlin.exec.inheritEnv
 import gokotlin.exec.runExitCode
+import go.io.Writer
+import go.errors.`is`
+import go.os.exec.errNotFound
 
 // Phase 2: walks the stage tree and runs the bodies. Spec: docs/spec/02-pipeline-dsl.md (Stage execution, Stage states, Constraints).
 // Every event goes to the Host; the engine masks Log lines itself before they leave (defense in depth, spec 03 constraints).
@@ -17,6 +20,9 @@ import gokotlin.exec.runExitCode
 // State shared by the stages of one run.
 class RunRuntime(val host: Host, val opts: RunOptions, val params: Map<String, String>) {
     val masker = Masker()
+
+    // The file of the pipeline's program (Pipeline.sourceFile), for the `from` position of a failure.
+    var pipelineFile: String = ""
 
     fun emit(m: Message) {
         host.emit(m)
@@ -69,6 +75,7 @@ fun selectedStages(p: Pipeline, opts: RunOptions): Set<String> {
 fun execute(p: Pipeline, host: Host, opts: RunOptions, ctx: Context = background()): RunStatus {
     val sel = selectedStages(p, opts)
     val rt = RunRuntime(host, opts, resolveParams(p, opts.params))
+    rt.pipelineFile = p.sourceFile
     val root = runNode(p.root, rt, ctx, sel)
     val status = if (root == StageStatus.Failed) {
         RunStatus.Failed
@@ -175,7 +182,7 @@ fun runBody(name: String, body: StageScope.() -> Unit, rt: RunRuntime, ctx: Cont
         status = StageStatus.Skipped
     } catch (e: Exception) {
         status = if (ctx.err() != null) StageStatus.Cancelled else StageStatus.Failed
-        rt.log(name, "error", withPosition(e.message ?: "stage failed", pipelinePosition(e.stackTraceToString())))
+        rt.log(name, "error", withPosition(e.message ?: "stage failed", failurePosition(e.stackTraceToString(), rt.pipelineFile)))
     }
     rt.emit(StageEnd(name, wireStageStatus(status), now().unixMilli() - t0))
     return status
@@ -188,20 +195,60 @@ fun withPosition(message: String, position: String?): String = if (position == n
 // thrown exception's frames before any `Caused by:`) that is not genki library code, as its path below src/main/kotlin/ (or src/test/kotlin/).
 // The frames carry the `//line` positions of the generated Go. null: only library frames.
 fun pipelinePosition(trace: String): String? {
+    val inner = innermostFrame(trace) ?: return null
+    return shortLocation(inner)
+}
+
+// The position of a failure with its `from` part (spec 02, Stage execution): the innermost frame as pipelinePosition. When that frame is not in
+// the pipeline's file (pipelineFile, the program that calls pipeline(..); "" when unknown), `, from <file>:<line>` with the innermost frame of
+// that file inside the stage body. null: no frame at all.
+fun failurePosition(trace: String, pipelineFile: String): String? {
+    val inner = innermostFrame(trace) ?: return null
+    val pos = shortLocation(inner)
+    if (pipelineFile == "" || fileOfLocation(inner) == pipelineFile) return pos
+    val from = frameInBody(trace, pipelineFile) ?: return pos
+    return pos + ", from " + from
+}
+
+// The innermost frame in a file of the pipeline's stage body: the frames above the engine's runBody (a pipeline(..) call further out, on the
+// same stack, is not in the body). null: no such frame.
+private fun frameInBody(trace: String, pipelineFile: String): String? {
     for (line in trace.split("\n")) {
         if (line.startsWith("Caused by:")) return null
-        if (!line.startsWith("\tat ") || !line.endsWith(")")) continue
-        val open = line.lastIndexOf(" (")
-        if (open < 0) continue
-        val loc = line.substring(open + 2, line.length - 1)
-        val colon = loc.lastIndexOf(":")
-        if (colon <= 0) continue
-        val file = loc.substring(0, colon)
-        if (!file.endsWith(".kt") || file.contains(LIBRARY_SOURCES)) continue
-        return shortSourcePath(file) + loc.substring(colon)
+        if (line.contains("RunBody (")) return null
+        val loc = frameLocation(line) ?: continue
+        if (fileOfLocation(loc) == pipelineFile) return shortLocation(loc)
     }
     return null
 }
+
+// The innermost frame of the trace that is not genki library code, as the file and line the trace names ("file:line"); null when there is none.
+fun innermostFrame(trace: String): String? {
+    for (line in trace.split("\n")) {
+        if (line.startsWith("Caused by:")) return null
+        val loc = frameLocation(line) ?: continue
+        val file = fileOfLocation(loc)
+        if (!file.endsWith(".kt") || file.contains(LIBRARY_SOURCES)) continue
+        return loc
+    }
+    return null
+}
+
+// The "file:line" of a `\tat fn (file:line)` frame line; null for any other line.
+private fun frameLocation(line: String): String? {
+    if (!line.startsWith("\tat ") || !line.endsWith(")")) return null
+    val open = line.lastIndexOf(" (")
+    if (open < 0) return null
+    val loc = line.substring(open + 2, line.length - 1)
+    val colon = loc.lastIndexOf(":")
+    if (colon <= 0) return null
+    return loc
+}
+
+fun fileOfLocation(loc: String): String = loc.substring(0, loc.lastIndexOf(":"))
+
+// A "file:line" with the file shortened by shortSourcePath.
+private fun shortLocation(loc: String): String = shortSourcePath(fileOfLocation(loc)) + loc.substring(loc.lastIndexOf(":"))
 
 // The genki library's own sources; their frames are skipped by pipelinePosition.
 const val LIBRARY_SOURCES = "src/main/kotlin/genki/"
@@ -230,20 +277,36 @@ fun runPost(post: PostBlocks, rt: RunRuntime, result: RunStatus) {
 
 // Runs `sh -c cmd` on the host in the workspace. The process is bound to ctx, so a cancel kills it. Each output line goes to the log
 // (stream stdout / stderr). Returns the exit code (-1 when killed by a signal).
-fun hostShell(ctx: Context, rt: RunRuntime, stage: String, cmd: String, env: List<String>): Int {
-    val out = LineWriter("stdout", { s, l -> rt.log(stage, s, l) })
+fun hostShell(ctx: Context, rt: RunRuntime, stage: String, cmd: String, env: List<String>): Int =
+    hostCommand(ctx, rt, stage, listOf("sh", "-c", cmd), rt.opts.workspace, env, null)
+
+// Runs argv on the host with no shell (spec 02, Stage execution: exec / execOutput). workDir is a host path, env "KEY=value" entries added
+// to the process's environment (a later entry wins). capture null: the lines of stdout go to the log; else the bytes of stdout go to capture
+// (execOutput). Stderr lines always go to the log. The process is bound to ctx. Returns the exit code (-1 when killed by a signal, 127 when
+// the command does not exist: the log names it, as the start error does).
+fun hostCommand(ctx: Context, rt: RunRuntime, stage: String, argv: List<String>, workDir: String, env: List<String>, capture: Writer?): Int {
+    val lines = LineWriter("stdout", { s, l -> rt.log(stage, s, l) })
     val err = LineWriter("stderr", { s, l -> rt.log(stage, s, l) })
-    val c = command(ctx, "sh", "-c", cmd) {
-        dir = rt.opts.workspace
+    val out: Writer = capture ?: lines
+    val rest = argv.drop(1).toTypedArray()
+    val c = command(ctx, argv[0], *rest) {
+        dir = workDir
         if (env.isNotEmpty()) inheritEnv(env)
         // A killed shell can leave a child holding the pipes; WaitDelay bounds the wait for them.
         waitDelay = 2.seconds
         stdout = out
         stderr = err
     }
-    // A cancelled context kills the shell: its status is -1, as for any signal.
-    val code = c.runExitCode()
-    out.flush()
+    // A cancelled context kills the process: its status is -1, as for any signal.
+    val code = try {
+        c.runExitCode()
+    } catch (e: GoError) {
+        // Any other start error (a directory that does not exist, ...) is thrown: the step ends with -1 and the stage fails with it.
+        if (!`is`(e, errNotFound)) throw e
+        rt.log(stage, "stderr", e.message)
+        127
+    }
+    lines.flush()
     err.flush()
     return code
 }

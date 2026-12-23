@@ -59,4 +59,7 @@ require (
 	modernc.org/memory v1.12.1 // indirect
 )
 
-require github.com/charmbracelet/x/exp/golden v0.1.0 // indirect
+require (
+	github.com/charmbracelet/x/exp/golden v0.1.0 // indirect
+	github.com/moby/patternmatcher v0.6.1
+)

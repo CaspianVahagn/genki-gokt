@@ -2,6 +2,14 @@ package genki.dsl.docker
 
 import go.context.Context
 import go.context.background
+import go.io.Writer
+import go.io.pipe
+import go.io.Reader
+import go.encoding.json.newDecoder
+import go.io.eof
+import go.errors.`is`
+import go.strings.newReader as newStringReader
+import go.sync.Mutex
 import go.time.sleep
 import go.github.com.moby.moby.api.pkg.stdcopy.stdCopy
 import go.github.com.moby.moby.api.types.container.Config
@@ -19,6 +27,8 @@ class DockerException(message: String) : Exception(message)
 class DockerContainer(val id: String) {
     val stop = Chan<Unit>()
     var removed = false
+    // Held by whoever removes the container: the cancel watcher and remove() take turns, so remove() returns only after the removal is over.
+    val mu = Mutex()
 }
 
 // A container that runs one command to its end (the agent builder, spec 05): image, argv, environment, bind mounts "host:container[:ro]",
@@ -32,6 +42,15 @@ class OneShot(
     val workDir: String,
     val labels: Map<String, String>,
 )
+
+// The options of one exec in a container: user ("" = the container's), working directory (an absolute container path, "" = the
+// container's) and environment ("KEY=value" entries, added to the container's; a later entry wins).
+class ExecSpec(val user: String, val workDir: String, val env: List<String>)
+
+// One object of the daemon's build answer (the fields match by name, case-insensitively).
+private data class BuildMessage(val stream: String = "", val error: String = "", val errorDetail: BuildErrorDetail? = null)
+
+private data class BuildErrorDetail(val message: String = "")
 
 // Labels every genki container carries (spec 01 constraints).
 fun stageLabels(run: String, stage: String): Map<String, String> = mapOf("genki.run" to run, "genki.stage" to stage)
@@ -105,14 +124,19 @@ class DockerRunner(private val client: Client, private val ctx: Context) {
         val done = ctx.done()
         if (done != null) {
             val stop = c.stop
-            val id = c.id
             go {
                 select {
                     onReceive(done) { _ ->
+                        c.mu.lock()
                         try {
-                            client.containerRemove(removeCtx, id, forceRemove())
+                            if (!c.removed) {
+                                c.removed = true
+                                client.containerRemove(removeCtx, c.id, forceRemove())
+                            }
                         } catch (e: Exception) {
                             // already removed
+                        } finally {
+                            c.mu.unlock()
                         }
                     }
                     onReceive(stop) { _ -> }
@@ -179,22 +203,33 @@ class DockerRunner(private val client: Client, private val ctx: Context) {
     // Runs cmd via sh -c style argv in the container. onLine(stream, line) gets each line of stdout and stderr,
     // stream is "stdout" or "stderr". Returns the exit code. Exceptions from onLine do not escape (see LineWriter).
     fun exec(c: DockerContainer, cmd: List<String>, onLine: (String, String) -> Unit): Int {
+        val out = LineWriter("stdout", onLine)
+        val code = execWith(c, cmd, ExecSpec("", "", listOf()), out, onLine)
+        out.flush()
+        return code
+    }
+
+    // exec with the user, working directory and environment of one step (spec 02, Stage execution). The bytes of stdout go to stdout
+    // (a LineWriter for lines, a CaptureWriter for execOutput; the caller flushes a LineWriter); stderr lines go to onLine("stderr", line).
+    // Returns the exit code of the process.
+    fun execWith(c: DockerContainer, cmd: List<String>, spec: ExecSpec, stdout: Writer, onLine: (String, String) -> Unit): Int {
         val eo = ExecCreateOptions()
         eo.attachStdout = true
         eo.attachStderr = true
         eo.cmd = cmd.toMutableList()
+        eo.user = spec.user
+        eo.workingDir = spec.workDir
+        eo.env = spec.env.toMutableList()
         val created = client.execCreate(ctx, c.id, eo)
         val att = client.execAttach(ctx, created.id, ExecAttachOptions())
-        val out = LineWriter("stdout", onLine)
         val err = LineWriter("stderr", onLine)
         try {
-            stdCopy(out, err, att.reader)
+            stdCopy(stdout, err, att.reader)
         } catch (e: Exception) {
             throw DockerException("exec stream: " + e.message)
         } finally {
             att.close()
         }
-        out.flush()
         err.flush()
         val info = client.execInspect(ctx, created.id, ExecInspectOptions())
         return info.exitCode
@@ -202,10 +237,71 @@ class DockerRunner(private val client: Client, private val ctx: Context) {
 
     // Force-removes the container. Idempotent for the caller; the cancel watcher stops after this.
     fun remove(c: DockerContainer) {
-        if (c.removed) return
-        c.removed = true
-        c.stop.close()
-        client.containerRemove(removeCtx, c.id, forceRemove())
+        c.mu.lock()
+        try {
+            if (c.removed) return
+            c.removed = true
+            c.stop.close()
+            client.containerRemove(removeCtx, c.id, forceRemove())
+        } finally {
+            c.mu.unlock()
+        }
+    }
+
+    // Builds dir (the build context, spec 02 dockerBuild) into the image tag with the daemon's classic builder. The context is streamed from a
+    // goroutine through a pipe (BuildContext.kt); the daemon's JSON answer is read as it comes, and onLine(stream, line) gets its output lines.
+    // A failure in the answer throws DockerException with the daemon's message. Closing the pipe at the end ends the goroutine.
+    fun buildImage(tag: String, dir: String, dockerfile: String, buildArgs: Map<String, String>, labels: Map<String, String>, onLine: (String, String) -> Unit) {
+        val (pr, pw) = pipe()
+        go { streamBuildContext(pw, dir, dockerfile) }
+        val opts = ImageBuildOptions()
+        opts.tags = mutableListOf(tag)
+        opts.dockerfile = dockerfile
+        opts.remove = true
+        opts.forceRemove = true
+        val args = mutableMapOf<String, String?>()
+        for ((k, v) in buildArgs) args[k] = v
+        opts.buildArgs = args
+        opts.labels = labels.toMutableMap()
+        try {
+            val res = client.imageBuild(ctx, pr, opts)
+            // the answer of ImageBuild always has a body
+            val body = res.body!!
+            try {
+                readBuildAnswer(body, onLine)
+            } finally {
+                body.close()
+            }
+        } finally {
+            pr.close()
+        }
+    }
+
+    // The daemon's answer: JSON objects one after another (`stream` lines, an `error` that fails the build; the HTTP status is 200).
+    private fun readBuildAnswer(body: Reader, onLine: (String, String) -> Unit) {
+        val dec = newDecoder(body)
+        while (true) {
+            val m = BuildMessage()
+            try {
+                dec.decode(m)
+            } catch (e: GoError) {
+                if (`is`(e, eof)) break
+                throw DockerException("build output: " + e.message)
+            }
+            val detail = m.errorDetail
+            val failure = if (m.error != "") m.error else if (detail != null) detail.message else ""
+            if (failure != "") throw DockerException(failure)
+            for (l in m.stream.split("\n")) {
+                if (l != "") onLine("stdout", l)
+            }
+        }
+    }
+
+    // Removes the image tag (tests remove the images they built). Force: also when containers use it.
+    fun removeImage(tag: String) {
+        val o = ImageRemoveOptions()
+        o.force = true
+        client.imageRemove(removeCtx, tag, o)
     }
 
     // IDs of all containers (running or stopped) whose label `key` equals `value`.

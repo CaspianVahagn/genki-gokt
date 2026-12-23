@@ -21,7 +21,11 @@ class PostBlocks(
     val failure: (StageScope.() -> Unit)? = null,
 )
 
-class Pipeline(val name: String, val params: List<Param>, val root: Sequence, val post: PostBlocks = PostBlocks())
+class Pipeline(val name: String, val params: List<Param>, val root: Sequence, val post: PostBlocks = PostBlocks()) {
+    // The source file of the program that calls pipeline(..), as the Go runtime names it (the frames of a trace name it the same way).
+    // Set by pipeline(); "" when the pipeline was only defined (definePipeline): a failure then has no `from` position.
+    var sourceFile: String = ""
+}
 
 class PostBuilder {
     private var onAlways: (StageScope.() -> Unit)? = null

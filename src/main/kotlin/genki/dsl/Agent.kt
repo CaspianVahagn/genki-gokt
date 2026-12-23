@@ -16,7 +16,7 @@ import gokotlin.json.toJson
 // Agent entrypoint (P1-02). Spec: docs/spec/02-pipeline-dsl.md "Agent CLI contract", "Two phases inside the binary";
 // docs/spec/03-run-protocol.md "Handshake". Exit codes: 0 succeeded, 1 failed, 2 cancelled, 3 protocol or usage error.
 
-const val AGENT_VERSION = "0.1.0"
+const val AGENT_VERSION = "0.2.0"
 
 const val AGENT_USAGE = "usage: <pipeline> [--describe] [--param k=v]... [--only <stage>] [--from <stage>] [--workspace <dir>] [--no-docker]"
 
@@ -109,7 +109,17 @@ fun pipeline(name: String, block: PipelineBuilder.() -> Unit) {
         exit(3)
         return
     }
+    p.sourceFile = pipelineCallerFile(Exception("pipeline").stackTraceToString())
     exit(runAgent(osArgs.drop(1), p))
+}
+
+// The file of the program that calls pipeline(..): the innermost frame of the trace taken inside it that is not genki library code (spec 02,
+// Stage execution: the `from` position of a failure). "" when there is none.
+// GK-128: `go.runtime.caller` does not resolve in gokotlin (no go/runtime binding), so the file comes from the stack trace, which names it as
+// the failure positions do.
+fun pipelineCallerFile(trace: String): String {
+    val loc = innermostFrame(trace) ?: return ""
+    return fileOfLocation(loc)
 }
 
 // Bare mode: LocalHost in the workspace (flag, else the current directory).

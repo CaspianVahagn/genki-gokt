@@ -17,4 +17,6 @@ bind:
   nonNull:
     - charm.land/lipgloss/v2.Color
     - crypto/sha256.New
+    - io.Pipe
+    - os.DirFS
     - embed.FS.ReadDir

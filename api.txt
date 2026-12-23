@@ -12,6 +12,7 @@
 # uses os = os
 # uses rt = github.com/CaspianVahagn/gokotlin/rt
 # uses sql = database/sql
+# uses sync = sync
 # uses tea = charm.land/bubbletea/v2
 # uses time = time
 # uses uv = github.com/charmbracelet/ultraviolet
@@ -26,6 +27,7 @@ genki/dsl: field AgentFlags.Only *string
 genki/dsl: field AgentFlags.Params map[string]string
 genki/dsl: field AgentFlags.Workspace string
 genki/dsl: func Aggregate([]StageStatus) StageStatus
+genki/dsl: func BuildFailure(string, string) string
 genki/dsl: func CopyArtifact(string, string) *protocol.ArtifactMsg
 genki/dsl: func DefinePipeline(string, func(*PipelineBuilder)) *Pipeline
 genki/dsl: func Describe(Node) *protocol.StageNode
@@ -34,9 +36,17 @@ genki/dsl: type DockerScope struct
 genki/dsl: method (*DockerScope) Archive(string)
 genki/dsl: method (*DockerScope) Close()
 genki/dsl: method (*DockerScope) Env(string, string)
+genki/dsl: method (*DockerScope) Exec([]string, string, string, map[string]string)
+genki/dsl: method (*DockerScope) ExecList([]string, string, string, map[string]string)
+genki/dsl: method (*DockerScope) ExecOutput([]string, string, string, map[string]string) string
+genki/dsl: method (*DockerScope) ExecOutputList([]string, string, string, map[string]string) string
 genki/dsl: method (*DockerScope) Sh(string)
+genki/dsl: method (*DockerScope) User(string)
+genki/dsl: method (*DockerScope) Workdir(string)
 genki/dsl: func Execute(*Pipeline, Host, *RunOptions, context.Context) RunStatus
 genki/dsl: func ExitCodeOf(RunStatus) int
+genki/dsl: func FailurePosition(string, string) *string
+genki/dsl: func FileOfLocation(string) string
 genki/dsl: type GenkiRequestError struct
 genki/dsl: field GenkiRequestError.ExceptionBase rt.ExceptionBase
 genki/dsl: method (*GenkiRequestError) AddSuppressed(rt.Throwable)
@@ -53,7 +63,9 @@ genki/dsl: imethod Host.AddMask(string)
 genki/dsl: imethod Host.Emit(protocol.Message)
 genki/dsl: imethod Host.IsHost_()
 genki/dsl: imethod Host.Request(string, string, map[string]string) string
+genki/dsl: func HostCommand(context.Context, *RunRuntime, string, []string, string, []string, io.Writer) int
 genki/dsl: func HostShell(context.Context, *RunRuntime, string, string, []string) int
+genki/dsl: func InnermostFrame(string) *string
 genki/dsl: const LIBRARY_SOURCES untyped string
 genki/dsl: type LocalHost struct
 genki/dsl: method (*LocalHost) AddMask(string)
@@ -90,6 +102,7 @@ genki/dsl: func NewStage(string, func(*StageScope)) *Stage
 genki/dsl: func NewStageScope(string, *RunRuntime, context.Context) *StageScope
 genki/dsl: func NewStageSkipped() *StageSkipped
 genki/dsl: func NewStepFailed(string) *StepFailed
+genki/dsl: func NewWorkspace(string) *Workspace
 genki/dsl: type Node closed interface
 genki/dsl: type Parallel struct
 genki/dsl: field Parallel.Children []Node
@@ -103,6 +116,7 @@ genki/dsl: field Pipeline.Name string
 genki/dsl: field Pipeline.Params []*Param
 genki/dsl: field Pipeline.Post *PostBlocks
 genki/dsl: field Pipeline.Root *Sequence
+genki/dsl: field Pipeline.SourceFile string
 genki/dsl: type PipelineBuilder struct
 genki/dsl: method (*PipelineBuilder) Build() *Pipeline
 genki/dsl: method (*PipelineBuilder) Parallel(func(*PipelineBuilder))
@@ -110,6 +124,7 @@ genki/dsl: method (*PipelineBuilder) Param(string, string, []string)
 genki/dsl: method (*PipelineBuilder) Post(func(*PostBuilder))
 genki/dsl: method (*PipelineBuilder) Sequence(func(*PipelineBuilder))
 genki/dsl: method (*PipelineBuilder) Stage(string, func(*StageScope))
+genki/dsl: func PipelineCallerFile(string) string
 genki/dsl: type PipelineException struct
 genki/dsl: field PipelineException.ExceptionBase rt.ExceptionBase
 genki/dsl: method (*PipelineException) AddSuppressed(rt.Throwable)
@@ -154,6 +169,7 @@ genki/dsl: field RunRuntime.Host Host
 genki/dsl: field RunRuntime.Masker *Masker
 genki/dsl: field RunRuntime.Opts *RunOptions
 genki/dsl: field RunRuntime.Params map[string]string
+genki/dsl: field RunRuntime.PipelineFile string
 genki/dsl: method (*RunRuntime) AddMask(string)
 genki/dsl: method (*RunRuntime) Emit(protocol.Message)
 genki/dsl: method (*RunRuntime) Log(string, string, string)
@@ -169,6 +185,7 @@ genki/dsl: func RunStatusValueOf(string) RunStatus
 genki/dsl: func SelectedStages(*Pipeline, *RunOptions) map[string]struct{}
 genki/dsl: type Sequence struct
 genki/dsl: field Sequence.Children []Node
+genki/dsl: func ShellLine([]string) string
 genki/dsl: func ShortSourcePath(string) string
 genki/dsl: type SocketHost struct
 genki/dsl: method (*SocketHost) AddMask(string)
@@ -185,17 +202,27 @@ genki/dsl: type StageScope struct
 genki/dsl: field StageScope.Ctx context.Context
 genki/dsl: field StageScope.Rt *RunRuntime
 genki/dsl: field StageScope.StageName string
+genki/dsl: field StageScope.Workspace *Workspace
 genki/dsl: method (*StageScope) Action(string, map[string]string) string
 genki/dsl: method (*StageScope) Archive(string)
 genki/dsl: method (*StageScope) BeginStep(string, string) int
 genki/dsl: method (*StageScope) Data(string) string
 genki/dsl: method (*StageScope) Docker(string, func(*DockerScope))
+genki/dsl: method (*StageScope) DockerBuild(string, string, string, map[string]string)
 genki/dsl: method (*StageScope) EndStep(int, int)
+genki/dsl: method (*StageScope) Exec([]string, string, map[string]string)
+genki/dsl: method (*StageScope) ExecList([]string, string, map[string]string)
+genki/dsl: method (*StageScope) ExecOutput([]string, string, map[string]string) string
+genki/dsl: method (*StageScope) ExecOutputList([]string, string, map[string]string) string
+genki/dsl: method (*StageScope) FinishStep(int, int, string)
 genki/dsl: method (*StageScope) Input(string)
+genki/dsl: method (*StageScope) Log(string)
 genki/dsl: method (*StageScope) OnlyIf(func() bool)
 genki/dsl: method (*StageScope) Param(string) string
+genki/dsl: method (*StageScope) RunStep(int, func() int) int
 genki/dsl: method (*StageScope) Secret(string) string
 genki/dsl: method (*StageScope) Sh(string)
+genki/dsl: method (*StageScope) Warn(string)
 genki/dsl: type StageSkipped struct
 genki/dsl: field StageSkipped.ExceptionBase rt.ExceptionBase
 genki/dsl: method (*StageSkipped) AddSuppressed(rt.Throwable)
@@ -233,9 +260,22 @@ genki/dsl: func UsageError(string) int
 genki/dsl: func WireRunStatus(RunStatus) string
 genki/dsl: func WireStageStatus(StageStatus) string
 genki/dsl: func WithPosition(string, *string) string
+genki/dsl: type Workspace struct
+genki/dsl: method (*Workspace) AppendText(string, string)
+genki/dsl: method (*Workspace) Exists(string) bool
+genki/dsl: method (*Workspace) Glob(string) []string
+genki/dsl: method (*Workspace) Path(string) string
+genki/dsl: method (*Workspace) ReadText(string) string
+genki/dsl: method (*Workspace) WriteText(string, string)
 genki/dsl: func WriteErr(string)
+genki/dsl/docker: type CaptureWriter struct
+genki/dsl/docker: method (*CaptureWriter) Overflowed() bool
+genki/dsl/docker: method (*CaptureWriter) Text() string
+genki/dsl/docker: method (*CaptureWriter) Write([]byte) (int, error)
+genki/dsl/docker: method (*CaptureWriter) Write_([]int8) int
 genki/dsl/docker: type DockerContainer struct
 genki/dsl/docker: field DockerContainer.Id string
+genki/dsl/docker: field DockerContainer.Mu *sync.Mutex
 genki/dsl/docker: field DockerContainer.Removed bool
 genki/dsl/docker: field DockerContainer.Stop chan struct{}
 genki/dsl/docker: type DockerException struct
@@ -250,24 +290,34 @@ genki/dsl/docker: method (*DockerException) String() string
 genki/dsl/docker: method (*DockerException) Suppressed() []rt.Throwable
 genki/dsl/docker: method (*DockerException) Unwrap() error
 genki/dsl/docker: type DockerRunner struct
+genki/dsl/docker: method (*DockerRunner) BuildImage(string, string, string, map[string]string, map[string]string, func(string, string))
 genki/dsl/docker: method (*DockerRunner) Close()
 genki/dsl/docker: method (*DockerRunner) ContainersWithLabel(string, string) []string
 genki/dsl/docker: method (*DockerRunner) ContainersWithLabelKey(string) []string
 genki/dsl/docker: method (*DockerRunner) EnsureImage(string)
 genki/dsl/docker: method (*DockerRunner) Exec(*DockerContainer, []string, func(string, string)) int
+genki/dsl/docker: method (*DockerRunner) ExecWith(*DockerContainer, []string, *ExecSpec, io.Writer, func(string, string)) int
 genki/dsl/docker: method (*DockerRunner) HasImage(string) bool
 genki/dsl/docker: method (*DockerRunner) Ping() bool
 genki/dsl/docker: method (*DockerRunner) Remove(*DockerContainer)
+genki/dsl/docker: method (*DockerRunner) RemoveImage(string)
 genki/dsl/docker: method (*DockerRunner) RunToExit(*OneShot, func(string, string)) int
 genki/dsl/docker: method (*DockerRunner) StartContainer(string, string, []string, map[string]string) *DockerContainer
+genki/dsl/docker: type ExecSpec struct
+genki/dsl/docker: field ExecSpec.Env []string
+genki/dsl/docker: field ExecSpec.User string
+genki/dsl/docker: field ExecSpec.WorkDir string
 genki/dsl/docker: type LineWriter struct
 genki/dsl/docker: field LineWriter.Failure string
 genki/dsl/docker: method (*LineWriter) Flush()
 genki/dsl/docker: method (*LineWriter) Write([]byte) (int, error)
 genki/dsl/docker: method (*LineWriter) Write_([]int8) int
+genki/dsl/docker: const MAX_CAPTURE untyped int
+genki/dsl/docker: func NewCaptureWriter() *CaptureWriter
 genki/dsl/docker: func NewDockerContainer(string) *DockerContainer
 genki/dsl/docker: func NewDockerException(string) *DockerException
 genki/dsl/docker: func NewDockerRunner(*client.Client, context.Context) *DockerRunner
+genki/dsl/docker: func NewExecSpec(string, string, []string) *ExecSpec
 genki/dsl/docker: func NewLineWriter(string, func(string, string)) *LineWriter
 genki/dsl/docker: func NewOneShot(string, []string, []string, []string, string, string, map[string]string) *OneShot
 genki/dsl/docker: type OneShot struct
@@ -280,6 +330,7 @@ genki/dsl/docker: field OneShot.User string
 genki/dsl/docker: field OneShot.WorkDir string
 genki/dsl/docker: func OpenDocker(context.Context) *DockerRunner
 genki/dsl/docker: func StageLabels(string, string) map[string]string
+genki/dsl/docker: func StreamBuildContext(*io.PipeWriter, string, string)
 genki/host: func AgentEnv(string) []string
 genki/host: type AgentLauncher interface
 genki/host: imethod AgentLauncher.IsAgentLauncher_()

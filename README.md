@@ -14,7 +14,7 @@ Needs Go 1.26 or newer, Docker, git and a Linux host for the Sentinel.
 
 ```bash
 go install github.com/CaspianVahagn/gokotlin/gokt@v0.17.0-alpha
-git clone --branch v0.1.0 https://github.com/CaspianVahagn/genki-gokt.git
+git clone --branch v0.2.0 https://github.com/CaspianVahagn/genki-gokt.git
 cd genki-gokt/app
 gokt build && go build -o genki ./gen/cmd/genki
 sudo install genki /usr/local/bin/genki
@@ -39,7 +39,7 @@ printf 'out/\nsecrets.local.env\n' >> .genki/.gitignore
 ```yaml
 source: src/main/kotlin
 dependencies:
-  - module: github.com/CaspianVahagn/genki-gokt@v0.1.0
+  - module: github.com/CaspianVahagn/genki-gokt@v0.2.0
 program: agent
 ```
 
