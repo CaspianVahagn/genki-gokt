@@ -1,4 +1,4 @@
-module github.com/CaspianVahagn/genki/examples/custom-sentinel/pipeline/agent
+module github.com/CaspianVahagn/genki-gokt/examples/custom-sentinel/pipeline/agent
 
 go 1.26.0
 

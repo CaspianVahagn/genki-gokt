@@ -1,4 +1,4 @@
-module github.com/CaspianVahagn/genki/examples/long/agent
+module github.com/CaspianVahagn/genki-gokt/examples/long/agent
 
 go 1.26.0
 

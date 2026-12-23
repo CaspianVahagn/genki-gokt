@@ -1,4 +1,4 @@
-module github.com/CaspianVahagn/genki/examples/hello/agent
+module github.com/CaspianVahagn/genki-gokt/examples/hello/agent
 
 go 1.26.0
 

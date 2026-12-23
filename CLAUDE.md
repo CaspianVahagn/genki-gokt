@@ -11,7 +11,7 @@ A self-hosted CI/CD tool: Sentinel server, pipeline Agents and a Bubble Tea TUI 
 
 ## Compatibility
 
-- Users pin versions (`module: github.com/CaspianVahagn/genki@vX.Y.Z`). The pipeline DSL, the plugin API, REST, the CLI (flags, exit codes, stdout) and the Agent protocol are public interfaces: do not break one without asking
+- Users pin versions (`module: github.com/CaspianVahagn/genki-gokt@vX.Y.Z`). The pipeline DSL, the plugin API, REST, the CLI (flags, exit codes, stdout) and the Agent protocol are public interfaces: do not break one without asking
 - A released migration is never edited; add a new one
 - A pushed version tag is never moved or reused; the Go proxy keeps the first one
 

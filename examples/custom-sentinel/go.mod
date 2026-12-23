@@ -1,4 +1,4 @@
-module github.com/CaspianVahagn/genki/examples/custom-sentinel
+module github.com/CaspianVahagn/genki-gokt/examples/custom-sentinel
 
 go 1.26.0
 

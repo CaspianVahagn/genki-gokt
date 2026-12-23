@@ -33,8 +33,8 @@ Locked 2026-12-10. Change only by explicit revisit. `ASSUMED` rows were decided 
 | D20 | Log storage format | NDJSON per stage file `logs/<run>/<stage>.ndjson`; SQLite holds line counts only | ASSUMED |
 | D21 | Pipeline location in repo | `.genki/` = gokotlin project (`gokt.yaml`, `src/main/kotlin/Pipeline.kt`) | ASSUMED |
 | D22 | Agent cache key | sha256 of `.genki/` tree at commit; same hash reuses binary | ASSUMED |
-| D23 | Repo layout | Two gokt projects in one repo. Root = **library** project (Go module `github.com/CaspianVahagn/genki`, packages `genki.protocol`, `genki.dsl`, `genki.host`, `genki.tui`, `genki.sentinel`, no `fun main`). `app/` = **program** project (`genki.cli`, one `fun main` → single `genki` binary with subcommands) with `dependencies: - path: ..`. Revised 2026-12-10: gokt v0.4.0 forbids a dependency that declares `fun main` | user (revised from ASSUMED) |
-| D24 | DSL consumption by `.genki/` pipelines and custom sentinels | Separate gokt projects with `gokt.yaml` `dependencies:` (ADR-0045): `path:` to the genki root in this repo (examples), `module: github.com/CaspianVahagn/genki@vX` for remote repos. Spike S1 result | user, spike S1 |
+| D23 | Repo layout | Two gokt projects in one repo. Root = **library** project (Go module `github.com/CaspianVahagn/genki-gokt`, packages `genki.protocol`, `genki.dsl`, `genki.host`, `genki.tui`, `genki.sentinel`, no `fun main`). `app/` = **program** project (`genki.cli`, one `fun main` → single `genki` binary with subcommands) with `dependencies: - path: ..`. Revised 2026-12-10: gokt v0.4.0 forbids a dependency that declares `fun main` | user (revised from ASSUMED) |
+| D24 | DSL consumption by `.genki/` pipelines and custom sentinels | Separate gokt projects with `gokt.yaml` `dependencies:` (ADR-0045): `path:` to the genki root in this repo (examples), `module: github.com/CaspianVahagn/genki-gokt@vX` for remote repos. Spike S1 result | user, spike S1 |
 | D25 | TUI layer | Own Kotlin DSL `genki.tui` over Bubble Tea v2 / Bubbles / Lip Gloss, modelled on gokotlin's `bubbletea_showcase` (`TuiModel`, `tuiApp { onKey; onMessage; render }`) | user |
 | D26 | gokotlin version | gokt v0.11.0-alpha (Kotlin 2.4.21), Go 1.27 on dev host; upgraded from v0.3.0-alpha and v0.4.0-alpha 2026-12-10, v0.5.0-alpha 2026-12-10, v0.6.0-alpha 2026-12-11, v0.6.2-alpha 2026-12-12, v0.7.0-alpha, v0.7.1-alpha and v0.8.0-alpha 2026-12-13, v0.8.2-alpha 2026-12-14. Root and `app/` are one Gradle build (P-169/P-170) | observed |
 
@@ -60,7 +60,7 @@ Locked 2026-12-10. Change only by explicit revisit. `ASSUMED` rows were decided 
 | `docker` CLI shelling | D15 | Weaker showcase of Go interop; parsing CLI output |
 | go-git | D16 | Large binding surface for little gain; good later spike |
 | One gokt project at the root (old D23) | D23 | a project with `fun main` cannot be a dependency (gokt v0.4.0), so pipelines could not consume the DSL |
-| Library in `lib/`, app at root | D23 | the root Go module would not be the library, so `module: github.com/CaspianVahagn/genki@vX` would not name it |
+| Library in `lib/`, app at root | D23 | the root Go module would not be the library, so `module: github.com/CaspianVahagn/genki-gokt@vX` would not name it |
 | Vendoring DSL sources into `.genki/` | D24 | copies drift; the upstream `dependencies:` feature would go unexercised |
 | Raw Bubble Tea calls in screens | D25 | Go-callback panics, `tea.Cmd` plumbing in every screen; DSL keeps screens declarative and showcases gokotlin DSL ability |
 | gorilla/websocket | D17 | Archived history; coder/websocket is context-native |

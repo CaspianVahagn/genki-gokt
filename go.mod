@@ -1,4 +1,4 @@
-module github.com/CaspianVahagn/genki
+module github.com/CaspianVahagn/genki-gokt
 
 go 1.26.0
 

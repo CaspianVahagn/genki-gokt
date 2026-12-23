@@ -34,7 +34,7 @@ Requirements:
 go install github.com/CaspianVahagn/gokotlin/gokt@v0.17.0-alpha   # puts gokt in $(go env GOPATH)/bin
 gokt doctor                                                      # checks Go, JDK, network
 
-git clone --branch v0.1.0 https://github.com/CaspianVahagn/genki.git ~/src/genki
+git clone --branch v0.1.0 https://github.com/CaspianVahagn/genki-gokt.git ~/src/genki
 cd ~/src/genki/app
 gokt --plain build && go build -o genki ./gen/cmd/genki
 sudo install genki /usr/local/bin/genki                          # or keep it anywhere on PATH
@@ -62,7 +62,7 @@ source: src/main/kotlin
 
 # The genki library, fetched as a Go module
 dependencies:
-  - module: github.com/CaspianVahagn/genki@v0.1.0
+  - module: github.com/CaspianVahagn/genki-gokt@v0.1.0
 
 # go build -o out/agent ./gen/cmd/agent
 program: agent
@@ -412,7 +412,7 @@ api $URL/api/repos/1/runs/1                                          # "inputs":
 
 ### 8.4 Actions
 
-`action(name, args)` in a stage calls Kotlin code that runs inside the Sentinel, with the Sentinel's credentials (a deploy, a notification). The stock binary has no actions; unknown names fail with `unknown action`. A custom Sentinel installs them. It is a gokt program project with `dependencies: - module: github.com/CaspianVahagn/genki@v0.1.0` and `program: mysentinel`, like the agent in section 2:
+`action(name, args)` in a stage calls Kotlin code that runs inside the Sentinel, with the Sentinel's credentials (a deploy, a notification). The stock binary has no actions; unknown names fail with `unknown action`. A custom Sentinel installs them. It is a gokt program project with `dependencies: - module: github.com/CaspianVahagn/genki-gokt@v0.1.0` and `program: mysentinel`, like the agent in section 2:
 
 ```kotlin
 import genki.sentinel.*
