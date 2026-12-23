@@ -1,0 +1,12 @@
+go 1.26.0
+
+// The Go modules of the gokotlin projects of this build, for the Go tools (gopls, go vet in the root); gokt and the Gradle tasks build each project on its own (GOWORK=off).
+// gokt add writes the use lines between the markers; keep them.
+// gokt:projects begin
+use .
+use ./app
+use ./examples/hello/.genki
+use ./examples/long/.genki
+use ./examples/custom-sentinel
+use ./examples/custom-sentinel/pipeline/.genki
+// gokt:projects end

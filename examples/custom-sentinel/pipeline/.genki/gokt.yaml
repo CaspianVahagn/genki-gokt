@@ -1,0 +1,8 @@
+# gokt.yaml of the pipeline of the custom-sentinel example. The library is the genki repo root, four levels up.
+source: src/main/kotlin
+
+dependencies:
+  - path: ../../../..
+
+# go build -o out/agent ./gen/cmd/agent
+program: agent

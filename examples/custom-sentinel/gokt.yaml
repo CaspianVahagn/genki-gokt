@@ -1,0 +1,9 @@
+# gokt.yaml of the custom-sentinel example (P6-02): a Sentinel with two plugins. The library is the genki repo root, two levels up.
+source: src/main/kotlin
+
+# The library project (relative path)
+dependencies:
+  - path: ../..
+
+# The program directory below gen/cmd (GK-007): go build -o mysentinel ./gen/cmd/mysentinel
+program: mysentinel

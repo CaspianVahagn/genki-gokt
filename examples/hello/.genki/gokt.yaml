@@ -1,0 +1,9 @@
+# gokt.yaml of the hello example: the pipeline program (P1-03). The library is the genki repo root, two levels up from examples/hello.
+source: src/main/kotlin
+
+# The library project (relative path)
+dependencies:
+  - path: ../../..
+
+# The program directory below gen/cmd (GK-007): go build -o out/agent ./gen/cmd/agent
+program: agent

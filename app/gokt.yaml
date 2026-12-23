@@ -1,0 +1,14 @@
+# gokt.yaml of the genki program project: the CLI (`genki sentinel serve`, `tui`, `local`, ...). The library is the repo root.
+source: src/main/kotlin
+
+# The library project (a relative path: gokt rejects an absolute one with "a dependency 'path:' is relative to the project")
+dependencies:
+  - path: ..
+
+# The program directory below gen/cmd (GK-007): go build -o genki ./gen/cmd/genki
+program: genki
+
+# Go symbols that are never nil (GK-025): no `!!` at the call site
+bind:
+  nonNull:
+    - os.Interrupt

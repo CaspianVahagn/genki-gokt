@@ -1,0 +1,20 @@
+# gokt.yaml: the settings of this project. `gokt` and the Gradle tasks (goktBuild, goktRun, ...) read this one file,
+# so a build from the shell and from Gradle produce the same gen/. Every key is optional; the values below are the defaults.
+
+# The Kotlin sources, relative to this directory.
+source: src/main/kotlin
+
+bind:
+  # Bind the Go packages that the API of the imported ones names (one level deep), so that e.g. a net.Conn is an interface Kotlin can implement.
+  # false: only the packages you import (faster build, more opaque types). The environment variable GOKT_BIND_TRANSITIVE (0 or 1) and --bind-transitive win over this value.
+  transitive: true
+  # More Go packages to bind completely, beyond the imported ones and their one-level dependencies (a type that is two levels away is opaque otherwise).
+  # Go import paths, e.g. [crypto/x509, github.com/google/uuid].
+  extra: []
+
+  # Go symbols that never return nil: their results are non-null in the stubs and checked at the call (ADR-0048).
+  # gokt has the os standard files, the base64 encodings, MaxBytesReader, hmac.New and os.ReadDir built in (v0.8.0-alpha).
+  nonNull:
+    - charm.land/lipgloss/v2.Color
+    - crypto/sha256.New
+    - embed.FS.ReadDir

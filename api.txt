@@ -1,0 +1,2514 @@
+# gokt api v1
+# written by gokt api-dump; checked by gokt api-check; do not edit by hand
+# rt github.com/CaspianVahagn/gokotlin/rt v0.17.0-alpha
+# uses client = github.com/moby/moby/client
+# uses color = image/color
+# uses context = context
+# uses embed = embed
+# uses exec = os/exec
+# uses http = net/http
+# uses io = io
+# uses lipgloss = charm.land/lipgloss/v2
+# uses os = os
+# uses rt = github.com/CaspianVahagn/gokotlin/rt
+# uses sql = database/sql
+# uses tea = charm.land/bubbletea/v2
+# uses time = time
+# uses uv = github.com/charmbracelet/ultraviolet
+# uses websocket = github.com/coder/websocket
+genki/dsl: const AGENT_USAGE untyped string
+genki/dsl: const AGENT_VERSION untyped string
+genki/dsl: type AgentFlags struct
+genki/dsl: field AgentFlags.Describe bool
+genki/dsl: field AgentFlags.From *string
+genki/dsl: field AgentFlags.NoDocker bool
+genki/dsl: field AgentFlags.Only *string
+genki/dsl: field AgentFlags.Params map[string]string
+genki/dsl: field AgentFlags.Workspace string
+genki/dsl: func Aggregate([]StageStatus) StageStatus
+genki/dsl: func CopyArtifact(string, string) *protocol.ArtifactMsg
+genki/dsl: func DefinePipeline(string, func(*PipelineBuilder)) *Pipeline
+genki/dsl: func Describe(Node) *protocol.StageNode
+genki/dsl: func DescribeJson(*Pipeline) string
+genki/dsl: type DockerScope struct
+genki/dsl: method (*DockerScope) Archive(string)
+genki/dsl: method (*DockerScope) Close()
+genki/dsl: method (*DockerScope) Env(string, string)
+genki/dsl: method (*DockerScope) Sh(string)
+genki/dsl: func Execute(*Pipeline, Host, *RunOptions, context.Context) RunStatus
+genki/dsl: func ExitCodeOf(RunStatus) int
+genki/dsl: type GenkiRequestError struct
+genki/dsl: field GenkiRequestError.ExceptionBase rt.ExceptionBase
+genki/dsl: method (*GenkiRequestError) AddSuppressed(rt.Throwable)
+genki/dsl: method (*GenkiRequestError) Cause() rt.Throwable
+genki/dsl: method (*GenkiRequestError) Error() string
+genki/dsl: method (*GenkiRequestError) Kind() string
+genki/dsl: method (*GenkiRequestError) Message() *string
+genki/dsl: method (*GenkiRequestError) Stack() []uintptr
+genki/dsl: method (*GenkiRequestError) String() string
+genki/dsl: method (*GenkiRequestError) Suppressed() []rt.Throwable
+genki/dsl: method (*GenkiRequestError) Unwrap() error
+genki/dsl: type Host interface
+genki/dsl: imethod Host.AddMask(string)
+genki/dsl: imethod Host.Emit(protocol.Message)
+genki/dsl: imethod Host.IsHost_()
+genki/dsl: imethod Host.Request(string, string, map[string]string) string
+genki/dsl: func HostShell(context.Context, *RunRuntime, string, string, []string) int
+genki/dsl: const LIBRARY_SOURCES untyped string
+genki/dsl: type LocalHost struct
+genki/dsl: method (*LocalHost) AddMask(string)
+genki/dsl: method (*LocalHost) Emit(protocol.Message)
+genki/dsl: method (*LocalHost) IsHost_()
+genki/dsl: method (*LocalHost) Request(string, string, map[string]string) string
+genki/dsl: type LocalSources struct
+genki/dsl: method (*LocalSources) Action(string, map[string]string) string
+genki/dsl: method (*LocalSources) Data(string) string
+genki/dsl: method (*LocalSources) Secret(string) string
+genki/dsl: const MASK untyped string
+genki/dsl: func MarkStages(Node, *RunRuntime, StageStatus)
+genki/dsl: type Masker struct
+genki/dsl: method (*Masker) Add(string)
+genki/dsl: method (*Masker) Mask(string) string
+genki/dsl: func NewAgentFlags(bool, map[string]string, *string, *string, string, bool) *AgentFlags
+genki/dsl: func NewDockerScope(*StageScope, string) *DockerScope
+genki/dsl: func NewGenkiRequestError(string) *GenkiRequestError
+genki/dsl: func NewLocalHost(string, bool, func(string), func() string) *LocalHost
+genki/dsl: func NewLocalSources(string) *LocalSources
+genki/dsl: func NewMasker() *Masker
+genki/dsl: func NewParallel([]Node) *Parallel
+genki/dsl: func NewParam(string, string, []string) *Param
+genki/dsl: func NewPipeline(string, []*Param, *Sequence, *PostBlocks) *Pipeline
+genki/dsl: func NewPipelineBuilder(string, map[string]struct{}) *PipelineBuilder
+genki/dsl: func NewPipelineException(string) *PipelineException
+genki/dsl: func NewPostBlocks(func(*StageScope), func(*StageScope), func(*StageScope)) *PostBlocks
+genki/dsl: func NewPostBuilder() *PostBuilder
+genki/dsl: func NewRunOptions(string, map[string]string, *string, *string, bool, string) *RunOptions
+genki/dsl: func NewRunRuntime(Host, *RunOptions, map[string]string) *RunRuntime
+genki/dsl: func NewSequence([]Node) *Sequence
+genki/dsl: func NewSocketHost(*protocol.NdjsonWriter, context.Context, func()) *SocketHost
+genki/dsl: func NewStage(string, func(*StageScope)) *Stage
+genki/dsl: func NewStageScope(string, *RunRuntime, context.Context) *StageScope
+genki/dsl: func NewStageSkipped() *StageSkipped
+genki/dsl: func NewStepFailed(string) *StepFailed
+genki/dsl: type Node closed interface
+genki/dsl: type Parallel struct
+genki/dsl: field Parallel.Children []Node
+genki/dsl: type Param struct
+genki/dsl: field Param.Choices []string
+genki/dsl: field Param.Default string
+genki/dsl: field Param.Name string
+genki/dsl: func ParseAgentFlags([]string) *AgentFlags
+genki/dsl: type Pipeline struct
+genki/dsl: field Pipeline.Name string
+genki/dsl: field Pipeline.Params []*Param
+genki/dsl: field Pipeline.Post *PostBlocks
+genki/dsl: field Pipeline.Root *Sequence
+genki/dsl: type PipelineBuilder struct
+genki/dsl: method (*PipelineBuilder) Build() *Pipeline
+genki/dsl: method (*PipelineBuilder) Parallel(func(*PipelineBuilder))
+genki/dsl: method (*PipelineBuilder) Param(string, string, []string)
+genki/dsl: method (*PipelineBuilder) Post(func(*PostBuilder))
+genki/dsl: method (*PipelineBuilder) Sequence(func(*PipelineBuilder))
+genki/dsl: method (*PipelineBuilder) Stage(string, func(*StageScope))
+genki/dsl: type PipelineException struct
+genki/dsl: field PipelineException.ExceptionBase rt.ExceptionBase
+genki/dsl: method (*PipelineException) AddSuppressed(rt.Throwable)
+genki/dsl: method (*PipelineException) Cause() rt.Throwable
+genki/dsl: method (*PipelineException) Error() string
+genki/dsl: method (*PipelineException) Kind() string
+genki/dsl: method (*PipelineException) Message() *string
+genki/dsl: method (*PipelineException) Stack() []uintptr
+genki/dsl: method (*PipelineException) String() string
+genki/dsl: method (*PipelineException) Suppressed() []rt.Throwable
+genki/dsl: method (*PipelineException) Unwrap() error
+genki/dsl: func PipelineMain(string, func(*PipelineBuilder))
+genki/dsl: func PipelinePosition(string) *string
+genki/dsl: type PostBlocks struct
+genki/dsl: field PostBlocks.Always func(*StageScope)
+genki/dsl: field PostBlocks.Failure func(*StageScope)
+genki/dsl: field PostBlocks.Success func(*StageScope)
+genki/dsl: type PostBuilder struct
+genki/dsl: method (*PostBuilder) Always(func(*StageScope))
+genki/dsl: method (*PostBuilder) Build() *PostBlocks
+genki/dsl: method (*PostBuilder) Failure(func(*StageScope))
+genki/dsl: method (*PostBuilder) Success(func(*StageScope))
+genki/dsl: func ProtocolError(string) int
+genki/dsl: func ReadStdinLine() string
+genki/dsl: func ResolveParams(*Pipeline, map[string]string) map[string]string
+genki/dsl: func RunAgent([]string, *Pipeline) int
+genki/dsl: func RunBody(string, func(*StageScope), *RunRuntime, context.Context) StageStatus
+genki/dsl: func RunLocal(*Pipeline, *AgentFlags) int
+genki/dsl: func RunManaged(*Pipeline, *AgentFlags, string) int
+genki/dsl: func RunNode(Node, *RunRuntime, context.Context, map[string]struct{}) StageStatus
+genki/dsl: type RunOptions struct
+genki/dsl: field RunOptions.From *string
+genki/dsl: field RunOptions.NoDocker bool
+genki/dsl: field RunOptions.Only *string
+genki/dsl: field RunOptions.Params map[string]string
+genki/dsl: field RunOptions.RunId string
+genki/dsl: field RunOptions.Workspace string
+genki/dsl: func RunParallel([]Node, *RunRuntime, context.Context, map[string]struct{}) StageStatus
+genki/dsl: func RunPost(*PostBlocks, *RunRuntime, RunStatus)
+genki/dsl: type RunRuntime struct
+genki/dsl: field RunRuntime.Host Host
+genki/dsl: field RunRuntime.Masker *Masker
+genki/dsl: field RunRuntime.Opts *RunOptions
+genki/dsl: field RunRuntime.Params map[string]string
+genki/dsl: method (*RunRuntime) AddMask(string)
+genki/dsl: method (*RunRuntime) Emit(protocol.Message)
+genki/dsl: method (*RunRuntime) Log(string, string, string)
+genki/dsl: func RunSequence([]Node, *RunRuntime, context.Context, map[string]struct{}) StageStatus
+genki/dsl: func RunStage(*Stage, *RunRuntime, context.Context, map[string]struct{}) StageStatus
+genki/dsl: type RunStatus int
+genki/dsl: method (RunStatus) String() string
+genki/dsl: const RunStatusCancelled RunStatus
+genki/dsl: var RunStatusEntries []RunStatus
+genki/dsl: const RunStatusFailed RunStatus
+genki/dsl: const RunStatusSucceeded RunStatus
+genki/dsl: func RunStatusValueOf(string) RunStatus
+genki/dsl: func SelectedStages(*Pipeline, *RunOptions) map[string]struct{}
+genki/dsl: type Sequence struct
+genki/dsl: field Sequence.Children []Node
+genki/dsl: func ShortSourcePath(string) string
+genki/dsl: type SocketHost struct
+genki/dsl: method (*SocketHost) AddMask(string)
+genki/dsl: method (*SocketHost) Emit(protocol.Message)
+genki/dsl: method (*SocketHost) IsHost_()
+genki/dsl: method (*SocketHost) IsLost() bool
+genki/dsl: method (*SocketHost) ReadLoop(*protocol.NdjsonReader)
+genki/dsl: method (*SocketHost) Request(string, string, map[string]string) string
+genki/dsl: type Stage struct
+genki/dsl: field Stage.Body func(*StageScope)
+genki/dsl: field Stage.Name string
+genki/dsl: func StageNames(Node) []string
+genki/dsl: type StageScope struct
+genki/dsl: field StageScope.Ctx context.Context
+genki/dsl: field StageScope.Rt *RunRuntime
+genki/dsl: field StageScope.StageName string
+genki/dsl: method (*StageScope) Action(string, map[string]string) string
+genki/dsl: method (*StageScope) Archive(string)
+genki/dsl: method (*StageScope) BeginStep(string, string) int
+genki/dsl: method (*StageScope) Data(string) string
+genki/dsl: method (*StageScope) Docker(string, func(*DockerScope))
+genki/dsl: method (*StageScope) EndStep(int, int)
+genki/dsl: method (*StageScope) Input(string)
+genki/dsl: method (*StageScope) OnlyIf(func() bool)
+genki/dsl: method (*StageScope) Param(string) string
+genki/dsl: method (*StageScope) Secret(string) string
+genki/dsl: method (*StageScope) Sh(string)
+genki/dsl: type StageSkipped struct
+genki/dsl: field StageSkipped.ExceptionBase rt.ExceptionBase
+genki/dsl: method (*StageSkipped) AddSuppressed(rt.Throwable)
+genki/dsl: method (*StageSkipped) Cause() rt.Throwable
+genki/dsl: method (*StageSkipped) Error() string
+genki/dsl: method (*StageSkipped) Kind() string
+genki/dsl: method (*StageSkipped) Message() *string
+genki/dsl: method (*StageSkipped) Stack() []uintptr
+genki/dsl: method (*StageSkipped) String() string
+genki/dsl: method (*StageSkipped) Suppressed() []rt.Throwable
+genki/dsl: method (*StageSkipped) Unwrap() error
+genki/dsl: type StageStatus int
+genki/dsl: method (StageStatus) String() string
+genki/dsl: const StageStatusCancelled StageStatus
+genki/dsl: var StageStatusEntries []StageStatus
+genki/dsl: const StageStatusFailed StageStatus
+genki/dsl: const StageStatusPending StageStatus
+genki/dsl: const StageStatusRunning StageStatus
+genki/dsl: const StageStatusSkipped StageStatus
+genki/dsl: const StageStatusSucceeded StageStatus
+genki/dsl: func StageStatusValueOf(string) StageStatus
+genki/dsl: const StageStatusWaitingInput StageStatus
+genki/dsl: type StepFailed struct
+genki/dsl: field StepFailed.ExceptionBase rt.ExceptionBase
+genki/dsl: method (*StepFailed) AddSuppressed(rt.Throwable)
+genki/dsl: method (*StepFailed) Cause() rt.Throwable
+genki/dsl: method (*StepFailed) Error() string
+genki/dsl: method (*StepFailed) Kind() string
+genki/dsl: method (*StepFailed) Message() *string
+genki/dsl: method (*StepFailed) Stack() []uintptr
+genki/dsl: method (*StepFailed) String() string
+genki/dsl: method (*StepFailed) Suppressed() []rt.Throwable
+genki/dsl: method (*StepFailed) Unwrap() error
+genki/dsl: func UsageError(string) int
+genki/dsl: func WireRunStatus(RunStatus) string
+genki/dsl: func WireStageStatus(StageStatus) string
+genki/dsl: func WithPosition(string, *string) string
+genki/dsl: func WriteErr(string)
+genki/dsl/docker: type DockerContainer struct
+genki/dsl/docker: field DockerContainer.Id string
+genki/dsl/docker: field DockerContainer.Removed bool
+genki/dsl/docker: field DockerContainer.Stop chan struct{}
+genki/dsl/docker: type DockerException struct
+genki/dsl/docker: field DockerException.ExceptionBase rt.ExceptionBase
+genki/dsl/docker: method (*DockerException) AddSuppressed(rt.Throwable)
+genki/dsl/docker: method (*DockerException) Cause() rt.Throwable
+genki/dsl/docker: method (*DockerException) Error() string
+genki/dsl/docker: method (*DockerException) Kind() string
+genki/dsl/docker: method (*DockerException) Message() *string
+genki/dsl/docker: method (*DockerException) Stack() []uintptr
+genki/dsl/docker: method (*DockerException) String() string
+genki/dsl/docker: method (*DockerException) Suppressed() []rt.Throwable
+genki/dsl/docker: method (*DockerException) Unwrap() error
+genki/dsl/docker: type DockerRunner struct
+genki/dsl/docker: method (*DockerRunner) Close()
+genki/dsl/docker: method (*DockerRunner) ContainersWithLabel(string, string) []string
+genki/dsl/docker: method (*DockerRunner) ContainersWithLabelKey(string) []string
+genki/dsl/docker: method (*DockerRunner) EnsureImage(string)
+genki/dsl/docker: method (*DockerRunner) Exec(*DockerContainer, []string, func(string, string)) int
+genki/dsl/docker: method (*DockerRunner) HasImage(string) bool
+genki/dsl/docker: method (*DockerRunner) Ping() bool
+genki/dsl/docker: method (*DockerRunner) Remove(*DockerContainer)
+genki/dsl/docker: method (*DockerRunner) RunToExit(*OneShot, func(string, string)) int
+genki/dsl/docker: method (*DockerRunner) StartContainer(string, string, []string, map[string]string) *DockerContainer
+genki/dsl/docker: type LineWriter struct
+genki/dsl/docker: field LineWriter.Failure string
+genki/dsl/docker: method (*LineWriter) Flush()
+genki/dsl/docker: method (*LineWriter) Write([]byte) (int, error)
+genki/dsl/docker: method (*LineWriter) Write_([]int8) int
+genki/dsl/docker: func NewDockerContainer(string) *DockerContainer
+genki/dsl/docker: func NewDockerException(string) *DockerException
+genki/dsl/docker: func NewDockerRunner(*client.Client, context.Context) *DockerRunner
+genki/dsl/docker: func NewLineWriter(string, func(string, string)) *LineWriter
+genki/dsl/docker: func NewOneShot(string, []string, []string, []string, string, string, map[string]string) *OneShot
+genki/dsl/docker: type OneShot struct
+genki/dsl/docker: field OneShot.Binds []string
+genki/dsl/docker: field OneShot.Cmd []string
+genki/dsl/docker: field OneShot.Env []string
+genki/dsl/docker: field OneShot.Image string
+genki/dsl/docker: field OneShot.Labels map[string]string
+genki/dsl/docker: field OneShot.User string
+genki/dsl/docker: field OneShot.WorkDir string
+genki/dsl/docker: func OpenDocker(context.Context) *DockerRunner
+genki/dsl/docker: func StageLabels(string, string) map[string]string
+genki/host: func AgentEnv(string) []string
+genki/host: type AgentLauncher interface
+genki/host: imethod AgentLauncher.IsAgentLauncher_()
+genki/host: imethod AgentLauncher.Launch(*AgentSpec) *AgentProcess
+genki/host: type AgentProcess struct
+genki/host: field AgentProcess.Done chan bool
+genki/host: method (*AgentProcess) Begin()
+genki/host: method (*AgentProcess) EscalateInBackground(int64, int64)
+genki/host: method (*AgentProcess) IsDone() bool
+genki/host: method (*AgentProcess) Kill()
+genki/host: method (*AgentProcess) Pid() int
+genki/host: method (*AgentProcess) Terminate()
+genki/host: method (*AgentProcess) Wait() int
+genki/host: method (*AgentProcess) WaitWithGrace(int64, int64) int
+genki/host: method (*AgentProcess) WatchNeverConnected(int64, chan bool, func())
+genki/host: type AgentSpec struct
+genki/host: field AgentSpec.Args []string
+genki/host: field AgentSpec.Binary string
+genki/host: field AgentSpec.Dir string
+genki/host: field AgentSpec.Env []string
+genki/host: field AgentSpec.LogPath string
+genki/host: type HostResult struct
+genki/host: field HostResult.Lost bool
+genki/host: field HostResult.Reason string
+genki/host: field HostResult.Status string
+genki/host: method (*HostResult) Copy(string, bool, string) *HostResult
+genki/host: method (*HostResult) Equals(any) bool
+genki/host: method (*HostResult) HashCode() int
+genki/host: method (*HostResult) String() string
+genki/host: const KILL_AFTER_MS int64
+genki/host: type LocalRequestHandler struct
+genki/host: method (*LocalRequestHandler) Handle(string, string, map[string]string) string
+genki/host: method (*LocalRequestHandler) IsRequestHandler_()
+genki/host: const NO_CONNECT_GRACE_MS int64
+genki/host: func NewAgentProcess(*exec.Cmd, *os.File) *AgentProcess
+genki/host: func NewAgentSpec(string, []string, []string, string, string) *AgentSpec
+genki/host: func NewHostResult(string, bool, string) *HostResult
+genki/host: func NewLocalRequestHandler(string, bool, func(string, string) bool, func(string)) *LocalRequestHandler
+genki/host: func NewProcessLauncher() *ProcessLauncher
+genki/host: func NewRunConfig(string, map[string]string, string, []string) *RunConfig
+genki/host: func NewRunHost(*RunConfig, RequestHandler, func(protocol.Message)) *RunHost
+genki/host: type ProcessLauncher struct
+genki/host: method (*ProcessLauncher) IsAgentLauncher_()
+genki/host: method (*ProcessLauncher) Launch(*AgentSpec) *AgentProcess
+genki/host: type RequestHandler interface
+genki/host: imethod RequestHandler.Handle(string, string, map[string]string) string
+genki/host: imethod RequestHandler.IsRequestHandler_()
+genki/host: type RunConfig struct
+genki/host: field RunConfig.MaskList []string
+genki/host: field RunConfig.Params map[string]string
+genki/host: field RunConfig.RunId string
+genki/host: field RunConfig.Workspace string
+genki/host: type RunHost struct
+genki/host: field RunHost.SocketPath string
+genki/host: method (*RunHost) Cancel(string)
+genki/host: method (*RunHost) Serve(context.Context) *HostResult
+genki/host: func StartAgent(*AgentSpec) *AgentProcess
+genki/host: const TERM_AFTER_MS int64
+genki/protocol: type AgentGraph struct
+genki/protocol: field AgentGraph.Children []*StageNode
+genki/protocol: field AgentGraph.Name string
+genki/protocol: field AgentGraph.Parallel bool
+genki/protocol: field AgentGraph.Params []string
+genki/protocol: method (*AgentGraph) Copy(string, []*StageNode, bool, []string) *AgentGraph
+genki/protocol: method (*AgentGraph) Equals(any) bool
+genki/protocol: method (*AgentGraph) HashCode() int
+genki/protocol: method (*AgentGraph) String() string
+genki/protocol: type ArtifactMsg struct
+genki/protocol: field ArtifactMsg.Path string
+genki/protocol: field ArtifactMsg.Sha256 string
+genki/protocol: field ArtifactMsg.Size int64
+genki/protocol: method (*ArtifactMsg) Copy(string, int64, string) *ArtifactMsg
+genki/protocol: method (*ArtifactMsg) Equals(any) bool
+genki/protocol: method (*ArtifactMsg) HashCode() int
+genki/protocol: method (*ArtifactMsg) String() string
+genki/protocol: method (*ArtifactMsg) Type() string
+genki/protocol: type Cancel struct
+genki/protocol: field Cancel.Reason string
+genki/protocol: method (*Cancel) Copy(string) *Cancel
+genki/protocol: method (*Cancel) Equals(any) bool
+genki/protocol: method (*Cancel) HashCode() int
+genki/protocol: method (*Cancel) String() string
+genki/protocol: method (*Cancel) Type() string
+genki/protocol: func Decode(string) Message
+genki/protocol: func DecodeEnvelope(string) *Envelope
+genki/protocol: func Encode(Message, int64) string
+genki/protocol: type Envelope struct
+genki/protocol: field Envelope.Ts int64
+genki/protocol: field Envelope.Type string
+genki/protocol: field Envelope.V int
+genki/protocol: method (*Envelope) Copy(int, string, int64) *Envelope
+genki/protocol: method (*Envelope) Equals(any) bool
+genki/protocol: method (*Envelope) HashCode() int
+genki/protocol: method (*Envelope) String() string
+genki/protocol: type Hello struct
+genki/protocol: field Hello.AgentVersion string
+genki/protocol: field Hello.Graph *StageNode
+genki/protocol: field Hello.Pipeline string
+genki/protocol: field Hello.Protocol int
+genki/protocol: method (*Hello) Copy(int, string, string, *StageNode) *Hello
+genki/protocol: method (*Hello) Equals(any) bool
+genki/protocol: method (*Hello) HashCode() int
+genki/protocol: method (*Hello) String() string
+genki/protocol: method (*Hello) Type() string
+genki/protocol: type Log struct
+genki/protocol: field Log.Cont bool
+genki/protocol: field Log.Line string
+genki/protocol: field Log.Stage string
+genki/protocol: field Log.Stream string
+genki/protocol: method (*Log) Copy(string, string, string, bool) *Log
+genki/protocol: method (*Log) Equals(any) bool
+genki/protocol: method (*Log) HashCode() int
+genki/protocol: method (*Log) String() string
+genki/protocol: method (*Log) Type() string
+genki/protocol: const MAX_LINE_BYTES untyped int
+genki/protocol: type Message closed interface
+genki/protocol: imethod Message.Type() string
+genki/protocol: type NdjsonReader struct
+genki/protocol: method (*NdjsonReader) Next() Message
+genki/protocol: type NdjsonWriter struct
+genki/protocol: method (*NdjsonWriter) Write(Message)
+genki/protocol: func NewAgentGraph(string, []*StageNode, bool, []string) *AgentGraph
+genki/protocol: func NewArtifactMsg(string, int64, string) *ArtifactMsg
+genki/protocol: func NewCancel(string) *Cancel
+genki/protocol: func NewEnvelope(int, string, int64) *Envelope
+genki/protocol: func NewHello(int, string, string, *StageNode) *Hello
+genki/protocol: func NewLog(string, string, string, bool) *Log
+genki/protocol: func NewNdjsonReader(io.Reader) *NdjsonReader
+genki/protocol: func NewNdjsonWriter(io.Writer) *NdjsonWriter
+genki/protocol: func NewProtocolException(string) *ProtocolException
+genki/protocol: func NewReject(string) *Reject
+genki/protocol: func NewRequest(int64, string, string, map[string]string) *Request
+genki/protocol: func NewResponse(int64, bool, string, string) *Response
+genki/protocol: func NewRunEnd(string) *RunEnd
+genki/protocol: func NewRunMeta(string, string, int64, int64, int64, string, string, map[string]string) *RunMeta
+genki/protocol: func NewStageEnd(string, string, int64) *StageEnd
+genki/protocol: func NewStageNode(string, []*StageNode, bool) *StageNode
+genki/protocol: func NewStageStart(string) *StageStart
+genki/protocol: func NewStepEnd(string, int, int) *StepEnd
+genki/protocol: func NewStepStart(string, int, string) *StepStart
+genki/protocol: func NewWelcome(string, map[string]string, string, []string) *Welcome
+genki/protocol: const PROTOCOL_VERSION untyped int
+genki/protocol: type ProtocolException struct
+genki/protocol: field ProtocolException.ExceptionBase rt.ExceptionBase
+genki/protocol: method (*ProtocolException) AddSuppressed(rt.Throwable)
+genki/protocol: method (*ProtocolException) Cause() rt.Throwable
+genki/protocol: method (*ProtocolException) Error() string
+genki/protocol: method (*ProtocolException) Kind() string
+genki/protocol: method (*ProtocolException) Message() *string
+genki/protocol: method (*ProtocolException) Stack() []uintptr
+genki/protocol: method (*ProtocolException) String() string
+genki/protocol: method (*ProtocolException) Suppressed() []rt.Throwable
+genki/protocol: method (*ProtocolException) Unwrap() error
+genki/protocol: type Reject struct
+genki/protocol: field Reject.Reason string
+genki/protocol: method (*Reject) Copy(string) *Reject
+genki/protocol: method (*Reject) Equals(any) bool
+genki/protocol: method (*Reject) HashCode() int
+genki/protocol: method (*Reject) String() string
+genki/protocol: method (*Reject) Type() string
+genki/protocol: type Request struct
+genki/protocol: field Request.Args map[string]string
+genki/protocol: field Request.Id int64
+genki/protocol: field Request.Kind string
+genki/protocol: field Request.Name string
+genki/protocol: method (*Request) Copy(int64, string, string, map[string]string) *Request
+genki/protocol: method (*Request) Equals(any) bool
+genki/protocol: method (*Request) HashCode() int
+genki/protocol: method (*Request) String() string
+genki/protocol: method (*Request) Type() string
+genki/protocol: type Response struct
+genki/protocol: field Response.Error string
+genki/protocol: field Response.Id int64
+genki/protocol: field Response.Ok bool
+genki/protocol: field Response.Value string
+genki/protocol: method (*Response) Copy(int64, bool, string, string) *Response
+genki/protocol: method (*Response) Equals(any) bool
+genki/protocol: method (*Response) HashCode() int
+genki/protocol: method (*Response) String() string
+genki/protocol: method (*Response) Type() string
+genki/protocol: type RunEnd struct
+genki/protocol: field RunEnd.Status string
+genki/protocol: method (*RunEnd) Copy(string) *RunEnd
+genki/protocol: method (*RunEnd) Equals(any) bool
+genki/protocol: method (*RunEnd) HashCode() int
+genki/protocol: method (*RunEnd) String() string
+genki/protocol: method (*RunEnd) Type() string
+genki/protocol: type RunMeta struct
+genki/protocol: field RunMeta.AgentBuildId int64
+genki/protocol: field RunMeta.CommitSha string
+genki/protocol: field RunMeta.Error string
+genki/protocol: field RunMeta.FinishedAt int64
+genki/protocol: field RunMeta.Params map[string]string
+genki/protocol: field RunMeta.Ref string
+genki/protocol: field RunMeta.StartedAt int64
+genki/protocol: field RunMeta.Status string
+genki/protocol: method (*RunMeta) Copy(string, string, int64, int64, int64, string, string, map[string]string) *RunMeta
+genki/protocol: method (*RunMeta) Equals(any) bool
+genki/protocol: method (*RunMeta) HashCode() int
+genki/protocol: method (*RunMeta) String() string
+genki/protocol: method (*RunMeta) Type() string
+genki/protocol: type StageEnd struct
+genki/protocol: field StageEnd.DurationMs int64
+genki/protocol: field StageEnd.Stage string
+genki/protocol: field StageEnd.Status string
+genki/protocol: method (*StageEnd) Copy(string, string, int64) *StageEnd
+genki/protocol: method (*StageEnd) Equals(any) bool
+genki/protocol: method (*StageEnd) HashCode() int
+genki/protocol: method (*StageEnd) String() string
+genki/protocol: method (*StageEnd) Type() string
+genki/protocol: type StageNode struct
+genki/protocol: field StageNode.Children []*StageNode
+genki/protocol: field StageNode.Name string
+genki/protocol: field StageNode.Parallel bool
+genki/protocol: method (*StageNode) Copy(string, []*StageNode, bool) *StageNode
+genki/protocol: method (*StageNode) Equals(any) bool
+genki/protocol: method (*StageNode) HashCode() int
+genki/protocol: method (*StageNode) String() string
+genki/protocol: type StageStart struct
+genki/protocol: field StageStart.Stage string
+genki/protocol: method (*StageStart) Copy(string) *StageStart
+genki/protocol: method (*StageStart) Equals(any) bool
+genki/protocol: method (*StageStart) HashCode() int
+genki/protocol: method (*StageStart) String() string
+genki/protocol: method (*StageStart) Type() string
+genki/protocol: type StepEnd struct
+genki/protocol: field StepEnd.ExitCode int
+genki/protocol: field StepEnd.Stage string
+genki/protocol: field StepEnd.Step int
+genki/protocol: method (*StepEnd) Copy(string, int, int) *StepEnd
+genki/protocol: method (*StepEnd) Equals(any) bool
+genki/protocol: method (*StepEnd) HashCode() int
+genki/protocol: method (*StepEnd) String() string
+genki/protocol: method (*StepEnd) Type() string
+genki/protocol: type StepStart struct
+genki/protocol: field StepStart.Cmd string
+genki/protocol: field StepStart.Stage string
+genki/protocol: field StepStart.Step int
+genki/protocol: method (*StepStart) Copy(string, int, string) *StepStart
+genki/protocol: method (*StepStart) Equals(any) bool
+genki/protocol: method (*StepStart) HashCode() int
+genki/protocol: method (*StepStart) String() string
+genki/protocol: method (*StepStart) Type() string
+genki/protocol: type Welcome struct
+genki/protocol: field Welcome.MaskList []string
+genki/protocol: field Welcome.Params map[string]string
+genki/protocol: field Welcome.RunId string
+genki/protocol: field Welcome.Workspace string
+genki/protocol: method (*Welcome) Copy(string, map[string]string, string, []string) *Welcome
+genki/protocol: method (*Welcome) Equals(any) bool
+genki/protocol: method (*Welcome) HashCode() int
+genki/protocol: method (*Welcome) String() string
+genki/protocol: method (*Welcome) Type() string
+genki/sentinel: func AdminCommand([]string, string) int
+genki/sentinel: const DEFAULT_ADDR untyped string
+genki/sentinel: const DEFAULT_PORT untyped int
+genki/sentinel: const DEFAULT_URL untyped string
+genki/sentinel: func HomeDir(string) string
+genki/sentinel: func NewSentinelBuilder() *SentinelBuilder
+genki/sentinel: func NewSentinelConfig() *SentinelConfig
+genki/sentinel: func Sentinel([]string, func(*SentinelBuilder))
+genki/sentinel: type SentinelBuilder struct
+genki/sentinel: field SentinelBuilder.Config *SentinelConfig
+genki/sentinel: field SentinelBuilder.PluginConfigs map[string]map[string]string
+genki/sentinel: field SentinelBuilder.Plugins *[]plugins.Plugin
+genki/sentinel: method (*SentinelBuilder) Configure(func(*SentinelConfig))
+genki/sentinel: method (*SentinelBuilder) Install(plugins.Plugin, map[string]string)
+genki/sentinel: type SentinelConfig struct
+genki/sentinel: field SentinelConfig.BuildTimeoutS int64
+genki/sentinel: field SentinelConfig.BuilderImage string
+genki/sentinel: field SentinelConfig.BuilderLibraryDir string
+genki/sentinel: field SentinelConfig.Home string
+genki/sentinel: field SentinelConfig.InputTimeoutS int64
+genki/sentinel: field SentinelConfig.MaxConcurrentRuns int
+genki/sentinel: field SentinelConfig.PollMinIntervalS int64
+genki/sentinel: func ServeCommand([]string, *SentinelConfig, []plugins.Plugin, map[string]map[string]string)
+genki/sentinel: func VaultCommand([]string, string) int
+genki/sentinel/agents: type AgentBuilder interface
+genki/sentinel/agents: imethod AgentBuilder.Build(context.Context, *BuildRequest, func(string)) *BuildResult
+genki/sentinel/agents: imethod AgentBuilder.IsAgentBuilder_()
+genki/sentinel/agents: imethod AgentBuilder.RemoveBuildContainers()
+genki/sentinel/agents: type AgentException struct
+genki/sentinel/agents: field AgentException.Code string
+genki/sentinel/agents: field AgentException.Detail string
+genki/sentinel/agents: field AgentException.ExceptionBase rt.ExceptionBase
+genki/sentinel/agents: field AgentException.Status int
+genki/sentinel/agents: method (*AgentException) AddSuppressed(rt.Throwable)
+genki/sentinel/agents: method (*AgentException) Cause() rt.Throwable
+genki/sentinel/agents: method (*AgentException) Error() string
+genki/sentinel/agents: method (*AgentException) Kind() string
+genki/sentinel/agents: method (*AgentException) Message() *string
+genki/sentinel/agents: method (*AgentException) Stack() []uintptr
+genki/sentinel/agents: method (*AgentException) String() string
+genki/sentinel/agents: method (*AgentException) Suppressed() []rt.Throwable
+genki/sentinel/agents: method (*AgentException) Unwrap() error
+genki/sentinel/agents: type AgentRegistry struct
+genki/sentinel/agents: method (*AgentRegistry) BuildLog(*store.Repo, int64) *BuildLogText
+genki/sentinel/agents: method (*AgentRegistry) CanBuild() bool
+genki/sentinel/agents: method (*AgentRegistry) DeclaredOf(int64) []string
+genki/sentinel/agents: method (*AgentRegistry) Gc(int64)
+genki/sentinel/agents: method (*AgentRegistry) List(int64, int64, *int64) []*store.AgentBuild
+genki/sentinel/agents: method (*AgentRegistry) ListOfRepos([]int64, int64, *int64) []*store.AgentBuild
+genki/sentinel/agents: method (*AgentRegistry) Pin(*store.Repo, int64)
+genki/sentinel/agents: method (*AgentRegistry) RecoverBuilds() int
+genki/sentinel/agents: method (*AgentRegistry) RequestBuild(*store.Repo, string) *store.AgentBuild
+genki/sentinel/agents: method (*AgentRegistry) Resolve(context.Context, *store.Repo, string, func(int64)) *ResolvedAgent
+genki/sentinel/agents: method (*AgentRegistry) StoreUpload(int64, io.Reader, string) *UploadResult
+genki/sentinel/agents: const BUILD_LABEL untyped string
+genki/sentinel/agents: const BUILD_LOG_BATCH_LINES untyped int
+genki/sentinel/agents: const BUILD_LOG_FLUSH_MS untyped int
+genki/sentinel/agents: type BuildEvents interface
+genki/sentinel/agents: imethod BuildEvents.IsBuildEvents_()
+genki/sentinel/agents: imethod BuildEvents.Log(int64, []string)
+genki/sentinel/agents: imethod BuildEvents.Updated(*store.AgentBuild)
+genki/sentinel/agents: type BuildLogSink struct
+genki/sentinel/agents: method (*BuildLogSink) Close()
+genki/sentinel/agents: method (*BuildLogSink) FirstDiagnostic() string
+genki/sentinel/agents: method (*BuildLogSink) Line(string)
+genki/sentinel/agents: type BuildLogText struct
+genki/sentinel/agents: field BuildLogText.Build *store.AgentBuild
+genki/sentinel/agents: field BuildLogText.Log string
+genki/sentinel/agents: field BuildLogText.Truncated bool
+genki/sentinel/agents: type BuildRequest struct
+genki/sentinel/agents: field BuildRequest.BuildId int64
+genki/sentinel/agents: field BuildRequest.PipelineDir string
+genki/sentinel/agents: field BuildRequest.RepoId int64
+genki/sentinel/agents: field BuildRequest.TreeSha256 string
+genki/sentinel/agents: field BuildRequest.WorkDir string
+genki/sentinel/agents: type BuildResult struct
+genki/sentinel/agents: field BuildResult.Ok bool
+genki/sentinel/agents: field BuildResult.Reason string
+genki/sentinel/agents: func CleanDiagnostic(string) string
+genki/sentinel/agents: func CopyTree(string, string, map[string]struct{})
+genki/sentinel/agents: const DEFAULT_BUILDER_IMAGE untyped string
+genki/sentinel/agents: const DEFAULT_BUILD_TIMEOUT_S int64
+genki/sentinel/agents: type DockerAgentBuilder struct
+genki/sentinel/agents: method (*DockerAgentBuilder) Build(context.Context, *BuildRequest, func(string)) *BuildResult
+genki/sentinel/agents: method (*DockerAgentBuilder) IsAgentBuilder_()
+genki/sentinel/agents: method (*DockerAgentBuilder) RemoveBuildContainers()
+genki/sentinel/agents: func GraphParams(string) []string
+genki/sentinel/agents: func IsDiagnostic(string) bool
+genki/sentinel/agents: func IsDirectory(string) bool
+genki/sentinel/agents: const KEEP_READY untyped int
+genki/sentinel/agents: var LIBRARY_COPY_SKIP map[string]struct{}
+genki/sentinel/agents: const MAX_AGENT_BYTES int64
+genki/sentinel/agents: const MAX_LOG_BYTES untyped int
+genki/sentinel/agents: func NewAgentException(int, string, string) *AgentException
+genki/sentinel/agents: func NewAgentRegistry(string, *store.AgentBuildRepo, *store.RepoRepo, AgentBuilder, BuildEvents, string, context.Context) *AgentRegistry
+genki/sentinel/agents: func NewBuildLogSink(int64, string, BuildEvents) *BuildLogSink
+genki/sentinel/agents: func NewBuildLogText(*store.AgentBuild, bool, string) *BuildLogText
+genki/sentinel/agents: func NewBuildRequest(int64, int64, string, string, string) *BuildRequest
+genki/sentinel/agents: func NewBuildResult(bool, string) *BuildResult
+genki/sentinel/agents: func NewDockerAgentBuilder(string, int64) *DockerAgentBuilder
+genki/sentinel/agents: func NewNoBuildEvents() *NoBuildEvents
+genki/sentinel/agents: func NewResolvedAgent(int64, string) *ResolvedAgent
+genki/sentinel/agents: func NewTreeEntry(string, string, string, bool) *TreeEntry
+genki/sentinel/agents: func NewUploadResult(*store.AgentBuild, bool) *UploadResult
+genki/sentinel/agents: type NoBuildEvents struct
+genki/sentinel/agents: method (*NoBuildEvents) IsBuildEvents_()
+genki/sentinel/agents: method (*NoBuildEvents) Log(int64, []string)
+genki/sentinel/agents: method (*NoBuildEvents) Updated(*store.AgentBuild)
+genki/sentinel/agents: func ProgramOf(string) string
+genki/sentinel/agents: type ResolvedAgent struct
+genki/sentinel/agents: field ResolvedAgent.Id int64
+genki/sentinel/agents: field ResolvedAgent.Path string
+genki/sentinel/agents: var TREE_HASH_SKIP map[string]struct{}
+genki/sentinel/agents: type TreeEntry struct
+genki/sentinel/agents: field TreeEntry.Abs string
+genki/sentinel/agents: field TreeEntry.Exec bool
+genki/sentinel/agents: field TreeEntry.Link string
+genki/sentinel/agents: field TreeEntry.Rel string
+genki/sentinel/agents: func TreeHash(string) string
+genki/sentinel/agents: func UndeclaredNames([]string, map[string]string) []string
+genki/sentinel/agents: type UploadResult struct
+genki/sentinel/agents: field UploadResult.Build *store.AgentBuild
+genki/sentinel/agents: field UploadResult.Created bool
+genki/sentinel/agents: const VOLUME_GOKT_CACHE untyped string
+genki/sentinel/agents: const VOLUME_GOMOD untyped string
+genki/sentinel/agents: func WalkTree(string, map[string]struct{}) []*TreeEntry
+genki/sentinel/api: func ActorOf(*auth.Principal) string
+genki/sentinel/api: type AgentBuildLog struct
+genki/sentinel/api: field AgentBuildLog.BuildId int64
+genki/sentinel/api: field AgentBuildLog.Lines []string
+genki/sentinel/api: method (*AgentBuildLog) Copy(int64, []string) *AgentBuildLog
+genki/sentinel/api: method (*AgentBuildLog) Equals(any) bool
+genki/sentinel/api: method (*AgentBuildLog) HashCode() int
+genki/sentinel/api: method (*AgentBuildLog) String() string
+genki/sentinel/api: func AgentBuildTopic(int64) string
+genki/sentinel/api: type AgentDto struct
+genki/sentinel/api: field AgentDto.BinSha256 string
+genki/sentinel/api: field AgentDto.CreatedAt int64
+genki/sentinel/api: field AgentDto.Error string
+genki/sentinel/api: field AgentDto.GraphJson string
+genki/sentinel/api: field AgentDto.Id int64
+genki/sentinel/api: field AgentDto.RepoId int64
+genki/sentinel/api: field AgentDto.Source string
+genki/sentinel/api: field AgentDto.Status string
+genki/sentinel/api: field AgentDto.TreeSha256 string
+genki/sentinel/api: method (*AgentDto) Copy(int64, int64, string, string, string, string, string, string, int64) *AgentDto
+genki/sentinel/api: method (*AgentDto) Equals(any) bool
+genki/sentinel/api: method (*AgentDto) HashCode() int
+genki/sentinel/api: method (*AgentDto) String() string
+genki/sentinel/api: type AgentLogDto struct
+genki/sentinel/api: field AgentLogDto.AgentId int64
+genki/sentinel/api: field AgentLogDto.Error string
+genki/sentinel/api: field AgentLogDto.Log string
+genki/sentinel/api: field AgentLogDto.Status string
+genki/sentinel/api: field AgentLogDto.Truncated bool
+genki/sentinel/api: method (*AgentLogDto) Copy(int64, string, string, bool, string) *AgentLogDto
+genki/sentinel/api: method (*AgentLogDto) Equals(any) bool
+genki/sentinel/api: method (*AgentLogDto) HashCode() int
+genki/sentinel/api: method (*AgentLogDto) String() string
+genki/sentinel/api: func Allowed(http.ResponseWriter, int) bool
+genki/sentinel/api: type ApiDeps struct
+genki/sentinel/api: field ApiDeps.Authenticate func(string) *auth.Principal
+genki/sentinel/api: field ApiDeps.Authorize func(*auth.Principal, string) int
+genki/sentinel/api: field ApiDeps.Services *ApiServices
+genki/sentinel/api: field ApiDeps.SetupRequired func() bool
+genki/sentinel/api: field ApiDeps.VaultState func() string
+genki/sentinel/api: func ApiMux(*ApiDeps, *Hub) *http.ServeMux
+genki/sentinel/api: type ApiServices struct
+genki/sentinel/api: field ApiServices.AgentBuilds *runs.AgentBuildService
+genki/sentinel/api: field ApiServices.Agents *agents.AgentRegistry
+genki/sentinel/api: field ApiServices.Audit *store.AuditRepo
+genki/sentinel/api: field ApiServices.Authz *auth.Authz
+genki/sentinel/api: field ApiServices.Data *store.DataRepo
+genki/sentinel/api: field ApiServices.Members *store.MemberRepo
+genki/sentinel/api: field ApiServices.PluginRoutes []*plugins.PluginRoutes
+genki/sentinel/api: field ApiServices.PluginStatus func() []*plugins.PluginStatus
+genki/sentinel/api: field ApiServices.Repos *store.RepoRepo
+genki/sentinel/api: field ApiServices.RunRepo *store.RunRepo
+genki/sentinel/api: field ApiServices.Runs *runs.RunService
+genki/sentinel/api: field ApiServices.Secrets *store.SecretRepo
+genki/sentinel/api: field ApiServices.Tokens *auth.TokenService
+genki/sentinel/api: field ApiServices.TriggerService *runs.TriggerService
+genki/sentinel/api: field ApiServices.Triggers *store.TriggerRepo
+genki/sentinel/api: field ApiServices.Users *store.UserRepo
+genki/sentinel/api: field ApiServices.Vault *vault.Vault
+genki/sentinel/api: type AuditDto struct
+genki/sentinel/api: field AuditDto.Action string
+genki/sentinel/api: field AuditDto.Actor string
+genki/sentinel/api: field AuditDto.At int64
+genki/sentinel/api: field AuditDto.Id int64
+genki/sentinel/api: field AuditDto.Outcome string
+genki/sentinel/api: field AuditDto.RepoId *int64
+genki/sentinel/api: field AuditDto.SecretId *int64
+genki/sentinel/api: field AuditDto.SecretName string
+genki/sentinel/api: method (*AuditDto) Copy(int64, string, string, *int64, string, *int64, string, int64) *AuditDto
+genki/sentinel/api: method (*AuditDto) Equals(any) bool
+genki/sentinel/api: method (*AuditDto) HashCode() int
+genki/sentinel/api: method (*AuditDto) String() string
+genki/sentinel/api: func Authenticate(*http.Request, *ApiDeps) *auth.Principal
+genki/sentinel/api: const BACKFILL_CHUNK untyped int
+genki/sentinel/api: type BindableSecretDto struct
+genki/sentinel/api: field BindableSecretDto.Bound bool
+genki/sentinel/api: field BindableSecretDto.Name string
+genki/sentinel/api: field BindableSecretDto.RepoId *int64
+genki/sentinel/api: field BindableSecretDto.Scope string
+genki/sentinel/api: field BindableSecretDto.UpdatedAt int64
+genki/sentinel/api: method (*BindableSecretDto) Copy(string, string, *int64, int64, bool) *BindableSecretDto
+genki/sentinel/api: method (*BindableSecretDto) Equals(any) bool
+genki/sentinel/api: method (*BindableSecretDto) HashCode() int
+genki/sentinel/api: method (*BindableSecretDto) String() string
+genki/sentinel/api: type BuildAgentRequest struct
+genki/sentinel/api: field BuildAgentRequest.Ref string
+genki/sentinel/api: method (*BuildAgentRequest) Copy(string) *BuildAgentRequest
+genki/sentinel/api: method (*BuildAgentRequest) Equals(any) bool
+genki/sentinel/api: method (*BuildAgentRequest) HashCode() int
+genki/sentinel/api: method (*BuildAgentRequest) String() string
+genki/sentinel/api: func BuildApiDeps(*store.Store, string, *runs.RunService, *vault.Vault, *agents.AgentRegistry, *runs.TriggerService, []*plugins.PluginRoutes, func() []*plugins.PluginStatus) *ApiDeps
+genki/sentinel/api: const CLIENT_BUFFER untyped int
+genki/sentinel/api: const CLOSE_LAGGING untyped int
+genki/sentinel/api: type ClientFrame struct
+genki/sentinel/api: field ClientFrame.FromLine int64
+genki/sentinel/api: field ClientFrame.Topic string
+genki/sentinel/api: field ClientFrame.Type string
+genki/sentinel/api: method (*ClientFrame) Copy(string, string, int64) *ClientFrame
+genki/sentinel/api: method (*ClientFrame) Equals(any) bool
+genki/sentinel/api: method (*ClientFrame) HashCode() int
+genki/sentinel/api: method (*ClientFrame) String() string
+genki/sentinel/api: type CreateRepoRequest struct
+genki/sentinel/api: field CreateRepoRequest.AgentSource string
+genki/sentinel/api: field CreateRepoRequest.AllowConcurrent bool
+genki/sentinel/api: field CreateRepoRequest.DefaultBranch string
+genki/sentinel/api: field CreateRepoRequest.GitCredentialSecret string
+genki/sentinel/api: field CreateRepoRequest.Name string
+genki/sentinel/api: field CreateRepoRequest.RunTimeoutS int64
+genki/sentinel/api: field CreateRepoRequest.Url string
+genki/sentinel/api: method (*CreateRepoRequest) Copy(string, string, string, string, bool, int64, string) *CreateRepoRequest
+genki/sentinel/api: method (*CreateRepoRequest) Equals(any) bool
+genki/sentinel/api: method (*CreateRepoRequest) HashCode() int
+genki/sentinel/api: method (*CreateRepoRequest) String() string
+genki/sentinel/api: type CreateRepoTokenRequest struct
+genki/sentinel/api: field CreateRepoTokenRequest.ExpiresInDays *int64
+genki/sentinel/api: field CreateRepoTokenRequest.Label string
+genki/sentinel/api: method (*CreateRepoTokenRequest) Copy(string, *int64) *CreateRepoTokenRequest
+genki/sentinel/api: method (*CreateRepoTokenRequest) Equals(any) bool
+genki/sentinel/api: method (*CreateRepoTokenRequest) HashCode() int
+genki/sentinel/api: method (*CreateRepoTokenRequest) String() string
+genki/sentinel/api: type CreateTriggerRequest struct
+genki/sentinel/api: field CreateTriggerRequest.Enabled *bool
+genki/sentinel/api: field CreateTriggerRequest.IntervalS int64
+genki/sentinel/api: field CreateTriggerRequest.Kind string
+genki/sentinel/api: field CreateTriggerRequest.Params map[string]string
+genki/sentinel/api: field CreateTriggerRequest.Spec string
+genki/sentinel/api: method (*CreateTriggerRequest) Copy(string, string, int64, map[string]string, *bool) *CreateTriggerRequest
+genki/sentinel/api: method (*CreateTriggerRequest) Equals(any) bool
+genki/sentinel/api: method (*CreateTriggerRequest) HashCode() int
+genki/sentinel/api: method (*CreateTriggerRequest) String() string
+genki/sentinel/api: type CreateUserRequest struct
+genki/sentinel/api: field CreateUserRequest.IsAdmin bool
+genki/sentinel/api: field CreateUserRequest.Password string
+genki/sentinel/api: field CreateUserRequest.Username string
+genki/sentinel/api: method (*CreateUserRequest) Copy(string, string, bool) *CreateUserRequest
+genki/sentinel/api: method (*CreateUserRequest) Equals(any) bool
+genki/sentinel/api: method (*CreateUserRequest) HashCode() int
+genki/sentinel/api: method (*CreateUserRequest) String() string
+genki/sentinel/api: type CreatedRepoTokenDto struct
+genki/sentinel/api: field CreatedRepoTokenDto.CreatedAt *int64
+genki/sentinel/api: field CreatedRepoTokenDto.ExpiresAt *int64
+genki/sentinel/api: field CreatedRepoTokenDto.Id int64
+genki/sentinel/api: field CreatedRepoTokenDto.Label string
+genki/sentinel/api: field CreatedRepoTokenDto.LastUsedAt *int64
+genki/sentinel/api: field CreatedRepoTokenDto.RepoId int64
+genki/sentinel/api: field CreatedRepoTokenDto.Token string
+genki/sentinel/api: field CreatedRepoTokenDto.User string
+genki/sentinel/api: method (*CreatedRepoTokenDto) Copy(int64, int64, string, string, *int64, *int64, *int64, string) *CreatedRepoTokenDto
+genki/sentinel/api: method (*CreatedRepoTokenDto) Equals(any) bool
+genki/sentinel/api: method (*CreatedRepoTokenDto) HashCode() int
+genki/sentinel/api: method (*CreatedRepoTokenDto) String() string
+genki/sentinel/api: const DEFAULT_LIMIT int64
+genki/sentinel/api: const DEFAULT_LOG_LIMIT int64
+genki/sentinel/api: const DEFAULT_TOKEN_DAYS int64
+genki/sentinel/api: type DataDto struct
+genki/sentinel/api: field DataDto.Key string
+genki/sentinel/api: field DataDto.RepoId *int64
+genki/sentinel/api: field DataDto.Scope string
+genki/sentinel/api: field DataDto.Value string
+genki/sentinel/api: method (*DataDto) Copy(string, string, string, *int64) *DataDto
+genki/sentinel/api: method (*DataDto) Equals(any) bool
+genki/sentinel/api: method (*DataDto) HashCode() int
+genki/sentinel/api: method (*DataDto) String() string
+genki/sentinel/api: func EncodeFrame(any) string
+genki/sentinel/api: type ErrorBody struct
+genki/sentinel/api: field ErrorBody.Error *ErrorDetail
+genki/sentinel/api: method (*ErrorBody) Copy(*ErrorDetail) *ErrorBody
+genki/sentinel/api: method (*ErrorBody) Equals(any) bool
+genki/sentinel/api: method (*ErrorBody) HashCode() int
+genki/sentinel/api: method (*ErrorBody) String() string
+genki/sentinel/api: type ErrorDetail struct
+genki/sentinel/api: field ErrorDetail.Code string
+genki/sentinel/api: field ErrorDetail.Message string
+genki/sentinel/api: method (*ErrorDetail) Copy(string, string) *ErrorDetail
+genki/sentinel/api: method (*ErrorDetail) Equals(any) bool
+genki/sentinel/api: method (*ErrorDetail) HashCode() int
+genki/sentinel/api: method (*ErrorDetail) String() string
+genki/sentinel/api: type ErrorFrame struct
+genki/sentinel/api: field ErrorFrame.Code int
+genki/sentinel/api: field ErrorFrame.Topic string
+genki/sentinel/api: field ErrorFrame.Type string
+genki/sentinel/api: method (*ErrorFrame) Copy(string, string, int) *ErrorFrame
+genki/sentinel/api: method (*ErrorFrame) Equals(any) bool
+genki/sentinel/api: method (*ErrorFrame) HashCode() int
+genki/sentinel/api: method (*ErrorFrame) String() string
+genki/sentinel/api: func EventFrame(string, string, string) string
+genki/sentinel/api: func Guarded(http.ResponseWriter, func())
+genki/sentinel/api: func HandleFrame(*WsClient, []int8, *ApiDeps, *Hub)
+genki/sentinel/api: type Health struct
+genki/sentinel/api: field Health.Db string
+genki/sentinel/api: field Health.Ok bool
+genki/sentinel/api: field Health.Vault string
+genki/sentinel/api: method (*Health) Copy(bool, string, string) *Health
+genki/sentinel/api: method (*Health) Equals(any) bool
+genki/sentinel/api: method (*Health) HashCode() int
+genki/sentinel/api: method (*Health) String() string
+genki/sentinel/api: type HelloFrame struct
+genki/sentinel/api: field HelloFrame.ServerVersion string
+genki/sentinel/api: field HelloFrame.Type string
+genki/sentinel/api: field HelloFrame.User string
+genki/sentinel/api: method (*HelloFrame) Copy(string, string, string) *HelloFrame
+genki/sentinel/api: method (*HelloFrame) Equals(any) bool
+genki/sentinel/api: method (*HelloFrame) HashCode() int
+genki/sentinel/api: method (*HelloFrame) String() string
+genki/sentinel/api: type Hub struct
+genki/sentinel/api: method (*Hub) AddTap(func(string, string, string))
+genki/sentinel/api: method (*Hub) IsEventSink_()
+genki/sentinel/api: method (*Hub) Publish(string, string, string)
+genki/sentinel/api: method (*Hub) PublishLog(string, *runs.LogBatch)
+genki/sentinel/api: method (*Hub) Register(*WsClient)
+genki/sentinel/api: method (*Hub) Release(*WsClient, string, int64)
+genki/sentinel/api: method (*Hub) Subscribe(*WsClient, string)
+genki/sentinel/api: method (*Hub) SubscribeHolding(*WsClient, string)
+genki/sentinel/api: method (*Hub) Unregister(*WsClient)
+genki/sentinel/api: method (*Hub) Unsubscribe(*WsClient, string)
+genki/sentinel/api: type HubBuildEvents struct
+genki/sentinel/api: method (*HubBuildEvents) IsBuildEvents_()
+genki/sentinel/api: method (*HubBuildEvents) Log(int64, []string)
+genki/sentinel/api: method (*HubBuildEvents) Updated(*store.AgentBuild)
+genki/sentinel/api: type InputAnswerRequest struct
+genki/sentinel/api: field InputAnswerRequest.Approve *bool
+genki/sentinel/api: method (*InputAnswerRequest) Copy(*bool) *InputAnswerRequest
+genki/sentinel/api: method (*InputAnswerRequest) Equals(any) bool
+genki/sentinel/api: method (*InputAnswerRequest) HashCode() int
+genki/sentinel/api: method (*InputAnswerRequest) String() string
+genki/sentinel/api: func JsonString(string) string
+genki/sentinel/api: type LatestRunDto struct
+genki/sentinel/api: field LatestRunDto.Id int64
+genki/sentinel/api: field LatestRunDto.Number int64
+genki/sentinel/api: field LatestRunDto.Status string
+genki/sentinel/api: method (*LatestRunDto) Copy(int64, int64, string) *LatestRunDto
+genki/sentinel/api: method (*LatestRunDto) Equals(any) bool
+genki/sentinel/api: method (*LatestRunDto) HashCode() int
+genki/sentinel/api: method (*LatestRunDto) String() string
+genki/sentinel/api: const MAX_BODY_BYTES int64
+genki/sentinel/api: const MAX_DATA_KEY untyped int
+genki/sentinel/api: const MAX_LIMIT int64
+genki/sentinel/api: const MAX_LOG_LIMIT int64
+genki/sentinel/api: const MAX_MESSAGE_BYTES untyped int
+genki/sentinel/api: const MAX_SECRET_BYTES untyped int
+genki/sentinel/api: const MAX_TOKEN_DAYS int64
+genki/sentinel/api: const MAX_TOKEN_LABEL untyped int
+genki/sentinel/api: type MeResponse struct
+genki/sentinel/api: field MeResponse.IsAdmin bool
+genki/sentinel/api: field MeResponse.RepoId *int64
+genki/sentinel/api: field MeResponse.User string
+genki/sentinel/api: method (*MeResponse) Copy(string, bool, *int64) *MeResponse
+genki/sentinel/api: method (*MeResponse) Equals(any) bool
+genki/sentinel/api: method (*MeResponse) HashCode() int
+genki/sentinel/api: method (*MeResponse) String() string
+genki/sentinel/api: type MemberDto struct
+genki/sentinel/api: field MemberDto.Role string
+genki/sentinel/api: field MemberDto.UserId int64
+genki/sentinel/api: field MemberDto.Username string
+genki/sentinel/api: method (*MemberDto) Copy(int64, string, string) *MemberDto
+genki/sentinel/api: method (*MemberDto) Equals(any) bool
+genki/sentinel/api: method (*MemberDto) HashCode() int
+genki/sentinel/api: method (*MemberDto) String() string
+genki/sentinel/api: func NewAgentBuildLog(int64, []string) *AgentBuildLog
+genki/sentinel/api: func NewAgentDto(int64, int64, string, string, string, string, string, string, int64) *AgentDto
+genki/sentinel/api: func NewAgentLogDto(int64, string, string, bool, string) *AgentLogDto
+genki/sentinel/api: func NewApiDeps(func(string) *auth.Principal, func(*auth.Principal, string) int, func() bool, *ApiServices, func() string) *ApiDeps
+genki/sentinel/api: func NewApiServices(*auth.TokenService, *store.UserRepo, *store.RepoRepo, *store.MemberRepo, *auth.Authz, *agents.AgentRegistry, *runs.RunService, *vault.Vault, *store.SecretRepo, *store.DataRepo, *store.AuditRepo, *store.TriggerRepo, *runs.TriggerService, []*plugins.PluginRoutes, *store.RunRepo, func() []*plugins.PluginStatus, *runs.AgentBuildService) *ApiServices
+genki/sentinel/api: func NewAuditDto(int64, string, string, *int64, string, *int64, string, int64) *AuditDto
+genki/sentinel/api: func NewBindableSecretDto(string, string, *int64, int64, bool) *BindableSecretDto
+genki/sentinel/api: func NewBuildAgentRequest(string) *BuildAgentRequest
+genki/sentinel/api: func NewClientFrame(string, string, int64) *ClientFrame
+genki/sentinel/api: func NewCreateRepoRequest(string, string, string, string, bool, int64, string) *CreateRepoRequest
+genki/sentinel/api: func NewCreateRepoTokenRequest(string, *int64) *CreateRepoTokenRequest
+genki/sentinel/api: func NewCreateTriggerRequest(string, string, int64, map[string]string, *bool) *CreateTriggerRequest
+genki/sentinel/api: func NewCreateUserRequest(string, string, bool) *CreateUserRequest
+genki/sentinel/api: func NewCreatedRepoTokenDto(int64, int64, string, string, *int64, *int64, *int64, string) *CreatedRepoTokenDto
+genki/sentinel/api: func NewDataDto(string, string, string, *int64) *DataDto
+genki/sentinel/api: func NewErrorBody(*ErrorDetail) *ErrorBody
+genki/sentinel/api: func NewErrorDetail(string, string) *ErrorDetail
+genki/sentinel/api: func NewErrorFrame(string, string, int) *ErrorFrame
+genki/sentinel/api: func NewHealth(bool, string, string) *Health
+genki/sentinel/api: func NewHelloFrame(string, string, string) *HelloFrame
+genki/sentinel/api: func NewHub() *Hub
+genki/sentinel/api: func NewHubBuildEvents(runs.EventSink) *HubBuildEvents
+genki/sentinel/api: func NewInputAnswerRequest(*bool) *InputAnswerRequest
+genki/sentinel/api: func NewLatestRunDto(int64, int64, string) *LatestRunDto
+genki/sentinel/api: func NewMeResponse(string, bool, *int64) *MeResponse
+genki/sentinel/api: func NewMemberDto(int64, string, string) *MemberDto
+genki/sentinel/api: func NewPage(int64, *int64) *Page
+genki/sentinel/api: func NewPatchRepoRequest(*string, *string, *string, *string, *bool, *int64, *string) *PatchRepoRequest
+genki/sentinel/api: func NewPatchTriggerRequest(*string, *int64, map[string]string, *bool) *PatchTriggerRequest
+genki/sentinel/api: func NewPatchUserRequest(*bool, *bool, *string) *PatchUserRequest
+genki/sentinel/api: func NewPinRequest(int64) *PinRequest
+genki/sentinel/api: func NewPongFrame(string) *PongFrame
+genki/sentinel/api: func NewPublication(string, string, *runs.LogBatch) *Publication
+genki/sentinel/api: func NewPutDataRequest(*string) *PutDataRequest
+genki/sentinel/api: func NewPutMemberRequest(string) *PutMemberRequest
+genki/sentinel/api: func NewPutSecretRequest(*string, *int64) *PutSecretRequest
+genki/sentinel/api: func NewRelease(*WsClient, string, int64) *Release
+genki/sentinel/api: func NewRepoDto(int64, string, string, string, string, string, *int64, bool, int64, bool, string, *LatestRunDto, string) *RepoDto
+genki/sentinel/api: func NewRepoEvent(int64, string) *RepoEvent
+genki/sentinel/api: func NewRepoTokenDto(int64, int64, string, string, *int64, *int64, *int64) *RepoTokenDto
+genki/sentinel/api: func NewSecretDto(int64, string, string, *int64, int64, int64) *SecretDto
+genki/sentinel/api: func NewStartRunRequest(string, map[string]string) *StartRunRequest
+genki/sentinel/api: func NewSubscription(*WsClient, string, bool, bool) *Subscription
+genki/sentinel/api: func NewTokenRequest(string, string, string) *TokenRequest
+genki/sentinel/api: func NewTokenResponse(string, string, bool) *TokenResponse
+genki/sentinel/api: func NewTriggerDto(int64, int64, string, string, int64, map[string]string, bool, map[string]string, string, int64) *TriggerDto
+genki/sentinel/api: func NewUserDto(int64, string, bool, bool, int64) *UserDto
+genki/sentinel/api: func NewWsClient(*auth.Principal, *websocket.Conn) *WsClient
+genki/sentinel/api: type Page struct
+genki/sentinel/api: field Page.Before *int64
+genki/sentinel/api: field Page.Limit int64
+genki/sentinel/api: func PageParams(http.ResponseWriter, *http.Request) *Page
+genki/sentinel/api: type PatchRepoRequest struct
+genki/sentinel/api: field PatchRepoRequest.AgentSource *string
+genki/sentinel/api: field PatchRepoRequest.AllowConcurrent *bool
+genki/sentinel/api: field PatchRepoRequest.DefaultBranch *string
+genki/sentinel/api: field PatchRepoRequest.GitCredentialSecret *string
+genki/sentinel/api: field PatchRepoRequest.Name *string
+genki/sentinel/api: field PatchRepoRequest.RunTimeoutS *int64
+genki/sentinel/api: field PatchRepoRequest.Url *string
+genki/sentinel/api: method (*PatchRepoRequest) Copy(*string, *string, *string, *string, *bool, *int64, *string) *PatchRepoRequest
+genki/sentinel/api: method (*PatchRepoRequest) Equals(any) bool
+genki/sentinel/api: method (*PatchRepoRequest) HashCode() int
+genki/sentinel/api: method (*PatchRepoRequest) String() string
+genki/sentinel/api: type PatchTriggerRequest struct
+genki/sentinel/api: field PatchTriggerRequest.Enabled *bool
+genki/sentinel/api: field PatchTriggerRequest.IntervalS *int64
+genki/sentinel/api: field PatchTriggerRequest.Params map[string]string
+genki/sentinel/api: field PatchTriggerRequest.Spec *string
+genki/sentinel/api: method (*PatchTriggerRequest) Copy(*string, *int64, map[string]string, *bool) *PatchTriggerRequest
+genki/sentinel/api: method (*PatchTriggerRequest) Equals(any) bool
+genki/sentinel/api: method (*PatchTriggerRequest) HashCode() int
+genki/sentinel/api: method (*PatchTriggerRequest) String() string
+genki/sentinel/api: type PatchUserRequest struct
+genki/sentinel/api: field PatchUserRequest.Disabled *bool
+genki/sentinel/api: field PatchUserRequest.IsAdmin *bool
+genki/sentinel/api: field PatchUserRequest.Password *string
+genki/sentinel/api: method (*PatchUserRequest) Copy(*bool, *bool, *string) *PatchUserRequest
+genki/sentinel/api: method (*PatchUserRequest) Equals(any) bool
+genki/sentinel/api: method (*PatchUserRequest) HashCode() int
+genki/sentinel/api: method (*PatchUserRequest) String() string
+genki/sentinel/api: func PathId(*http.Request, string) *int64
+genki/sentinel/api: type PinRequest struct
+genki/sentinel/api: field PinRequest.AgentId int64
+genki/sentinel/api: method (*PinRequest) Copy(int64) *PinRequest
+genki/sentinel/api: method (*PinRequest) Equals(any) bool
+genki/sentinel/api: method (*PinRequest) HashCode() int
+genki/sentinel/api: method (*PinRequest) String() string
+genki/sentinel/api: func PluginPattern(string, string) string
+genki/sentinel/api: type PongFrame struct
+genki/sentinel/api: field PongFrame.Type string
+genki/sentinel/api: method (*PongFrame) Copy(string) *PongFrame
+genki/sentinel/api: method (*PongFrame) Equals(any) bool
+genki/sentinel/api: method (*PongFrame) HashCode() int
+genki/sentinel/api: method (*PongFrame) String() string
+genki/sentinel/api: type Publication struct
+genki/sentinel/api: field Publication.Batch *runs.LogBatch
+genki/sentinel/api: field Publication.Frame string
+genki/sentinel/api: field Publication.Topic string
+genki/sentinel/api: func PublishRepo(*Hub, int64, string)
+genki/sentinel/api: type PutDataRequest struct
+genki/sentinel/api: field PutDataRequest.Value *string
+genki/sentinel/api: method (*PutDataRequest) Copy(*string) *PutDataRequest
+genki/sentinel/api: method (*PutDataRequest) Equals(any) bool
+genki/sentinel/api: method (*PutDataRequest) HashCode() int
+genki/sentinel/api: method (*PutDataRequest) String() string
+genki/sentinel/api: type PutMemberRequest struct
+genki/sentinel/api: field PutMemberRequest.Role string
+genki/sentinel/api: method (*PutMemberRequest) Copy(string) *PutMemberRequest
+genki/sentinel/api: method (*PutMemberRequest) Equals(any) bool
+genki/sentinel/api: method (*PutMemberRequest) HashCode() int
+genki/sentinel/api: method (*PutMemberRequest) String() string
+genki/sentinel/api: type PutSecretRequest struct
+genki/sentinel/api: field PutSecretRequest.RepoId *int64
+genki/sentinel/api: field PutSecretRequest.Value *string
+genki/sentinel/api: method (*PutSecretRequest) Copy(*string, *int64) *PutSecretRequest
+genki/sentinel/api: method (*PutSecretRequest) Equals(any) bool
+genki/sentinel/api: method (*PutSecretRequest) HashCode() int
+genki/sentinel/api: method (*PutSecretRequest) String() string
+genki/sentinel/api: func ReadJson(http.ResponseWriter, *http.Request, any) bool
+genki/sentinel/api: type Release struct
+genki/sentinel/api: field Release.Client *WsClient
+genki/sentinel/api: field Release.LastN int64
+genki/sentinel/api: field Release.Topic string
+genki/sentinel/api: func Reply(*WsClient, string)
+genki/sentinel/api: type RepoDto struct
+genki/sentinel/api: field RepoDto.AgentSource string
+genki/sentinel/api: field RepoDto.AllowConcurrent bool
+genki/sentinel/api: field RepoDto.DefaultBranch string
+genki/sentinel/api: field RepoDto.GitCredentialSecret string
+genki/sentinel/api: field RepoDto.Id int64
+genki/sentinel/api: field RepoDto.KeepFailedWorkspace bool
+genki/sentinel/api: field RepoDto.LatestRun *LatestRunDto
+genki/sentinel/api: field RepoDto.Name string
+genki/sentinel/api: field RepoDto.PinnedAgentId *int64
+genki/sentinel/api: field RepoDto.PipelineDir string
+genki/sentinel/api: field RepoDto.Role string
+genki/sentinel/api: field RepoDto.RunTimeoutS int64
+genki/sentinel/api: field RepoDto.Url string
+genki/sentinel/api: method (*RepoDto) Copy(int64, string, string, string, string, string, *int64, bool, int64, bool, string, *LatestRunDto, string) *RepoDto
+genki/sentinel/api: method (*RepoDto) Equals(any) bool
+genki/sentinel/api: method (*RepoDto) HashCode() int
+genki/sentinel/api: method (*RepoDto) String() string
+genki/sentinel/api: type RepoEvent struct
+genki/sentinel/api: field RepoEvent.Id int64
+genki/sentinel/api: field RepoEvent.Op string
+genki/sentinel/api: method (*RepoEvent) Copy(int64, string) *RepoEvent
+genki/sentinel/api: method (*RepoEvent) Equals(any) bool
+genki/sentinel/api: method (*RepoEvent) HashCode() int
+genki/sentinel/api: method (*RepoEvent) String() string
+genki/sentinel/api: type RepoTokenDto struct
+genki/sentinel/api: field RepoTokenDto.CreatedAt *int64
+genki/sentinel/api: field RepoTokenDto.ExpiresAt *int64
+genki/sentinel/api: field RepoTokenDto.Id int64
+genki/sentinel/api: field RepoTokenDto.Label string
+genki/sentinel/api: field RepoTokenDto.LastUsedAt *int64
+genki/sentinel/api: field RepoTokenDto.RepoId int64
+genki/sentinel/api: field RepoTokenDto.User string
+genki/sentinel/api: method (*RepoTokenDto) Copy(int64, int64, string, string, *int64, *int64, *int64) *RepoTokenDto
+genki/sentinel/api: method (*RepoTokenDto) Equals(any) bool
+genki/sentinel/api: method (*RepoTokenDto) HashCode() int
+genki/sentinel/api: method (*RepoTokenDto) String() string
+genki/sentinel/api: func RequireUser(http.ResponseWriter, *http.Request, *ApiDeps) *auth.Principal
+genki/sentinel/api: func RunReader(*WsClient, *ApiDeps, *Hub)
+genki/sentinel/api: func RunWriter(*WsClient)
+genki/sentinel/api: const SERVER_VERSION untyped string
+genki/sentinel/api: type SecretDto struct
+genki/sentinel/api: field SecretDto.Id int64
+genki/sentinel/api: field SecretDto.KekVersion int64
+genki/sentinel/api: field SecretDto.Name string
+genki/sentinel/api: field SecretDto.RepoId *int64
+genki/sentinel/api: field SecretDto.Scope string
+genki/sentinel/api: field SecretDto.UpdatedAt int64
+genki/sentinel/api: method (*SecretDto) Copy(int64, string, string, *int64, int64, int64) *SecretDto
+genki/sentinel/api: method (*SecretDto) Equals(any) bool
+genki/sentinel/api: method (*SecretDto) HashCode() int
+genki/sentinel/api: method (*SecretDto) String() string
+genki/sentinel/api: func Serve(string, *ApiDeps, *Hub)
+genki/sentinel/api: func ServeMux_agentsRoutes(*http.ServeMux, *ApiDeps, *ApiServices, *Hub)
+genki/sentinel/api: func ServeMux_authRoutes(*http.ServeMux, *ApiDeps, *ApiServices)
+genki/sentinel/api: func ServeMux_dataRoutes(*http.ServeMux, *ApiDeps, *ApiServices)
+genki/sentinel/api: func ServeMux_overviewRoutes(*http.ServeMux, *ApiDeps, *ApiServices)
+genki/sentinel/api: func ServeMux_pluginRoutes(*http.ServeMux, *ApiDeps, *ApiServices)
+genki/sentinel/api: func ServeMux_reposRoutes(*http.ServeMux, *ApiDeps, *ApiServices, *Hub)
+genki/sentinel/api: func ServeMux_runsRoutes(*http.ServeMux, *ApiDeps, *ApiServices)
+genki/sentinel/api: func ServeMux_secretsRoutes(*http.ServeMux, *ApiDeps, *ApiServices)
+genki/sentinel/api: func ServeMux_tokensRoutes(*http.ServeMux, *ApiDeps, *ApiServices)
+genki/sentinel/api: func ServeMux_triggersRoutes(*http.ServeMux, *ApiDeps, *ApiServices)
+genki/sentinel/api: func ServeMux_usersRoutes(*http.ServeMux, *ApiDeps, *ApiServices)
+genki/sentinel/api: func ServeWs(http.ResponseWriter, *http.Request, *ApiDeps, *Hub)
+genki/sentinel/api: func SetupGate(http.ResponseWriter, *ApiDeps) bool
+genki/sentinel/api: type StartRunRequest struct
+genki/sentinel/api: field StartRunRequest.Params map[string]string
+genki/sentinel/api: field StartRunRequest.Ref string
+genki/sentinel/api: method (*StartRunRequest) Copy(string, map[string]string) *StartRunRequest
+genki/sentinel/api: method (*StartRunRequest) Equals(any) bool
+genki/sentinel/api: method (*StartRunRequest) HashCode() int
+genki/sentinel/api: method (*StartRunRequest) String() string
+genki/sentinel/api: func SubscribeTopic(*WsClient, *ClientFrame, *ApiDeps, *Hub)
+genki/sentinel/api: type Subscription struct
+genki/sentinel/api: field Subscription.Client *WsClient
+genki/sentinel/api: field Subscription.Hold bool
+genki/sentinel/api: field Subscription.Subscribe bool
+genki/sentinel/api: field Subscription.Topic string
+genki/sentinel/api: func ToAgentDto(*store.AgentBuild) *AgentDto
+genki/sentinel/api: func ToAuditDto(*store.AuditEvent) *AuditDto
+genki/sentinel/api: func ToDataDto(*store.DataEntry) *DataDto
+genki/sentinel/api: func ToRepoDto(*store.Repo, string, *store.LatestRun) *RepoDto
+genki/sentinel/api: func ToRepoTokenDto(*store.ApiToken, int64, string) *RepoTokenDto
+genki/sentinel/api: func ToSecretDto(*store.SecretMeta) *SecretDto
+genki/sentinel/api: func ToTriggerDto(*store.Trigger) *TriggerDto
+genki/sentinel/api: func ToUserDto(*store.User) *UserDto
+genki/sentinel/api: type TokenRequest struct
+genki/sentinel/api: field TokenRequest.Label string
+genki/sentinel/api: field TokenRequest.Password string
+genki/sentinel/api: field TokenRequest.Username string
+genki/sentinel/api: method (*TokenRequest) Copy(string, string, string) *TokenRequest
+genki/sentinel/api: method (*TokenRequest) Equals(any) bool
+genki/sentinel/api: method (*TokenRequest) HashCode() int
+genki/sentinel/api: method (*TokenRequest) String() string
+genki/sentinel/api: type TokenResponse struct
+genki/sentinel/api: field TokenResponse.IsAdmin bool
+genki/sentinel/api: field TokenResponse.Token string
+genki/sentinel/api: field TokenResponse.User string
+genki/sentinel/api: method (*TokenResponse) Copy(string, string, bool) *TokenResponse
+genki/sentinel/api: method (*TokenResponse) Equals(any) bool
+genki/sentinel/api: method (*TokenResponse) HashCode() int
+genki/sentinel/api: method (*TokenResponse) String() string
+genki/sentinel/api: type TriggerDto struct
+genki/sentinel/api: field TriggerDto.Enabled bool
+genki/sentinel/api: field TriggerDto.Id int64
+genki/sentinel/api: field TriggerDto.IntervalS int64
+genki/sentinel/api: field TriggerDto.Kind string
+genki/sentinel/api: field TriggerDto.LastError string
+genki/sentinel/api: field TriggerDto.LastSeen map[string]string
+genki/sentinel/api: field TriggerDto.NextDueAt int64
+genki/sentinel/api: field TriggerDto.Params map[string]string
+genki/sentinel/api: field TriggerDto.RepoId int64
+genki/sentinel/api: field TriggerDto.Spec string
+genki/sentinel/api: method (*TriggerDto) Copy(int64, int64, string, string, int64, map[string]string, bool, map[string]string, string, int64) *TriggerDto
+genki/sentinel/api: method (*TriggerDto) Equals(any) bool
+genki/sentinel/api: method (*TriggerDto) HashCode() int
+genki/sentinel/api: method (*TriggerDto) String() string
+genki/sentinel/api: type UserDto struct
+genki/sentinel/api: field UserDto.CreatedAt int64
+genki/sentinel/api: field UserDto.Disabled bool
+genki/sentinel/api: field UserDto.Id int64
+genki/sentinel/api: field UserDto.IsAdmin bool
+genki/sentinel/api: field UserDto.Username string
+genki/sentinel/api: method (*UserDto) Copy(int64, string, bool, bool, int64) *UserDto
+genki/sentinel/api: method (*UserDto) Equals(any) bool
+genki/sentinel/api: method (*UserDto) HashCode() int
+genki/sentinel/api: method (*UserDto) String() string
+genki/sentinel/api: func ValidAgentSource(string) bool
+genki/sentinel/api: func ValidCredentialName(string) bool
+genki/sentinel/api: func ValidDataKey(string) bool
+genki/sentinel/api: func ValidTokenLabel(string) bool
+genki/sentinel/api: func VisibleRepoIds(*ApiServices, *auth.Principal) []int64
+genki/sentinel/api: func WithRepo(http.ResponseWriter, *http.Request, *ApiDeps, *ApiServices, bool, bool, bool, func(*auth.Principal, *store.Repo))
+genki/sentinel/api: func WithRun(http.ResponseWriter, *http.Request, *ApiDeps, *ApiServices, bool, bool, func(*auth.Principal, *store.Run))
+genki/sentinel/api: func WriteDenied(http.ResponseWriter, int)
+genki/sentinel/api: func WriteError(http.ResponseWriter, int, string, string)
+genki/sentinel/api: type WsClient struct
+genki/sentinel/api: field WsClient.Conn *websocket.Conn
+genki/sentinel/api: field WsClient.Cursors map[string]int64
+genki/sentinel/api: field WsClient.Done chan bool
+genki/sentinel/api: field WsClient.Dropped chan bool
+genki/sentinel/api: field WsClient.Holds map[string]*[]*runs.LogBatch
+genki/sentinel/api: field WsClient.Principal *auth.Principal
+genki/sentinel/api: field WsClient.Send chan string
+genki/sentinel/api: field WsClient.Stop chan bool
+genki/sentinel/api: field WsClient.Topics map[string]struct{}
+genki/sentinel/auth: const ALLOW untyped int
+genki/sentinel/auth: const ARGON_KEY_LEN untyped int
+genki/sentinel/auth: const ARGON_MEMORY_KIB untyped int
+genki/sentinel/auth: const ARGON_PARALLEL untyped int
+genki/sentinel/auth: const ARGON_SALT_LEN untyped int
+genki/sentinel/auth: const ARGON_THREADS untyped int
+genki/sentinel/auth: const ARGON_TIME untyped int
+genki/sentinel/auth: type Authenticated struct
+genki/sentinel/auth: field Authenticated.RepoId *int64
+genki/sentinel/auth: field Authenticated.User *store.User
+genki/sentinel/auth: type Authz struct
+genki/sentinel/auth: method (*Authz) AdminOnly(*Principal) int
+genki/sentinel/auth: method (*Authz) GlobalRead(*Principal) int
+genki/sentinel/auth: method (*Authz) RepoAction(*Principal, int64, bool) int
+genki/sentinel/auth: method (*Authz) RepoAdminAction(*Principal, int64) int
+genki/sentinel/auth: method (*Authz) RoleOf(*Principal, int64) string
+genki/sentinel/auth: method (*Authz) RunAction(*Principal, int64) int
+genki/sentinel/auth: method (*Authz) Topic(*Principal, string) int
+genki/sentinel/auth: const DAY_MS int64
+genki/sentinel/auth: const FORBIDDEN untyped int
+genki/sentinel/auth: func HashPassword(string) string
+genki/sentinel/auth: type IssuedToken struct
+genki/sentinel/auth: field IssuedToken.Token string
+genki/sentinel/auth: field IssuedToken.User *store.User
+genki/sentinel/auth: const LAST_USED_THROTTLE_MS int64
+genki/sentinel/auth: const NOT_FOUND untyped int
+genki/sentinel/auth: func NewAuthenticated(*store.User, *int64) *Authenticated
+genki/sentinel/auth: func NewAuthz(*store.RepoRepo, *store.MemberRepo) *Authz
+genki/sentinel/auth: func NewIssuedToken(string, *store.User) *IssuedToken
+genki/sentinel/auth: func NewNewRepoToken(string, *store.ApiToken) *NewRepoToken
+genki/sentinel/auth: func NewPrincipal(int64, string, bool, *int64) *Principal
+genki/sentinel/auth: func NewPrompter() *Prompter
+genki/sentinel/auth: type NewRepoToken struct
+genki/sentinel/auth: field NewRepoToken.Row *store.ApiToken
+genki/sentinel/auth: field NewRepoToken.Token string
+genki/sentinel/auth: func NewToken() string
+genki/sentinel/auth: func NewTokenService(*store.UserRepo, *store.TokenRepo, func() int64) *TokenService
+genki/sentinel/auth: func ParseId(string) *int64
+genki/sentinel/auth: type Principal struct
+genki/sentinel/auth: field Principal.IsAdmin bool
+genki/sentinel/auth: field Principal.OwnerIsAdmin bool
+genki/sentinel/auth: field Principal.TokenRepoId *int64
+genki/sentinel/auth: field Principal.UserId int64
+genki/sentinel/auth: field Principal.Username string
+genki/sentinel/auth: type Prompter struct
+genki/sentinel/auth: field Prompter.Interactive bool
+genki/sentinel/auth: method (*Prompter) Line(string) string
+genki/sentinel/auth: method (*Prompter) Password(string) string
+genki/sentinel/auth: const READ untyped bool
+genki/sentinel/auth: const ROLE_ADMIN untyped string
+genki/sentinel/auth: func RandomBytes(int) []int8
+genki/sentinel/auth: func Sha256Hex(string) string
+genki/sentinel/auth: const TOKEN_PREFIX untyped string
+genki/sentinel/auth: type TokenService struct
+genki/sentinel/auth: method (*TokenService) Authenticate(string) *Authenticated
+genki/sentinel/auth: method (*TokenService) CreateRepoToken(int64, int64, string, int64) *NewRepoToken
+genki/sentinel/auth: method (*TokenService) ListOfRepo(int64, int64, *int64) []*store.OwnedToken
+genki/sentinel/auth: method (*TokenService) Login(string, string, string, *int64) *IssuedToken
+genki/sentinel/auth: method (*TokenService) Revoke(string) bool
+genki/sentinel/auth: method (*TokenService) RevokeRepoToken(int64, int64) bool
+genki/sentinel/auth: func VerifyDummy(string)
+genki/sentinel/auth: func VerifyPassword(string, string) bool
+genki/sentinel/auth: const WRITE untyped bool
+genki/sentinel/plugins: type ActionHandler interface
+genki/sentinel/plugins: imethod ActionHandler.ActionName() string
+genki/sentinel/plugins: imethod ActionHandler.Handle(*runs.RunInfo, map[string]string) string
+genki/sentinel/plugins: imethod ActionHandler.Init(*PluginContext)
+genki/sentinel/plugins: imethod ActionHandler.IsActionHandler_()
+genki/sentinel/plugins: imethod ActionHandler.IsPlugin_()
+genki/sentinel/plugins: imethod ActionHandler.Name() string
+genki/sentinel/plugins: imethod ActionHandler.Stop()
+genki/sentinel/plugins: type ApiRoutes interface
+genki/sentinel/plugins: imethod ApiRoutes.Init(*PluginContext)
+genki/sentinel/plugins: imethod ApiRoutes.IsApiRoutes_()
+genki/sentinel/plugins: imethod ApiRoutes.IsPlugin_()
+genki/sentinel/plugins: imethod ApiRoutes.Name() string
+genki/sentinel/plugins: imethod ApiRoutes.Routes(*RouteBuilder)
+genki/sentinel/plugins: imethod ApiRoutes.Stop()
+genki/sentinel/plugins: type AuditedVaultReader struct
+genki/sentinel/plugins: method (*AuditedVaultReader) IsVaultReader_()
+genki/sentinel/plugins: method (*AuditedVaultReader) Secret(string) *string
+genki/sentinel/plugins: func EmitPluginRun(*store.RepoRepo, *runs.RunService, string, *TriggerRequest, func(string))
+genki/sentinel/plugins: func EnvName(string) string
+genki/sentinel/plugins: type EventListener interface
+genki/sentinel/plugins: imethod EventListener.Init(*PluginContext)
+genki/sentinel/plugins: imethod EventListener.IsEventListener_()
+genki/sentinel/plugins: imethod EventListener.IsPlugin_()
+genki/sentinel/plugins: imethod EventListener.Name() string
+genki/sentinel/plugins: imethod EventListener.OnEvent(*SentinelEvent)
+genki/sentinel/plugins: imethod EventListener.Stop()
+genki/sentinel/plugins: type KvStore interface
+genki/sentinel/plugins: imethod KvStore.Delete(string) bool
+genki/sentinel/plugins: imethod KvStore.Get(string) *string
+genki/sentinel/plugins: imethod KvStore.IsKvStore_()
+genki/sentinel/plugins: imethod KvStore.Keys(string) []string
+genki/sentinel/plugins: imethod KvStore.Put(string, string)
+genki/sentinel/plugins: const LISTENER_BUFFER untyped int
+genki/sentinel/plugins: const LOG_EVERY_DROPS int64
+genki/sentinel/plugins: type ListenerPump struct
+genki/sentinel/plugins: method (*ListenerPump) AwaitStopped(int64) bool
+genki/sentinel/plugins: method (*ListenerPump) Dropped() int64
+genki/sentinel/plugins: method (*ListenerPump) Offer(*SentinelEvent)
+genki/sentinel/plugins: method (*ListenerPump) Start(context.Context)
+genki/sentinel/plugins: type Logger interface
+genki/sentinel/plugins: imethod Logger.Error(string)
+genki/sentinel/plugins: imethod Logger.Info(string)
+genki/sentinel/plugins: imethod Logger.IsLogger_()
+genki/sentinel/plugins: imethod Logger.Warn(string)
+genki/sentinel/plugins: const MAX_KV_KEY untyped int
+genki/sentinel/plugins: const MAX_KV_VALUE untyped int
+genki/sentinel/plugins: func MergeConfig(string, map[string]string, []string) map[string]string
+genki/sentinel/plugins: func NameProblem([]Plugin) *string
+genki/sentinel/plugins: func NewAuditedVaultReader(string, *store.SecretRepo, *vault.Vault, *store.AuditRepo, Logger) *AuditedVaultReader
+genki/sentinel/plugins: func NewListenerPump(func(*SentinelEvent), Logger, int, int64) *ListenerPump
+genki/sentinel/plugins: func NewPluginContext(string, KvStore, VaultReader, Logger, map[string]string) *PluginContext
+genki/sentinel/plugins: func NewPluginEntry(Plugin, map[string]string) *PluginEntry
+genki/sentinel/plugins: func NewPluginKv(string, *store.PluginKvRepo) *PluginKv
+genki/sentinel/plugins: func NewPluginLogger(string, func(string)) *PluginLogger
+genki/sentinel/plugins: func NewPluginRoute(string, string, func(*auth.Principal, http.ResponseWriter, *http.Request)) *PluginRoute
+genki/sentinel/plugins: func NewPluginRoutes(string, []*PluginRoute) *PluginRoutes
+genki/sentinel/plugins: func NewPluginRuntime([]Plugin, map[string]map[string]string, *PluginServices, func(string), []string) *PluginRuntime
+genki/sentinel/plugins: func NewPluginServices(*store.PluginKvRepo, *store.SecretRepo, *vault.Vault, *store.AuditRepo) *PluginServices
+genki/sentinel/plugins: func NewPluginStatus(string, string, string) *PluginStatus
+genki/sentinel/plugins: func NewRouteBuilder() *RouteBuilder
+genki/sentinel/plugins: func NewSentinelEvent(string, string, string) *SentinelEvent
+genki/sentinel/plugins: func NewTriggerRequest(int64, string, *string, map[string]string) *TriggerRequest
+genki/sentinel/plugins: const PLUGIN_DISABLED untyped string
+genki/sentinel/plugins: const PLUGIN_INITIALIZED untyped string
+genki/sentinel/plugins: const PLUGIN_REGISTERED untyped string
+genki/sentinel/plugins: const PLUGIN_RUNNING untyped string
+genki/sentinel/plugins: const PLUGIN_STOPPED untyped string
+genki/sentinel/plugins: const PLUGIN_STOP_BOUND_MS int64
+genki/sentinel/plugins: type Plugin interface
+genki/sentinel/plugins: imethod Plugin.Init(*PluginContext)
+genki/sentinel/plugins: imethod Plugin.IsPlugin_()
+genki/sentinel/plugins: imethod Plugin.Name() string
+genki/sentinel/plugins: imethod Plugin.Stop()
+genki/sentinel/plugins: type PluginContext struct
+genki/sentinel/plugins: field PluginContext.Config map[string]string
+genki/sentinel/plugins: field PluginContext.Log Logger
+genki/sentinel/plugins: field PluginContext.Name string
+genki/sentinel/plugins: field PluginContext.Store KvStore
+genki/sentinel/plugins: field PluginContext.Vault VaultReader
+genki/sentinel/plugins: type PluginEntry struct
+genki/sentinel/plugins: field PluginEntry.Config map[string]string
+genki/sentinel/plugins: field PluginEntry.Error string
+genki/sentinel/plugins: field PluginEntry.Plugin Plugin
+genki/sentinel/plugins: field PluginEntry.Pump *ListenerPump
+genki/sentinel/plugins: field PluginEntry.Routes []*PluginRoute
+genki/sentinel/plugins: field PluginEntry.State string
+genki/sentinel/plugins: type PluginKv struct
+genki/sentinel/plugins: method (*PluginKv) Delete(string) bool
+genki/sentinel/plugins: method (*PluginKv) Get(string) *string
+genki/sentinel/plugins: method (*PluginKv) IsKvStore_()
+genki/sentinel/plugins: method (*PluginKv) Keys(string) []string
+genki/sentinel/plugins: method (*PluginKv) Put(string, string)
+genki/sentinel/plugins: type PluginLogger struct
+genki/sentinel/plugins: method (*PluginLogger) Error(string)
+genki/sentinel/plugins: method (*PluginLogger) Info(string)
+genki/sentinel/plugins: method (*PluginLogger) IsLogger_()
+genki/sentinel/plugins: method (*PluginLogger) Warn(string)
+genki/sentinel/plugins: type PluginRoute struct
+genki/sentinel/plugins: field PluginRoute.Handler func(*auth.Principal, http.ResponseWriter, *http.Request)
+genki/sentinel/plugins: field PluginRoute.Method string
+genki/sentinel/plugins: field PluginRoute.Path string
+genki/sentinel/plugins: type PluginRoutes struct
+genki/sentinel/plugins: field PluginRoutes.Plugin string
+genki/sentinel/plugins: field PluginRoutes.Routes []*PluginRoute
+genki/sentinel/plugins: type PluginRuntime struct
+genki/sentinel/plugins: method (*PluginRuntime) Actions(int64) *runs.ActionTable
+genki/sentinel/plugins: method (*PluginRuntime) Dropped(string) int64
+genki/sentinel/plugins: method (*PluginRuntime) Error(string) string
+genki/sentinel/plugins: method (*PluginRuntime) InitAll()
+genki/sentinel/plugins: method (*PluginRuntime) RouteSets() []*PluginRoutes
+genki/sentinel/plugins: method (*PluginRuntime) Start(context.Context, func(string, *TriggerRequest))
+genki/sentinel/plugins: method (*PluginRuntime) State(string) string
+genki/sentinel/plugins: method (*PluginRuntime) Statuses() []*PluginStatus
+genki/sentinel/plugins: method (*PluginRuntime) StopAll(int64)
+genki/sentinel/plugins: method (*PluginRuntime) Tap(string, string, string)
+genki/sentinel/plugins: type PluginServices struct
+genki/sentinel/plugins: field PluginServices.Audit *store.AuditRepo
+genki/sentinel/plugins: field PluginServices.Kv *store.PluginKvRepo
+genki/sentinel/plugins: field PluginServices.Secrets *store.SecretRepo
+genki/sentinel/plugins: field PluginServices.Vault *vault.Vault
+genki/sentinel/plugins: type PluginStatus struct
+genki/sentinel/plugins: field PluginStatus.Error string
+genki/sentinel/plugins: field PluginStatus.Name string
+genki/sentinel/plugins: field PluginStatus.State string
+genki/sentinel/plugins: method (*PluginStatus) Copy(string, string, string) *PluginStatus
+genki/sentinel/plugins: method (*PluginStatus) Equals(any) bool
+genki/sentinel/plugins: method (*PluginStatus) HashCode() int
+genki/sentinel/plugins: method (*PluginStatus) String() string
+genki/sentinel/plugins: func Plugin_Init(Plugin, *PluginContext) // protected
+genki/sentinel/plugins: func Plugin_Stop(Plugin) // protected
+genki/sentinel/plugins: type RouteBuilder struct
+genki/sentinel/plugins: field RouteBuilder.Routes *[]*PluginRoute
+genki/sentinel/plugins: method (*RouteBuilder) Delete(string, func(*auth.Principal, http.ResponseWriter, *http.Request))
+genki/sentinel/plugins: method (*RouteBuilder) Get(string, func(*auth.Principal, http.ResponseWriter, *http.Request))
+genki/sentinel/plugins: method (*RouteBuilder) Post(string, func(*auth.Principal, http.ResponseWriter, *http.Request))
+genki/sentinel/plugins: method (*RouteBuilder) Put(string, func(*auth.Principal, http.ResponseWriter, *http.Request))
+genki/sentinel/plugins: method (*RouteBuilder) Route(string, string, func(*auth.Principal, http.ResponseWriter, *http.Request))
+genki/sentinel/plugins: type SentinelEvent struct
+genki/sentinel/plugins: field SentinelEvent.PayloadJson string
+genki/sentinel/plugins: field SentinelEvent.Topic string
+genki/sentinel/plugins: field SentinelEvent.Type string
+genki/sentinel/plugins: type TriggerRequest struct
+genki/sentinel/plugins: field TriggerRequest.Params map[string]string
+genki/sentinel/plugins: field TriggerRequest.Ref string
+genki/sentinel/plugins: field TriggerRequest.RepoId int64
+genki/sentinel/plugins: field TriggerRequest.Sha *string
+genki/sentinel/plugins: type TriggerSource interface
+genki/sentinel/plugins: imethod TriggerSource.Init(*PluginContext)
+genki/sentinel/plugins: imethod TriggerSource.IsPlugin_()
+genki/sentinel/plugins: imethod TriggerSource.IsTriggerSource_()
+genki/sentinel/plugins: imethod TriggerSource.Kind() string
+genki/sentinel/plugins: imethod TriggerSource.Name() string
+genki/sentinel/plugins: imethod TriggerSource.Start(context.Context, func(*TriggerRequest))
+genki/sentinel/plugins: imethod TriggerSource.Stop()
+genki/sentinel/plugins: type VaultReader interface
+genki/sentinel/plugins: imethod VaultReader.IsVaultReader_()
+genki/sentinel/plugins: imethod VaultReader.Secret(string) *string
+genki/sentinel/runs: const ACTION_TIMEOUT_MS int64
+genki/sentinel/runs: type ActionResult struct
+genki/sentinel/runs: field ActionResult.Error string
+genki/sentinel/runs: field ActionResult.Value string
+genki/sentinel/runs: type ActionTable struct
+genki/sentinel/runs: method (*ActionTable) Add(string, func(*RunInfo, map[string]string) string) bool
+genki/sentinel/runs: method (*ActionTable) Call(string, *RunInfo, map[string]string) string
+genki/sentinel/runs: type AgentBuildService struct
+genki/sentinel/runs: method (*AgentBuildService) Build(context.Context, *store.Repo, string, string) *store.AgentBuild
+genki/sentinel/runs: const BUILD_CHECKOUT_PREFIX untyped string
+genki/sentinel/runs: func BackoffMs(int64, int64) int64
+genki/sentinel/runs: const CHECKOUT_TIMEOUT_MS int64
+genki/sentinel/runs: type ContainerCleaner interface
+genki/sentinel/runs: imethod ContainerCleaner.IsContainerCleaner_()
+genki/sentinel/runs: imethod ContainerCleaner.RemoveRunContainers(int64) int
+genki/sentinel/runs: func CronError(string) *string
+genki/sentinel/runs: func CronNext(string, int64) int64
+genki/sentinel/runs: const DEFAULT_GIT_USER untyped string
+genki/sentinel/runs: const DEFAULT_INPUT_TIMEOUT_S int64
+genki/sentinel/runs: const DEFAULT_POLL_MIN_INTERVAL_S int64
+genki/sentinel/runs: func DecodeParams(string) map[string]string
+genki/sentinel/runs: type DockerCleaner struct
+genki/sentinel/runs: method (*DockerCleaner) IsContainerCleaner_()
+genki/sentinel/runs: method (*DockerCleaner) RemoveRunContainers(int64) int
+genki/sentinel/runs: func EncodeJson(any) string
+genki/sentinel/runs: func EncodeParams(map[string]string) string
+genki/sentinel/runs: type EventSink interface
+genki/sentinel/runs: imethod EventSink.IsEventSink_()
+genki/sentinel/runs: imethod EventSink.Publish(string, string, string)
+genki/sentinel/runs: imethod EventSink.PublishLog(string, *LogBatch)
+genki/sentinel/runs: type FlatStage struct
+genki/sentinel/runs: field FlatStage.Name string
+genki/sentinel/runs: field FlatStage.Ord int64
+genki/sentinel/runs: field FlatStage.ParentPath string
+genki/sentinel/runs: func FlattenStages(*protocol.StageNode) []*FlatStage
+genki/sentinel/runs: type GitAuth struct
+genki/sentinel/runs: field GitAuth.Env []string
+genki/sentinel/runs: method (*GitAuth) Close()
+genki/sentinel/runs: func GitAuthFor(string, string) *GitAuth
+genki/sentinel/runs: func GitCheckout(context.Context, string, string, string, string, []string) string
+genki/sentinel/runs: type GitCredentials struct
+genki/sentinel/runs: method (*GitCredentials) Open(*store.Repo, string, string, bool) *GitAuth
+genki/sentinel/runs: type GitException struct
+genki/sentinel/runs: field GitException.ExceptionBase rt.ExceptionBase
+genki/sentinel/runs: method (*GitException) AddSuppressed(rt.Throwable)
+genki/sentinel/runs: method (*GitException) Cause() rt.Throwable
+genki/sentinel/runs: method (*GitException) Error() string
+genki/sentinel/runs: method (*GitException) Kind() string
+genki/sentinel/runs: method (*GitException) Message() *string
+genki/sentinel/runs: method (*GitException) Stack() []uintptr
+genki/sentinel/runs: method (*GitException) String() string
+genki/sentinel/runs: method (*GitException) Suppressed() []rt.Throwable
+genki/sentinel/runs: method (*GitException) Unwrap() error
+genki/sentinel/runs: func GitLsRemote(context.Context, string, []string) map[string]string
+genki/sentinel/runs: func GlobError(string) *string
+genki/sentinel/runs: func GlobMatches(string, string) bool
+genki/sentinel/runs: type InputBroker struct
+genki/sentinel/runs: method (*InputBroker) Answer(*store.InputRequest, bool, int64) bool
+genki/sentinel/runs: method (*InputBroker) Ask(context.Context, int64, string, string, int64) string
+genki/sentinel/runs: type InputDto struct
+genki/sentinel/runs: field InputDto.AnsweredAt int64
+genki/sentinel/runs: field InputDto.AnsweredBy *int64
+genki/sentinel/runs: field InputDto.Id int64
+genki/sentinel/runs: field InputDto.Prompt string
+genki/sentinel/runs: field InputDto.RunId int64
+genki/sentinel/runs: field InputDto.Stage string
+genki/sentinel/runs: field InputDto.Status string
+genki/sentinel/runs: method (*InputDto) Copy(int64, int64, string, string, string, *int64, int64) *InputDto
+genki/sentinel/runs: method (*InputDto) Equals(any) bool
+genki/sentinel/runs: method (*InputDto) HashCode() int
+genki/sentinel/runs: method (*InputDto) String() string
+genki/sentinel/runs: func IsSshUrl(string) bool
+genki/sentinel/runs: const LINECOUNT_EVERY_TICKS untyped int
+genki/sentinel/runs: const LOG_BATCH_LINES untyped int
+genki/sentinel/runs: const LOG_FLUSH_MS untyped int
+genki/sentinel/runs: type LogBatch struct
+genki/sentinel/runs: field LogBatch.Lines []*LogLine
+genki/sentinel/runs: field LogBatch.RunId int64
+genki/sentinel/runs: field LogBatch.Stage string
+genki/sentinel/runs: method (*LogBatch) Copy(int64, string, []*LogLine) *LogBatch
+genki/sentinel/runs: method (*LogBatch) Equals(any) bool
+genki/sentinel/runs: method (*LogBatch) HashCode() int
+genki/sentinel/runs: method (*LogBatch) String() string
+genki/sentinel/runs: type LogLine struct
+genki/sentinel/runs: field LogLine.L string
+genki/sentinel/runs: field LogLine.N int64
+genki/sentinel/runs: field LogLine.S string
+genki/sentinel/runs: field LogLine.Ts int64
+genki/sentinel/runs: method (*LogLine) Copy(int64, int64, string, string) *LogLine
+genki/sentinel/runs: method (*LogLine) Equals(any) bool
+genki/sentinel/runs: method (*LogLine) HashCode() int
+genki/sentinel/runs: method (*LogLine) String() string
+genki/sentinel/runs: type LogPage struct
+genki/sentinel/runs: field LogPage.Lines []*LogLine
+genki/sentinel/runs: field LogPage.Stage string
+genki/sentinel/runs: method (*LogPage) Copy(string, []*LogLine) *LogPage
+genki/sentinel/runs: method (*LogPage) Equals(any) bool
+genki/sentinel/runs: method (*LogPage) HashCode() int
+genki/sentinel/runs: method (*LogPage) String() string
+genki/sentinel/runs: type LogSink struct
+genki/sentinel/runs: method (*LogSink) Append(string, string, string)
+genki/sentinel/runs: method (*LogSink) Close()
+genki/sentinel/runs: method (*LogSink) EndStage(string)
+genki/sentinel/runs: func LogTopic(int64, string) string
+genki/sentinel/runs: const MAX_POLL_BACKOFF_MS int64
+genki/sentinel/runs: func NewActionResult(string, string) *ActionResult
+genki/sentinel/runs: func NewActionTable(int64) *ActionTable
+genki/sentinel/runs: func NewAgentBuildService(string, *agents.AgentRegistry, *GitCredentials, int64) *AgentBuildService
+genki/sentinel/runs: func NewDockerCleaner() *DockerCleaner
+genki/sentinel/runs: func NewFlatStage(string, string, int64) *FlatStage
+genki/sentinel/runs: func NewGitAuth([]string, string) *GitAuth
+genki/sentinel/runs: func NewGitCredentials(*store.SecretRepo, *vault.Vault, *store.AuditRepo) *GitCredentials
+genki/sentinel/runs: func NewGitException(string) *GitException
+genki/sentinel/runs: func NewInputBroker(*RunWriter, *store.InputRepo) *InputBroker
+genki/sentinel/runs: func NewInputDto(int64, int64, string, string, string, *int64, int64) *InputDto
+genki/sentinel/runs: func NewLogBatch(int64, string, []*LogLine) *LogBatch
+genki/sentinel/runs: func NewLogLine(int64, int64, string, string) *LogLine
+genki/sentinel/runs: func NewLogPage(string, []*LogLine) *LogPage
+genki/sentinel/runs: func NewLogSink(int64, string, *RunWriter, EventSink) *LogSink
+genki/sentinel/runs: func NewNoCleaner() *NoCleaner
+genki/sentinel/runs: func NewOutcome(string, string) *Outcome
+genki/sentinel/runs: func NewQueuedRun(int64, int64) *QueuedRun
+genki/sentinel/runs: func NewRecoveryResult(int, int) *RecoveryResult
+genki/sentinel/runs: func NewRequestServices(*store.SecretRepo, *vault.Vault, *store.DataRepo, *store.AuditRepo, *InputBroker, *ActionTable, int64) *RequestServices
+genki/sentinel/runs: func NewRunDto(int64, int64, int64, string, string, string, map[string]string, string, *int64, *int64, *int64, *int64, int64, int64, int64, string) *RunDto
+genki/sentinel/runs: func NewRunException(int, string, string) *RunException
+genki/sentinel/runs: func NewRunInfo(int64, int64, int64, string, string) *RunInfo
+genki/sentinel/runs: func NewRunService(string, *store.RepoRepo, *store.RunRepo, *store.StageRunRepo, *RunWriter, *Scheduler, *Supervisor, *store.AgentBuildRepo, *store.InputRepo, *InputBroker) *RunService
+genki/sentinel/runs: func NewRunSnapshot(*RunDto, []*StageDto, *protocol.StageNode, []*InputDto) *RunSnapshot
+genki/sentinel/runs: func NewRunWriter(*store.RunRepo, *store.StageRunRepo, EventSink, *store.InputRepo) *RunWriter
+genki/sentinel/runs: func NewScheduler(int, func(int64) bool, func(context.Context, int64)) *Scheduler
+genki/sentinel/runs: func NewSentinelRequestHandler(*store.Run, *RequestServices, context.Context, string) *SentinelRequestHandler
+genki/sentinel/runs: func NewStageDto(string, string, int64, string, int64, int64, int64) *StageDto
+genki/sentinel/runs: func NewStageUpdated(int64, *StageDto) *StageUpdated
+genki/sentinel/runs: func NewSupervisor(string, *store.RunRepo, *store.RepoRepo, *agents.AgentRegistry, *RunWriter, EventSink, host.AgentLauncher, ContainerCleaner, int64, int64, *RequestServices) *Supervisor
+genki/sentinel/runs: func NewTriggerService(*store.TriggerRepo, *store.RepoRepo, *RunService, func() int64, int64, int64, *GitCredentials) *TriggerService
+genki/sentinel/runs: type NoCleaner struct
+genki/sentinel/runs: method (*NoCleaner) IsContainerCleaner_()
+genki/sentinel/runs: method (*NoCleaner) RemoveRunContainers(int64) int
+genki/sentinel/runs: func OpenGitAuth(*GitCredentials, *store.Repo, string, bool) *GitAuth
+genki/sentinel/runs: type Outcome struct
+genki/sentinel/runs: field Outcome.Error string
+genki/sentinel/runs: field Outcome.Status string
+genki/sentinel/runs: const POLL_TIMEOUT_MS int64
+genki/sentinel/runs: func ParseSeen(string) map[string]string
+genki/sentinel/runs: type QueuedRun struct
+genki/sentinel/runs: field QueuedRun.RepoId int64
+genki/sentinel/runs: field QueuedRun.RunId int64
+genki/sentinel/runs: func ReadLogLines(string, int64, int64) []*LogLine
+genki/sentinel/runs: func RecoverBuilds(*agents.AgentRegistry) int
+genki/sentinel/runs: func RecoverRuns(string, *store.RunRepo, *RunWriter, ContainerCleaner, *Scheduler) *RecoveryResult
+genki/sentinel/runs: type RecoveryResult struct
+genki/sentinel/runs: field RecoveryResult.Errored int
+genki/sentinel/runs: field RecoveryResult.Requeued int
+genki/sentinel/runs: func RemoveBuildCheckouts(string) int
+genki/sentinel/runs: func RepoTopic(int64) string
+genki/sentinel/runs: type RequestServices struct
+genki/sentinel/runs: field RequestServices.Actions *ActionTable
+genki/sentinel/runs: field RequestServices.Audit *store.AuditRepo
+genki/sentinel/runs: field RequestServices.Broker *InputBroker
+genki/sentinel/runs: field RequestServices.Data *store.DataRepo
+genki/sentinel/runs: field RequestServices.InputTimeoutS int64
+genki/sentinel/runs: field RequestServices.Secrets *store.SecretRepo
+genki/sentinel/runs: field RequestServices.Vault *vault.Vault
+genki/sentinel/runs: type RunDto struct
+genki/sentinel/runs: field RunDto.AgentBuildId *int64
+genki/sentinel/runs: field RunDto.CommitSha string
+genki/sentinel/runs: field RunDto.Error string
+genki/sentinel/runs: field RunDto.FinishedAt int64
+genki/sentinel/runs: field RunDto.Id int64
+genki/sentinel/runs: field RunDto.Number int64
+genki/sentinel/runs: field RunDto.Params map[string]string
+genki/sentinel/runs: field RunDto.QueuedAt int64
+genki/sentinel/runs: field RunDto.Ref string
+genki/sentinel/runs: field RunDto.RepoId int64
+genki/sentinel/runs: field RunDto.RerunOf *int64
+genki/sentinel/runs: field RunDto.StartedAt int64
+genki/sentinel/runs: field RunDto.StartedBy *int64
+genki/sentinel/runs: field RunDto.Status string
+genki/sentinel/runs: field RunDto.TriggerId *int64
+genki/sentinel/runs: field RunDto.TriggerKind string
+genki/sentinel/runs: method (*RunDto) Copy(int64, int64, int64, string, string, string, map[string]string, string, *int64, *int64, *int64, *int64, int64, int64, int64, string) *RunDto
+genki/sentinel/runs: method (*RunDto) Equals(any) bool
+genki/sentinel/runs: method (*RunDto) HashCode() int
+genki/sentinel/runs: method (*RunDto) String() string
+genki/sentinel/runs: type RunException struct
+genki/sentinel/runs: field RunException.Code string
+genki/sentinel/runs: field RunException.Detail string
+genki/sentinel/runs: field RunException.ExceptionBase rt.ExceptionBase
+genki/sentinel/runs: field RunException.Status int
+genki/sentinel/runs: method (*RunException) AddSuppressed(rt.Throwable)
+genki/sentinel/runs: method (*RunException) Cause() rt.Throwable
+genki/sentinel/runs: method (*RunException) Error() string
+genki/sentinel/runs: method (*RunException) Kind() string
+genki/sentinel/runs: method (*RunException) Message() *string
+genki/sentinel/runs: method (*RunException) Stack() []uintptr
+genki/sentinel/runs: method (*RunException) String() string
+genki/sentinel/runs: method (*RunException) Suppressed() []rt.Throwable
+genki/sentinel/runs: method (*RunException) Unwrap() error
+genki/sentinel/runs: type RunInfo struct
+genki/sentinel/runs: field RunInfo.CommitSha string
+genki/sentinel/runs: field RunInfo.Number int64
+genki/sentinel/runs: field RunInfo.Ref string
+genki/sentinel/runs: field RunInfo.RepoId int64
+genki/sentinel/runs: field RunInfo.RunId int64
+genki/sentinel/runs: type RunService struct
+genki/sentinel/runs: method (*RunService) AnswerInput(*store.Run, int64, bool, int64) *InputDto
+genki/sentinel/runs: method (*RunService) Backfill(int64, string, int64) []*LogLine
+genki/sentinel/runs: method (*RunService) Cancel(*store.Run) *store.Run
+genki/sentinel/runs: method (*RunService) DeclaredParams(*store.Repo) []string
+genki/sentinel/runs: method (*RunService) Get(int64, int64) *store.Run
+genki/sentinel/runs: method (*RunService) List(int64, int64, *int64) []*store.Run
+genki/sentinel/runs: method (*RunService) LogLines(int64, string, int64, int64) []*LogLine
+genki/sentinel/runs: method (*RunService) Rerun(*store.Repo, *store.Run, *int64) *store.Run
+genki/sentinel/runs: method (*RunService) Snapshot(int64) *RunSnapshot
+genki/sentinel/runs: method (*RunService) Start(*store.Repo, string, map[string]string, *int64) *store.Run
+genki/sentinel/runs: method (*RunService) StartFromPlugin(*store.Repo, string, string, map[string]string, string) *store.Run
+genki/sentinel/runs: method (*RunService) StartFromTrigger(*store.Repo, string, string, map[string]string, int64, string) *store.Run
+genki/sentinel/runs: method (*RunService) UndeclaredParams(*store.Repo, map[string]string) []string
+genki/sentinel/runs: type RunSnapshot struct
+genki/sentinel/runs: field RunSnapshot.Graph *protocol.StageNode
+genki/sentinel/runs: field RunSnapshot.Inputs []*InputDto
+genki/sentinel/runs: field RunSnapshot.Run *RunDto
+genki/sentinel/runs: field RunSnapshot.Stages []*StageDto
+genki/sentinel/runs: method (*RunSnapshot) Copy(*RunDto, []*StageDto, *protocol.StageNode, []*InputDto) *RunSnapshot
+genki/sentinel/runs: method (*RunSnapshot) Equals(any) bool
+genki/sentinel/runs: method (*RunSnapshot) HashCode() int
+genki/sentinel/runs: method (*RunSnapshot) String() string
+genki/sentinel/runs: func RunTopic(int64) string
+genki/sentinel/runs: type RunWriter struct
+genki/sentinel/runs: method (*RunWriter) Begin(int64) bool
+genki/sentinel/runs: method (*RunWriter) CancelQueued(int64) bool
+genki/sentinel/runs: method (*RunWriter) CloseInput(int64, string, *int64) bool
+genki/sentinel/runs: method (*RunWriter) CreateRun(int64, string, map[string]string, *int64, *int64, string, *int64, string) *store.Run
+genki/sentinel/runs: method (*RunWriter) FailQueued(int64, string) bool
+genki/sentinel/runs: method (*RunWriter) Finish(int64, string, string) bool
+genki/sentinel/runs: method (*RunWriter) InsertStages(int64, *protocol.StageNode)
+genki/sentinel/runs: method (*RunWriter) LineCount(int64, string, int64)
+genki/sentinel/runs: method (*RunWriter) OpenInput(int64, string, string) *store.InputRequest
+genki/sentinel/runs: method (*RunWriter) Running(int64) bool
+genki/sentinel/runs: method (*RunWriter) SetAgent(int64, int64)
+genki/sentinel/runs: method (*RunWriter) SetCommit(int64, string)
+genki/sentinel/runs: method (*RunWriter) StageStatus(int64, string, string, int64, int64)
+genki/sentinel/runs: method (*RunWriter) Stop()
+genki/sentinel/runs: method (*RunWriter) Sync()
+genki/sentinel/runs: type Scheduler struct
+genki/sentinel/runs: method (*Scheduler) AwaitStopped(int64) bool
+genki/sentinel/runs: method (*Scheduler) Enqueue(int64, int64)
+genki/sentinel/runs: method (*Scheduler) Running() int
+genki/sentinel/runs: method (*Scheduler) Start(context.Context)
+genki/sentinel/runs: func ScrubUrls(string) string
+genki/sentinel/runs: type SentinelRequestHandler struct
+genki/sentinel/runs: method (*SentinelRequestHandler) Handle(string, string, map[string]string) string
+genki/sentinel/runs: method (*SentinelRequestHandler) IsRequestHandler_()
+genki/sentinel/runs: type StageDto struct
+genki/sentinel/runs: field StageDto.FinishedAt int64
+genki/sentinel/runs: field StageDto.LineCount int64
+genki/sentinel/runs: field StageDto.Name string
+genki/sentinel/runs: field StageDto.Ord int64
+genki/sentinel/runs: field StageDto.ParentPath string
+genki/sentinel/runs: field StageDto.StartedAt int64
+genki/sentinel/runs: field StageDto.Status string
+genki/sentinel/runs: method (*StageDto) Copy(string, string, int64, string, int64, int64, int64) *StageDto
+genki/sentinel/runs: method (*StageDto) Equals(any) bool
+genki/sentinel/runs: method (*StageDto) HashCode() int
+genki/sentinel/runs: method (*StageDto) String() string
+genki/sentinel/runs: func StageLogPath(int64, string) string
+genki/sentinel/runs: func StageStatusOf(string) string
+genki/sentinel/runs: type StageUpdated struct
+genki/sentinel/runs: field StageUpdated.RunId int64
+genki/sentinel/runs: field StageUpdated.Stage *StageDto
+genki/sentinel/runs: method (*StageUpdated) Copy(int64, *StageDto) *StageUpdated
+genki/sentinel/runs: method (*StageUpdated) Equals(any) bool
+genki/sentinel/runs: method (*StageUpdated) HashCode() int
+genki/sentinel/runs: method (*StageUpdated) String() string
+genki/sentinel/runs: type Supervisor struct
+genki/sentinel/runs: method (*Supervisor) Cancel(int64, string) bool
+genki/sentinel/runs: method (*Supervisor) IsActive(int64) bool
+genki/sentinel/runs: method (*Supervisor) Run(context.Context, int64)
+genki/sentinel/runs: func ToInputDto(*store.InputRequest) *InputDto
+genki/sentinel/runs: func ToRunDto(*store.Run) *RunDto
+genki/sentinel/runs: func ToStageDto(*store.StageRun) *StageDto
+genki/sentinel/runs: type TriggerService struct
+genki/sentinel/runs: field TriggerService.PollMinIntervalS int64
+genki/sentinel/runs: method (*TriggerService) Changed()
+genki/sentinel/runs: method (*TriggerService) PollOnce(int64)
+genki/sentinel/runs: method (*TriggerService) Reschedule()
+genki/sentinel/runs: method (*TriggerService) Start(context.Context)
+genki/sentinel/runs: method (*TriggerService) Tick() int64
+genki/sentinel/runs: func ValidRef(string) bool
+genki/sentinel/runs: func ValidSha(string) bool
+genki/sentinel/store: var ACTIVE_RUN_STATUSES []string
+genki/sentinel/store: type AgentBuild struct
+genki/sentinel/store: field AgentBuild.BinSha256 string
+genki/sentinel/store: field AgentBuild.CreatedAt int64
+genki/sentinel/store: field AgentBuild.Error string
+genki/sentinel/store: field AgentBuild.GraphJson string
+genki/sentinel/store: field AgentBuild.Id int64
+genki/sentinel/store: field AgentBuild.Path string
+genki/sentinel/store: field AgentBuild.RepoId int64
+genki/sentinel/store: field AgentBuild.Source string
+genki/sentinel/store: field AgentBuild.Status string
+genki/sentinel/store: field AgentBuild.TreeSha256 string
+genki/sentinel/store: type AgentBuildRepo struct
+genki/sentinel/store: method (*AgentBuildRepo) ByTree(int64, string) *AgentBuild
+genki/sentinel/store: method (*AgentBuildRepo) Get(int64) *AgentBuild
+genki/sentinel/store: method (*AgentBuildRepo) Insert(int64, string, string, string, string, string) *AgentBuild
+genki/sentinel/store: method (*AgentBuildRepo) InsertBuilding(int64, string, string) *AgentBuild
+genki/sentinel/store: method (*AgentBuildRepo) MarkFailed(int64, string)
+genki/sentinel/store: method (*AgentBuildRepo) MarkReady(int64, string, string)
+genki/sentinel/store: method (*AgentBuildRepo) OfStatus(int64, string) []*AgentBuild
+genki/sentinel/store: method (*AgentBuildRepo) Page(int64, int64, *int64) []*AgentBuild
+genki/sentinel/store: method (*AgentBuildRepo) PageOfRepos([]int64, int64, *int64) []*AgentBuild
+genki/sentinel/store: method (*AgentBuildRepo) ReadyByBinSha(int64, string) *AgentBuild
+genki/sentinel/store: method (*AgentBuildRepo) RepoIds() []int64
+genki/sentinel/store: method (*AgentBuildRepo) Retire(int64)
+genki/sentinel/store: method (*AgentBuildRepo) SetStatus(int64, string)
+genki/sentinel/store: method (*AgentBuildRepo) UsedByActiveRuns(int64) map[int64]struct{}
+genki/sentinel/store: method (*AgentBuildRepo) WithStatus([]string) []*AgentBuild
+genki/sentinel/store: type ApiToken struct
+genki/sentinel/store: field ApiToken.CreatedAt *int64
+genki/sentinel/store: field ApiToken.ExpiresAt *int64
+genki/sentinel/store: field ApiToken.Id int64
+genki/sentinel/store: field ApiToken.Label string
+genki/sentinel/store: field ApiToken.LastUsedAt *int64
+genki/sentinel/store: field ApiToken.RepoId *int64
+genki/sentinel/store: field ApiToken.RevokedAt *int64
+genki/sentinel/store: field ApiToken.UserId int64
+genki/sentinel/store: type AuditEvent struct
+genki/sentinel/store: field AuditEvent.Action string
+genki/sentinel/store: field AuditEvent.Actor string
+genki/sentinel/store: field AuditEvent.At int64
+genki/sentinel/store: field AuditEvent.Id int64
+genki/sentinel/store: field AuditEvent.Outcome string
+genki/sentinel/store: field AuditEvent.RepoId *int64
+genki/sentinel/store: field AuditEvent.SecretId *int64
+genki/sentinel/store: field AuditEvent.SecretName string
+genki/sentinel/store: type AuditRepo struct
+genki/sentinel/store: method (*AuditRepo) Append(string, string, *int64, string, *int64, string)
+genki/sentinel/store: method (*AuditRepo) List(int64, *int64) []*AuditEvent
+genki/sentinel/store: type DataEntry struct
+genki/sentinel/store: field DataEntry.Id int64
+genki/sentinel/store: field DataEntry.Key string
+genki/sentinel/store: field DataEntry.ScopeRepoId *int64
+genki/sentinel/store: field DataEntry.Value string
+genki/sentinel/store: type DataRepo struct
+genki/sentinel/store: method (*DataRepo) Delete(*int64, string) bool
+genki/sentinel/store: method (*DataRepo) Get(*int64, string) *string
+genki/sentinel/store: method (*DataRepo) List(*int64, int64, *int64) []*DataEntry
+genki/sentinel/store: method (*DataRepo) Put(*int64, string, string)
+genki/sentinel/store: method (*DataRepo) Resolve(int64, string) *string
+genki/sentinel/store: const INPUT_APPROVED untyped string
+genki/sentinel/store: const INPUT_CANCELLED untyped string
+genki/sentinel/store: const INPUT_OPEN untyped string
+genki/sentinel/store: const INPUT_REJECTED untyped string
+genki/sentinel/store: const INPUT_TIMEOUT untyped string
+genki/sentinel/store: type InputRepo struct
+genki/sentinel/store: method (*InputRepo) Close(int64, string, *int64) bool
+genki/sentinel/store: method (*InputRepo) Get(int64) *InputRequest
+genki/sentinel/store: method (*InputRepo) Open(int64, string, string) *InputRequest
+genki/sentinel/store: method (*InputRepo) OpenFor(int64) []*InputRequest
+genki/sentinel/store: type InputRequest struct
+genki/sentinel/store: field InputRequest.AnsweredAt int64
+genki/sentinel/store: field InputRequest.AnsweredBy *int64
+genki/sentinel/store: field InputRequest.Id int64
+genki/sentinel/store: field InputRequest.Prompt string
+genki/sentinel/store: field InputRequest.RunId int64
+genki/sentinel/store: field InputRequest.Stage string
+genki/sentinel/store: field InputRequest.Status string
+genki/sentinel/store: func IsFinishedRun(string) bool
+genki/sentinel/store: type KekRepo struct
+genki/sentinel/store: method (*KekRepo) Current() *KekRow
+genki/sentinel/store: method (*KekRepo) Get(int64) *KekRow
+genki/sentinel/store: method (*KekRepo) Initialize([]int8) *KekRow
+genki/sentinel/store: type KekRow struct
+genki/sentinel/store: field KekRow.CheckValue []int8
+genki/sentinel/store: field KekRow.CreatedAt int64
+genki/sentinel/store: field KekRow.Current bool
+genki/sentinel/store: field KekRow.Version int64
+genki/sentinel/store: type LatestRun struct
+genki/sentinel/store: field LatestRun.Id int64
+genki/sentinel/store: field LatestRun.Number int64
+genki/sentinel/store: field LatestRun.Status string
+genki/sentinel/store: type Member struct
+genki/sentinel/store: field Member.RepoId int64
+genki/sentinel/store: field Member.Role string
+genki/sentinel/store: field Member.UserId int64
+genki/sentinel/store: field Member.Username string
+genki/sentinel/store: type MemberRepo struct
+genki/sentinel/store: method (*MemberRepo) List(int64) []*Member
+genki/sentinel/store: method (*MemberRepo) Remove(int64, int64) bool
+genki/sentinel/store: method (*MemberRepo) RoleOf(int64, int64) *string
+genki/sentinel/store: method (*MemberRepo) RolesOf(int64) map[int64]string
+genki/sentinel/store: method (*MemberRepo) Set(int64, int64, string)
+genki/sentinel/store: func Migrate(*sql.DB, *embed.FS) int
+genki/sentinel/store: var MigrationFiles *embed.FS
+genki/sentinel/store: func NewAgentBuild(int64, int64, string, string, string, string, string, string, string, int64) *AgentBuild
+genki/sentinel/store: func NewAgentBuildRepo(*Store) *AgentBuildRepo
+genki/sentinel/store: func NewApiToken(int64, int64, string, *int64, *int64, *int64, *int64, *int64) *ApiToken
+genki/sentinel/store: func NewAuditEvent(int64, string, string, *int64, string, *int64, string, int64) *AuditEvent
+genki/sentinel/store: func NewAuditRepo(*Store) *AuditRepo
+genki/sentinel/store: func NewDataEntry(int64, *int64, string, string) *DataEntry
+genki/sentinel/store: func NewDataRepo(*Store) *DataRepo
+genki/sentinel/store: func NewInputRepo(*Store) *InputRepo
+genki/sentinel/store: func NewInputRequest(int64, int64, string, string, string, *int64, int64) *InputRequest
+genki/sentinel/store: func NewKekRepo(*Store) *KekRepo
+genki/sentinel/store: func NewKekRow(int64, []int8, bool, int64) *KekRow
+genki/sentinel/store: func NewLatestRun(int64, int64, string) *LatestRun
+genki/sentinel/store: func NewMember(int64, int64, string, string) *Member
+genki/sentinel/store: func NewMemberRepo(*Store) *MemberRepo
+genki/sentinel/store: func NewOwnedToken(*ApiToken, string) *OwnedToken
+genki/sentinel/store: func NewPluginKvRepo(*Store) *PluginKvRepo
+genki/sentinel/store: func NewRepo(int64, string, string, string, string, string, *int64, *string, int64, bool, int64, bool) *Repo
+genki/sentinel/store: func NewRepoRepo(*Store) *RepoRepo
+genki/sentinel/store: func NewRun(int64, int64, int64, *int64, *int64, *int64, *int64, string, string, string, string, string, int64, int64, int64, string) *Run
+genki/sentinel/store: func NewRunRepo(*Store) *RunRepo
+genki/sentinel/store: func NewSealedSecret([]int8, []int8, []int8) *SealedSecret
+genki/sentinel/store: func NewSecretMeta(int64, string, *int64, int64, int64) *SecretMeta
+genki/sentinel/store: func NewSecretRepo(*Store) *SecretRepo
+genki/sentinel/store: func NewSecretRow(*SecretMeta, []int8, []int8, []int8) *SecretRow
+genki/sentinel/store: func NewStageRun(int64, int64, string, string, int64, string, int64, string, int64, int64) *StageRun
+genki/sentinel/store: func NewStageRunRepo(*Store) *StageRunRepo
+genki/sentinel/store: func NewStore(*sql.DB, int) *Store
+genki/sentinel/store: func NewStoreException(string) *StoreException
+genki/sentinel/store: func NewTokenRepo(*Store) *TokenRepo
+genki/sentinel/store: func NewTrigger(int64, int64, string, string, string, int64, string, int64, bool, string, int64) *Trigger
+genki/sentinel/store: func NewTriggerRepo(*Store) *TriggerRepo
+genki/sentinel/store: func NewUser(int64, string, string, bool, bool, int64) *User
+genki/sentinel/store: func NewUserRepo(*Store) *UserRepo
+genki/sentinel/store: func OpenStore(string) *Store
+genki/sentinel/store: type OwnedToken struct
+genki/sentinel/store: field OwnedToken.Token *ApiToken
+genki/sentinel/store: field OwnedToken.Username string
+genki/sentinel/store: type PluginKvRepo struct
+genki/sentinel/store: method (*PluginKvRepo) Delete(string, string) bool
+genki/sentinel/store: method (*PluginKvRepo) Get(string, string) *string
+genki/sentinel/store: method (*PluginKvRepo) Keys(string, string) []string
+genki/sentinel/store: method (*PluginKvRepo) Put(string, string, string)
+genki/sentinel/store: const ROLE_MAINTAINER untyped string
+genki/sentinel/store: const ROLE_VIEWER untyped string
+genki/sentinel/store: const RUN_CANCELLED untyped string
+genki/sentinel/store: const RUN_ERRORED untyped string
+genki/sentinel/store: const RUN_FAILED untyped string
+genki/sentinel/store: const RUN_PREPARING untyped string
+genki/sentinel/store: const RUN_QUEUED untyped string
+genki/sentinel/store: const RUN_RUNNING untyped string
+genki/sentinel/store: const RUN_SUCCEEDED untyped string
+genki/sentinel/store: const RUN_TIMED_OUT untyped string
+genki/sentinel/store: const RUN_WAITING_INPUT untyped string
+genki/sentinel/store: type Repo struct
+genki/sentinel/store: field Repo.AgentSource string
+genki/sentinel/store: field Repo.AllowConcurrent bool
+genki/sentinel/store: field Repo.DefaultBranch string
+genki/sentinel/store: field Repo.GitCredentialSecret *string
+genki/sentinel/store: field Repo.Id int64
+genki/sentinel/store: field Repo.KeepFailedWorkspace bool
+genki/sentinel/store: field Repo.Name string
+genki/sentinel/store: field Repo.NextRunNumber int64
+genki/sentinel/store: field Repo.PinnedAgentId *int64
+genki/sentinel/store: field Repo.PipelineDir string
+genki/sentinel/store: field Repo.RunTimeoutS int64
+genki/sentinel/store: field Repo.Url string
+genki/sentinel/store: method (*Repo) Copy(int64, string, string, string, string, string, *int64, *string, int64, bool, int64, bool) *Repo
+genki/sentinel/store: method (*Repo) Equals(any) bool
+genki/sentinel/store: method (*Repo) HashCode() int
+genki/sentinel/store: method (*Repo) String() string
+genki/sentinel/store: type RepoRepo struct
+genki/sentinel/store: method (*RepoRepo) Create(string, string, string) *Repo
+genki/sentinel/store: method (*RepoRepo) CreateWithSettings(string, string, string, string, bool, int64, *string) *Repo
+genki/sentinel/store: method (*RepoRepo) Delete(int64) bool
+genki/sentinel/store: method (*RepoRepo) Get(int64) *Repo
+genki/sentinel/store: method (*RepoRepo) List() []*Repo
+genki/sentinel/store: method (*RepoRepo) Page(*int64, int64, *int64) []*Repo
+genki/sentinel/store: method (*RepoRepo) RepoIdOfAgentBuild(int64) *int64
+genki/sentinel/store: method (*RepoRepo) RepoIdOfRun(int64) *int64
+genki/sentinel/store: method (*RepoRepo) SetPinned(int64, int64)
+genki/sentinel/store: method (*RepoRepo) Update(*Repo)
+genki/sentinel/store: type Run struct
+genki/sentinel/store: field Run.AgentBuildId *int64
+genki/sentinel/store: field Run.CommitSha string
+genki/sentinel/store: field Run.Error string
+genki/sentinel/store: field Run.FinishedAt int64
+genki/sentinel/store: field Run.Id int64
+genki/sentinel/store: field Run.Number int64
+genki/sentinel/store: field Run.ParamsJson string
+genki/sentinel/store: field Run.QueuedAt int64
+genki/sentinel/store: field Run.Ref string
+genki/sentinel/store: field Run.RepoId int64
+genki/sentinel/store: field Run.RerunOf *int64
+genki/sentinel/store: field Run.StartedAt int64
+genki/sentinel/store: field Run.StartedBy *int64
+genki/sentinel/store: field Run.Status string
+genki/sentinel/store: field Run.TriggerId *int64
+genki/sentinel/store: field Run.TriggerKind string
+genki/sentinel/store: type RunRepo struct
+genki/sentinel/store: method (*RunRepo) ByNumber(int64, int64) *Run
+genki/sentinel/store: method (*RunRepo) Create(int64, string, string, *int64, *int64, string, *int64, string) *Run
+genki/sentinel/store: method (*RunRepo) Get(int64) *Run
+genki/sentinel/store: method (*RunRepo) LatestPerRepo([]int64) map[int64]*LatestRun
+genki/sentinel/store: method (*RunRepo) Page(int64, int64, *int64) []*Run
+genki/sentinel/store: method (*RunRepo) PageOfRepos([]int64, int64, *int64) []*Run
+genki/sentinel/store: method (*RunRepo) SetAgent(int64, int64)
+genki/sentinel/store: method (*RunRepo) SetCommit(int64, string)
+genki/sentinel/store: method (*RunRepo) Transition(int64, []string, string, string, int64, int64) bool
+genki/sentinel/store: method (*RunRepo) WithStatus([]string) []*Run
+genki/sentinel/store: const SOURCE_BUILD untyped string
+genki/sentinel/store: const SOURCE_UPLOAD untyped string
+genki/sentinel/store: const STAGE_CANCELLED untyped string
+genki/sentinel/store: const STAGE_FAILED untyped string
+genki/sentinel/store: const STAGE_PENDING untyped string
+genki/sentinel/store: const STAGE_RUNNING untyped string
+genki/sentinel/store: const STAGE_SKIPPED untyped string
+genki/sentinel/store: const STAGE_SUCCEEDED untyped string
+genki/sentinel/store: const STAGE_WAITING_INPUT untyped string
+genki/sentinel/store: const STATUS_BUILDING untyped string
+genki/sentinel/store: const STATUS_FAILED untyped string
+genki/sentinel/store: const STATUS_READY untyped string
+genki/sentinel/store: const STATUS_RETIRED untyped string
+genki/sentinel/store: const STATUS_VERIFYING untyped string
+genki/sentinel/store: type SealedSecret struct
+genki/sentinel/store: field SealedSecret.Ciphertext []int8
+genki/sentinel/store: field SealedSecret.Nonce []int8
+genki/sentinel/store: field SealedSecret.WrappedDek []int8
+genki/sentinel/store: type SecretMeta struct
+genki/sentinel/store: field SecretMeta.Id int64
+genki/sentinel/store: field SecretMeta.KekVersion int64
+genki/sentinel/store: field SecretMeta.Name string
+genki/sentinel/store: field SecretMeta.ScopeRepoId *int64
+genki/sentinel/store: field SecretMeta.UpdatedAt int64
+genki/sentinel/store: type SecretRepo struct
+genki/sentinel/store: method (*SecretRepo) Bind(int64, int64)
+genki/sentinel/store: method (*SecretRepo) Bindable(int64) []*rt.Pair[*SecretMeta, bool]
+genki/sentinel/store: method (*SecretRepo) BindableByName(int64, string) *SecretMeta
+genki/sentinel/store: method (*SecretRepo) BoundFor(int64, string) *SecretMeta
+genki/sentinel/store: method (*SecretRepo) BoundList(int64) []*SecretMeta
+genki/sentinel/store: method (*SecretRepo) ById(int64) *SecretMeta
+genki/sentinel/store: method (*SecretRepo) Delete(string, *int64) bool
+genki/sentinel/store: method (*SecretRepo) Get(string, *int64) *SecretMeta
+genki/sentinel/store: method (*SecretRepo) List(int64, *int64) []*SecretMeta
+genki/sentinel/store: method (*SecretRepo) Load(int64) *SecretRow
+genki/sentinel/store: method (*SecretRepo) Put(string, *int64, int64, func(int64) *SealedSecret) *SecretMeta
+genki/sentinel/store: method (*SecretRepo) Rotate(int64, []int8, func(*SecretRow) []int8) int64
+genki/sentinel/store: method (*SecretRepo) Unbind(int64, int64) bool
+genki/sentinel/store: type SecretRow struct
+genki/sentinel/store: field SecretRow.Ciphertext []int8
+genki/sentinel/store: field SecretRow.Meta *SecretMeta
+genki/sentinel/store: field SecretRow.Nonce []int8
+genki/sentinel/store: field SecretRow.WrappedDek []int8
+genki/sentinel/store: type StageRun struct
+genki/sentinel/store: field StageRun.FinishedAt int64
+genki/sentinel/store: field StageRun.Id int64
+genki/sentinel/store: field StageRun.LineCount int64
+genki/sentinel/store: field StageRun.LogPath string
+genki/sentinel/store: field StageRun.Name string
+genki/sentinel/store: field StageRun.Ord int64
+genki/sentinel/store: field StageRun.ParentPath string
+genki/sentinel/store: field StageRun.RunId int64
+genki/sentinel/store: field StageRun.StartedAt int64
+genki/sentinel/store: field StageRun.Status string
+genki/sentinel/store: type StageRunRepo struct
+genki/sentinel/store: method (*StageRunRepo) CloseOpen(int64, string, string, int64)
+genki/sentinel/store: method (*StageRunRepo) Get(int64, string) *StageRun
+genki/sentinel/store: method (*StageRunRepo) InsertIfMissing(int64, string, string, int64, string, string)
+genki/sentinel/store: method (*StageRunRepo) List(int64) []*StageRun
+genki/sentinel/store: method (*StageRunRepo) SetLineCount(int64, string, int64)
+genki/sentinel/store: method (*StageRunRepo) SetStatus(int64, string, string, int64, int64)
+genki/sentinel/store: type Store struct
+genki/sentinel/store: field Store.Db *sql.DB
+genki/sentinel/store: field Store.MigrationsApplied int
+genki/sentinel/store: method (*Store) Close()
+genki/sentinel/store: method (*Store) QueryString(string) string
+genki/sentinel/store: method (*Store) TableNames() []string
+genki/sentinel/store: type StoreException struct
+genki/sentinel/store: field StoreException.ExceptionBase rt.ExceptionBase
+genki/sentinel/store: method (*StoreException) AddSuppressed(rt.Throwable)
+genki/sentinel/store: method (*StoreException) Cause() rt.Throwable
+genki/sentinel/store: method (*StoreException) Error() string
+genki/sentinel/store: method (*StoreException) Kind() string
+genki/sentinel/store: method (*StoreException) Message() *string
+genki/sentinel/store: method (*StoreException) Stack() []uintptr
+genki/sentinel/store: method (*StoreException) String() string
+genki/sentinel/store: method (*StoreException) Suppressed() []rt.Throwable
+genki/sentinel/store: method (*StoreException) Unwrap() error
+genki/sentinel/store: const TRIGGER_CRON untyped string
+genki/sentinel/store: const TRIGGER_POLL untyped string
+genki/sentinel/store: type TokenRepo struct
+genki/sentinel/store: method (*TokenRepo) ByHash(string) *ApiToken
+genki/sentinel/store: method (*TokenRepo) Create(int64, string, string, *int64, *int64, *int64) *ApiToken
+genki/sentinel/store: method (*TokenRepo) ListForUser(int64) []*ApiToken
+genki/sentinel/store: method (*TokenRepo) PageOfRepo(int64, int64, *int64) []*OwnedToken
+genki/sentinel/store: method (*TokenRepo) Revoke(int64, int64)
+genki/sentinel/store: method (*TokenRepo) RevokeOfRepo(int64, int64, int64) bool
+genki/sentinel/store: method (*TokenRepo) Touch(int64, int64)
+genki/sentinel/store: type Trigger struct
+genki/sentinel/store: field Trigger.Enabled bool
+genki/sentinel/store: field Trigger.FailCount int64
+genki/sentinel/store: field Trigger.Id int64
+genki/sentinel/store: field Trigger.IntervalS int64
+genki/sentinel/store: field Trigger.Kind string
+genki/sentinel/store: field Trigger.LastError string
+genki/sentinel/store: field Trigger.LastSeenSha string
+genki/sentinel/store: field Trigger.NextDueAt int64
+genki/sentinel/store: field Trigger.ParamsJson string
+genki/sentinel/store: field Trigger.RepoId int64
+genki/sentinel/store: field Trigger.Spec string
+genki/sentinel/store: type TriggerRepo struct
+genki/sentinel/store: method (*TriggerRepo) Create(int64, string, string, string, int64, bool, int64) *Trigger
+genki/sentinel/store: method (*TriggerRepo) Delete(int64) bool
+genki/sentinel/store: method (*TriggerRepo) Enabled() []*Trigger
+genki/sentinel/store: method (*TriggerRepo) Get(int64) *Trigger
+genki/sentinel/store: method (*TriggerRepo) List(int64, int64, *int64) []*Trigger
+genki/sentinel/store: method (*TriggerRepo) RecordPoll(int64, *string, string, int64, int64) bool
+genki/sentinel/store: method (*TriggerRepo) SetNextDue(int64, int64)
+genki/sentinel/store: method (*TriggerRepo) Update(int64, string, string, int64, bool, int64, bool)
+genki/sentinel/store: type User struct
+genki/sentinel/store: field User.CreatedAt int64
+genki/sentinel/store: field User.Disabled bool
+genki/sentinel/store: field User.Id int64
+genki/sentinel/store: field User.IsAdmin bool
+genki/sentinel/store: field User.PasswordHash string
+genki/sentinel/store: field User.Username string
+genki/sentinel/store: method (*User) Copy(int64, string, string, bool, bool, int64) *User
+genki/sentinel/store: method (*User) Equals(any) bool
+genki/sentinel/store: method (*User) HashCode() int
+genki/sentinel/store: method (*User) String() string
+genki/sentinel/store: type UserRepo struct
+genki/sentinel/store: method (*UserRepo) ById(int64) *User
+genki/sentinel/store: method (*UserRepo) ByUsername(string) *User
+genki/sentinel/store: method (*UserRepo) Count() int64
+genki/sentinel/store: method (*UserRepo) Create(string, string, bool) *User
+genki/sentinel/store: method (*UserRepo) List(int64, *int64) []*User
+genki/sentinel/store: method (*UserRepo) SetAdmin(int64, bool)
+genki/sentinel/store: method (*UserRepo) SetDisabled(int64, bool)
+genki/sentinel/store: method (*UserRepo) SetPasswordHash(int64, string)
+genki/sentinel/vault: func BootVault(*store.Store, string, string) *VaultBoot
+genki/sentinel/vault: func CheckMatches([]int8, []int8) bool
+genki/sentinel/vault: func CheckValue([]int8) []int8
+genki/sentinel/vault: func DecodeKey(string, string) []int8
+genki/sentinel/vault: func EncodeKey([]int8) string
+genki/sentinel/vault: func EnvKey() string
+genki/sentinel/vault: func FileExists(string) bool
+genki/sentinel/vault: const KEY_BYTES untyped int
+genki/sentinel/vault: const KEY_ENV untyped string
+genki/sentinel/vault: const KEY_FILE_NAME untyped string
+genki/sentinel/vault: func KeyFilePath(string) string
+genki/sentinel/vault: func LoadMasterKey(string, string) []int8
+genki/sentinel/vault: func NewMasterKey() []int8
+genki/sentinel/vault: func NewRotateResult(int64, int64) *RotateResult
+genki/sentinel/vault: func NewVault(*store.SecretRepo, []int8, int64) *Vault
+genki/sentinel/vault: func NewVaultBoot(*Vault, *string) *VaultBoot
+genki/sentinel/vault: func NewVaultException(string) *VaultException
+genki/sentinel/vault: func RotateKek(*store.Store, []int8, []int8) *RotateResult
+genki/sentinel/vault: type RotateResult struct
+genki/sentinel/vault: field RotateResult.Secrets int64
+genki/sentinel/vault: field RotateResult.Version int64
+genki/sentinel/vault: const SECRET_NAME_PATTERN untyped string
+genki/sentinel/vault: func ValidSecretName(string) bool
+genki/sentinel/vault: type Vault struct
+genki/sentinel/vault: field Vault.KekVersion int64
+genki/sentinel/vault: method (*Vault) Put(string, *int64, string) *store.SecretMeta
+genki/sentinel/vault: method (*Vault) Reveal(int64) string
+genki/sentinel/vault: type VaultBoot struct
+genki/sentinel/vault: field VaultBoot.GeneratedKeyPath *string
+genki/sentinel/vault: field VaultBoot.Vault *Vault
+genki/sentinel/vault: type VaultException struct
+genki/sentinel/vault: field VaultException.ExceptionBase rt.ExceptionBase
+genki/sentinel/vault: method (*VaultException) AddSuppressed(rt.Throwable)
+genki/sentinel/vault: method (*VaultException) Cause() rt.Throwable
+genki/sentinel/vault: method (*VaultException) Error() string
+genki/sentinel/vault: method (*VaultException) Kind() string
+genki/sentinel/vault: method (*VaultException) Message() *string
+genki/sentinel/vault: method (*VaultException) Stack() []uintptr
+genki/sentinel/vault: method (*VaultException) String() string
+genki/sentinel/vault: method (*VaultException) Suppressed() []rt.Throwable
+genki/sentinel/vault: method (*VaultException) Unwrap() error
+genki/sentinel/vault: func WriteKeyFile(string, []int8)
+genki/tui: const ALL_STAGES untyped string
+genki/tui: func After(time.Duration, func() any) func() uv.Event
+genki/tui: func AppendLogs(*StageView, []*protocol.Log, bool) *StageView
+genki/tui: func ApplyLogRun(*RunViewState, []*protocol.Log) *RunViewState
+genki/tui: func Badge(Status) string
+genki/tui: func Batch(...func() uv.Event) func() uv.Event
+genki/tui: func Box(string, string) string
+genki/tui: func CardText(*StageView, int64, bool, bool) string
+genki/tui: func CellAt(*Grid, int, int) *GraphCell
+genki/tui: func ClockCmd(*RunViewState) func() uv.Event
+genki/tui: type ClockTick struct
+genki/tui: field ClockTick.NowMs int64
+genki/tui: method (*ClockTick) Copy(int64) *ClockTick
+genki/tui: method (*ClockTick) Equals(any) bool
+genki/tui: method (*ClockTick) HashCode() int
+genki/tui: method (*ClockTick) String() string
+genki/tui: func Cmd(func() any) func() uv.Event
+genki/tui: func ColRows(*Grid, int) []int
+genki/tui: func ColorIcons(string) string
+genki/tui: func Column(...string) string
+genki/tui: func CommitSearch(*RunViewState) *RunViewState
+genki/tui: type Count struct
+genki/tui: field Count.N int
+genki/tui: method (*Count) Copy(int) *Count
+genki/tui: method (*Count) Equals(any) bool
+genki/tui: method (*Count) HashCode() int
+genki/tui: method (*Count) String() string
+genki/tui: func CounterDemo() TuiModel
+genki/tui: func CutTo(string, int) string
+genki/tui: func DiagnosticKind(string) string
+genki/tui: func DiagnosticLine(string) string
+genki/tui: func DispWidth(string) int
+genki/tui: func DrawGrid(*RunViewState, *Grid) *DrawnGraph
+genki/tui: type DrawnGraph struct
+genki/tui: field DrawnGraph.FocusEnd int
+genki/tui: field DrawnGraph.FocusRow int
+genki/tui: field DrawnGraph.FocusX int
+genki/tui: field DrawnGraph.Lines []string
+genki/tui: field DrawnGraph.Width int
+genki/tui: method (*DrawnGraph) Copy([]string, int, int, int, int) *DrawnGraph
+genki/tui: method (*DrawnGraph) Equals(any) bool
+genki/tui: method (*DrawnGraph) HashCode() int
+genki/tui: method (*DrawnGraph) String() string
+genki/tui: func DropLastRune(string) string
+genki/tui: func ElapsedMs(*RunViewState) int64
+genki/tui: func EnsureFocus(*RunViewState) *RunViewState
+genki/tui: type ErrorMsg struct
+genki/tui: field ErrorMsg.Text string
+genki/tui: func ErrorNumbers(*StageView) []int
+genki/tui: func ErrorText(rt.Exception) string
+genki/tui: func EventBatchCmd(chan protocol.Message) func() uv.Event
+genki/tui: func Every(time.Duration, func() any) func() uv.Event
+genki/tui: func FilterStream([]*LogLine, string) []*LogLine
+genki/tui: func FirstRunes(string, int) string
+genki/tui: func FitHints(int, []string) string
+genki/tui: func FitLine(string, int) string
+genki/tui: func FitTitle(string, int) string
+genki/tui: func FmtDur(int64) string
+genki/tui: func FocusIndex(*RunViewState) int
+genki/tui: func FocusedStage(*RunViewState) *StageView
+genki/tui: const GRAPH_MIN_WIDTH untyped int
+genki/tui: func GapTexts([]*GraphLink, int) []string
+genki/tui: type GraphCell struct
+genki/tui: field GraphCell.Col int
+genki/tui: field GraphCell.Name string
+genki/tui: field GraphCell.Row int
+genki/tui: method (*GraphCell) Copy(string, int, int) *GraphCell
+genki/tui: method (*GraphCell) Equals(any) bool
+genki/tui: method (*GraphCell) HashCode() int
+genki/tui: method (*GraphCell) String() string
+genki/tui: func GraphContentRows(*RunViewState) int
+genki/tui: func GraphLines(*RunViewState) int
+genki/tui: type GraphLink struct
+genki/tui: field GraphLink.FromRow int
+genki/tui: field GraphLink.GapCol int
+genki/tui: field GraphLink.ToRow int
+genki/tui: method (*GraphLink) Copy(int, int, int) *GraphLink
+genki/tui: method (*GraphLink) Equals(any) bool
+genki/tui: method (*GraphLink) HashCode() int
+genki/tui: method (*GraphLink) String() string
+genki/tui: func GraphOffset(*DrawnGraph, int) int
+genki/tui: type Grid struct
+genki/tui: field Grid.Cells []*GraphCell
+genki/tui: field Grid.Cols int
+genki/tui: field Grid.Links []*GraphLink
+genki/tui: field Grid.Rows int
+genki/tui: method (*Grid) Copy([]*GraphCell, int, int, []*GraphLink) *Grid
+genki/tui: method (*Grid) Equals(any) bool
+genki/tui: method (*Grid) HashCode() int
+genki/tui: method (*Grid) String() string
+genki/tui: func GuardMsg(func() any) any
+genki/tui: func HandleKey(*RunViewState, string, func(), func(int64, bool)) (*RunViewState, func() uv.Event)
+genki/tui: func HeaderLine(*RunViewState) string
+genki/tui: func HeaderState(*RunViewState) string
+genki/tui: type Headless struct
+genki/tui: field Headless.Model TuiModel
+genki/tui: method (*Headless) Frame() string
+genki/tui: method (*Headless) Press(...string)
+genki/tui: method (*Headless) Send(any) func() uv.Event
+genki/tui: func Hjoin([][]string) []string
+genki/tui: func HoldAt(*RunViewState, int) *RunViewState
+genki/tui: func IconColor(string) color.Color
+genki/tui: func IndexOfStage(*RunViewState, string) int
+genki/tui: func InitTuiModel(*TuiModelBase) // protected
+genki/tui: type InputPrompt struct
+genki/tui: field InputPrompt.Id int64
+genki/tui: field InputPrompt.Prompt string
+genki/tui: field InputPrompt.Sent bool
+genki/tui: field InputPrompt.Stage string
+genki/tui: method (*InputPrompt) Copy(int64, string, string, bool) *InputPrompt
+genki/tui: method (*InputPrompt) Equals(any) bool
+genki/tui: method (*InputPrompt) HashCode() int
+genki/tui: method (*InputPrompt) String() string
+genki/tui: func IsContainer(string) bool
+genki/tui: func IsFinalApiStatus(string) bool
+genki/tui: func JumpMatch(*RunViewState, bool) *RunViewState
+genki/tui: func Junction(bool, bool, bool, bool) string
+genki/tui: func Key(string) *tea.KeyPressMsg
+genki/tui: func KeyHints(...string) string
+genki/tui: func KeyHintsAt(int, ...string) string
+genki/tui: func KeyName(*tea.KeyPressMsg) string
+genki/tui: const LOG_CAP untyped int
+genki/tui: func LayoutNode(*protocol.StageNode) *Grid
+genki/tui: func LayoutRun(*RunViewState) *Grid
+genki/tui: func LeafNames(*protocol.StageNode) []string
+genki/tui: func LogHeader(*RunViewState) string
+genki/tui: type LogLine struct
+genki/tui: field LogLine.Cont bool
+genki/tui: field LogLine.Line string
+genki/tui: field LogLine.Number int
+genki/tui: field LogLine.Stage string
+genki/tui: field LogLine.Stream string
+genki/tui: method (*LogLine) Copy(int, string, string, bool, string) *LogLine
+genki/tui: method (*LogLine) Equals(any) bool
+genki/tui: method (*LogLine) HashCode() int
+genki/tui: method (*LogLine) String() string
+genki/tui: func LogPaneLines(*RunViewState) []string
+genki/tui: func LogPanel(*RunViewState, int, int) []string
+genki/tui: func LogRows(*RunViewState) int
+genki/tui: func LogTitle(*RunViewState) string
+genki/tui: func MarkSent(*RunViewState, int64) *RunViewState
+genki/tui: func MatchNumbers(*RunViewState) []int
+genki/tui: func MenuBar([]string, int, int) string
+genki/tui: type MessageBatch struct
+genki/tui: field MessageBatch.Messages []protocol.Message
+genki/tui: method (*MessageBatch) Copy([]protocol.Message) *MessageBatch
+genki/tui: method (*MessageBatch) Equals(any) bool
+genki/tui: method (*MessageBatch) HashCode() int
+genki/tui: method (*MessageBatch) String() string
+genki/tui: func MoveFocus(*RunViewState, int) *RunViewState
+genki/tui: func NewClockTick(int64) *ClockTick
+genki/tui: func NewCount(int) *Count
+genki/tui: func NewDrawnGraph([]string, int, int, int, int) *DrawnGraph
+genki/tui: func NewErrorMsg(string) *ErrorMsg
+genki/tui: func NewGraphCell(string, int, int) *GraphCell
+genki/tui: func NewGraphLink(int, int, int) *GraphLink
+genki/tui: func NewGrid([]*GraphCell, int, int, []*GraphLink) *Grid
+genki/tui: func NewHeadless(TuiModel) *Headless
+genki/tui: func NewInputPrompt(int64, string, string, bool) *InputPrompt
+genki/tui: func NewLogLine(int, string, string, bool, string) *LogLine
+genki/tui: func NewMessageBatch([]protocol.Message) *MessageBatch
+genki/tui: func NewPlainPrinter(func(string)) *PlainPrinter
+genki/tui: func NewRunViewLayout(int, int, bool, int) *RunViewLayout
+genki/tui: func NewRunViewState(string, *protocol.StageNode, []*StageView, string, int64, int64, string, bool, bool, string, int, int, string, bool, int, []*InputPrompt, int, int, string, string, int64, int64, int64, int64, string, string, map[string]string, bool, bool, int64, *StageView, string, string) *RunViewState
+genki/tui: func NewStageView(string, Status, int64, int64, int, []*LogLine) *StageView
+genki/tui: func NewStateModel[S any](S, *TuiAppBuilder[S]) *StateModel[S]
+genki/tui: func NewStyleScope(*lipgloss.Style) *StyleScope
+genki/tui: func NewTextField(string, bool) *TextField
+genki/tui: func NewTuiAppBuilder[S any]() *TuiAppBuilder[S]
+genki/tui: func NextError(*RunViewState) *RunViewState
+genki/tui: func None() func() uv.Event
+genki/tui: func PadLeft(string, int) string
+genki/tui: func PairLinks([]int, []int, int) []*GraphLink
+genki/tui: func Palette() *PaletteType
+genki/tui: type PaletteType struct
+genki/tui: field PaletteType.Accent color.Color
+genki/tui: field PaletteType.Base color.Color
+genki/tui: field PaletteType.Border color.Color
+genki/tui: field PaletteType.Error color.Color
+genki/tui: field PaletteType.Foam color.Color
+genki/tui: field PaletteType.Gold color.Color
+genki/tui: field PaletteType.HighlightHigh color.Color
+genki/tui: field PaletteType.HighlightLow color.Color
+genki/tui: field PaletteType.HighlightMed color.Color
+genki/tui: field PaletteType.Info color.Color
+genki/tui: field PaletteType.Iris color.Color
+genki/tui: field PaletteType.Love color.Color
+genki/tui: field PaletteType.Muted color.Color
+genki/tui: field PaletteType.Overlay color.Color
+genki/tui: field PaletteType.Pine color.Color
+genki/tui: field PaletteType.Rose color.Color
+genki/tui: field PaletteType.Subtle color.Color
+genki/tui: field PaletteType.Success color.Color
+genki/tui: field PaletteType.Surface color.Color
+genki/tui: field PaletteType.Text color.Color
+genki/tui: field PaletteType.Title color.Color
+genki/tui: field PaletteType.Warning color.Color
+genki/tui: func Panel(string, []string, int, int, bool, int, int, string) []string
+genki/tui: func PendingInput(*RunViewState) *InputPrompt
+genki/tui: func PickNext([]int, int) int
+genki/tui: func PickPrev([]int, int) int
+genki/tui: func PipelinePanel(*RunViewState, int) []string
+genki/tui: func PlainLine(protocol.Message) *string
+genki/tui: type PlainPrinter struct
+genki/tui: method (*PlainPrinter) Print(protocol.Message)
+genki/tui: func ProgressBar(float64, int) string
+genki/tui: func ProgressLabel(int64, int64) string
+genki/tui: func ProgressWithLabel(int64, int64, int) string
+genki/tui: func PromptBar(*RunViewState) string
+genki/tui: func Quit() func() uv.Event
+genki/tui: func ReceiveBatch(chan protocol.Message) *MessageBatch
+genki/tui: func Reduce(*RunViewState, protocol.Message) *RunViewState
+genki/tui: func ReduceAll(*RunViewState, []protocol.Message) *RunViewState
+genki/tui: func RenderGraph(*RunViewState) string
+genki/tui: func RenderGrid(*RunViewState, *Grid) []string
+genki/tui: func RenderList(*RunViewState) []string
+genki/tui: func RenderRunView(*RunViewState) string
+genki/tui: func RepeatStr(string, int) string
+genki/tui: func ReplayHeight(*RunViewState) int
+genki/tui: func ReplayLines(*RunViewState) []string
+genki/tui: func ReplayText(*RunViewState) []string
+genki/tui: func Row(...string) string
+genki/tui: func RunIsOver(*RunViewState) bool
+genki/tui: func RunLayout(*RunViewState) *RunViewLayout
+genki/tui: func RunTopBar(*RunViewState) string
+genki/tui: func RunTui(TuiModel)
+genki/tui: func RunTuiDemo()
+genki/tui: func RunView(*RunViewState, func(), func() func() uv.Event, func(int64, bool)) TuiModel
+genki/tui: func RunViewHintList(*RunViewState) []string
+genki/tui: func RunViewHints(*RunViewState) string
+genki/tui: type RunViewLayout struct
+genki/tui: field RunViewLayout.GraphRows int
+genki/tui: field RunViewLayout.HintLines int
+genki/tui: field RunViewLayout.LogRows int
+genki/tui: field RunViewLayout.StagesPanel bool
+genki/tui: method (*RunViewLayout) Copy(int, int, bool, int) *RunViewLayout
+genki/tui: method (*RunViewLayout) Equals(any) bool
+genki/tui: method (*RunViewLayout) HashCode() int
+genki/tui: method (*RunViewLayout) String() string
+genki/tui: type RunViewState struct
+genki/tui: field RunViewState.AgentBuildId int64
+genki/tui: field RunViewState.All *StageView
+genki/tui: field RunViewState.Anchor int
+genki/tui: field RunViewState.AvgMs int64
+genki/tui: field RunViewState.CanWrite bool
+genki/tui: field RunViewState.ClockMs int64
+genki/tui: field RunViewState.CommitSha string
+genki/tui: field RunViewState.FinishedAt int64
+genki/tui: field RunViewState.Focus string
+genki/tui: field RunViewState.Follow bool
+genki/tui: field RunViewState.Graph *protocol.StageNode
+genki/tui: field RunViewState.Height int
+genki/tui: field RunViewState.Inputs []*InputPrompt
+genki/tui: field RunViewState.LiveStatus string
+genki/tui: field RunViewState.MatchLine int
+genki/tui: field RunViewState.Params map[string]string
+genki/tui: field RunViewState.Pipeline string
+genki/tui: field RunViewState.PrevFocus string
+genki/tui: field RunViewState.Query string
+genki/tui: field RunViewState.Ref string
+genki/tui: field RunViewState.RunEndMs int64
+genki/tui: field RunViewState.RunError string
+genki/tui: field RunViewState.RunStartMs int64
+genki/tui: field RunViewState.RunStatus string
+genki/tui: field RunViewState.Searching bool
+genki/tui: field RunViewState.ShowReplay bool
+genki/tui: field RunViewState.Stages []*StageView
+genki/tui: field RunViewState.StartedAt int64
+genki/tui: field RunViewState.StatusLine string
+genki/tui: field RunViewState.StreamFilter string
+genki/tui: field RunViewState.Unseen int
+genki/tui: field RunViewState.Width int
+genki/tui: field RunViewState.Wrap bool
+genki/tui: method (*RunViewState) Copy(string, *protocol.StageNode, []*StageView, string, int64, int64, string, bool, bool, string, int, int, string, bool, int, []*InputPrompt, int, int, string, string, int64, int64, int64, int64, string, string, map[string]string, bool, bool, int64, *StageView, string, string) *RunViewState
+genki/tui: method (*RunViewState) Equals(any) bool
+genki/tui: method (*RunViewState) HashCode() int
+genki/tui: method (*RunViewState) String() string
+genki/tui: const SGR_RESET untyped string
+genki/tui: var SPINNER_FRAMES []string
+genki/tui: const STAGES_PANEL_MIN_WIDTH untyped int
+genki/tui: const STAGES_PANEL_WIDTH untyped int
+genki/tui: var STAGE_COLORS []color.Color
+genki/tui: func ScrollBy(*RunViewState, int) *RunViewState
+genki/tui: func ScrollTop(int, int, int, int) int
+genki/tui: func SearchKey(*RunViewState, string) *RunViewState
+genki/tui: func SelectedRow(string, int) string
+genki/tui: func SetTuiModelSelf(*TuiModelBase, TuiModel) // protected
+genki/tui: func ShellQuote(string) string
+genki/tui: func ShiftKey(string) *tea.KeyPressMsg
+genki/tui: func Spaces(int) string
+genki/tui: func SplitSizes(int, []int, int) []int
+genki/tui: func StageColor(*RunViewState, string) color.Color
+genki/tui: func StageDuration(*StageView, int64) string
+genki/tui: func StageForCell(*RunViewState, *GraphCell) *StageView
+genki/tui: func StageIcon(*StageView, int64) string
+genki/tui: func StageNameWidth(*RunViewState) int
+genki/tui: func StageNamed(*RunViewState, string) *StageView
+genki/tui: type StageView struct
+genki/tui: field StageView.DurationMs int64
+genki/tui: field StageView.Logs []*LogLine
+genki/tui: field StageView.Name string
+genki/tui: field StageView.StartedMs int64
+genki/tui: field StageView.Status Status
+genki/tui: field StageView.Total int
+genki/tui: method (*StageView) Copy(string, Status, int64, int64, int, []*LogLine) *StageView
+genki/tui: method (*StageView) Equals(any) bool
+genki/tui: method (*StageView) HashCode() int
+genki/tui: method (*StageView) String() string
+genki/tui: func StagesPanel(*RunViewState, int, int) []string
+genki/tui: type StateModel[S any] struct
+genki/tui: field StateModel.B *TuiAppBuilder[S]
+genki/tui: field StateModel.State S
+genki/tui: field StateModel.TuiModelBase TuiModelBase
+genki/tui: method (*StateModel) AltScreen() bool
+genki/tui: method (*StateModel) Banner() string
+genki/tui: method (*StateModel) GuardCmd(func() func() uv.Event) func() uv.Event
+genki/tui: method (*StateModel) GuardText(func() string) string
+genki/tui: method (*StateModel) Init() tea.Cmd
+genki/tui: method (*StateModel) Init_() func() uv.Event
+genki/tui: method (*StateModel[S]) OnKey(string) func() uv.Event
+genki/tui: method (*StateModel[S]) OnMessage(any) func() uv.Event
+genki/tui: method (*StateModel[S]) Render() string
+genki/tui: method (*StateModel) SetBanner(string)
+genki/tui: method (*StateModel[S]) Start() func() uv.Event
+genki/tui: method (*StateModel) Update(uv.Event) (tea.Model, tea.Cmd)
+genki/tui: method (*StateModel) Update_(uv.Event) (tea.Model, func() uv.Event)
+genki/tui: method (*StateModel) View() tea.View
+genki/tui: method (*StateModel) View_() *tea.View
+genki/tui: type Status int
+genki/tui: method (Status) String() string
+genki/tui: const StatusCancelled Status
+genki/tui: var StatusEntries []Status
+genki/tui: const StatusFailed Status
+genki/tui: func StatusIcon(Status) string
+genki/tui: func StatusLabel(Status) string
+genki/tui: const StatusPending Status
+genki/tui: const StatusRunning Status
+genki/tui: const StatusSkipped Status
+genki/tui: const StatusSucceeded Status
+genki/tui: func StatusValueOf(string) Status
+genki/tui: const StatusWaitingInput Status
+genki/tui: type StyleScope struct
+genki/tui: field StyleScope.S *lipgloss.Style
+genki/tui: method (*StyleScope) Bg(color.Color)
+genki/tui: method (*StyleScope) Bold()
+genki/tui: method (*StyleScope) Fg(color.Color)
+genki/tui: method (*StyleScope) Italic()
+genki/tui: func StyledIcon(string, Status) string
+genki/tui: func Table([]string, [][]string, int, int) string
+genki/tui: func TableLines([]string, [][]string, int, int, int, int) []string
+genki/tui: func TailAnchor(*StageView, int) int
+genki/tui: func Text(string, *lipgloss.Style) string
+genki/tui: type TextField struct
+genki/tui: field TextField.Mask bool
+genki/tui: field TextField.Value string
+genki/tui: method (*TextField) Copy(string, bool) *TextField
+genki/tui: method (*TextField) Equals(any) bool
+genki/tui: method (*TextField) HashCode() int
+genki/tui: method (*TextField) Paste(string) *TextField
+genki/tui: method (*TextField) Press(string) *TextField
+genki/tui: method (*TextField) Shown(bool) string
+genki/tui: method (*TextField) String() string
+genki/tui: var Theme *ThemeType
+genki/tui: type ThemeType struct
+genki/tui: field ThemeType.FAIL string
+genki/tui: field ThemeType.OK string
+genki/tui: field ThemeType.PENDING string
+genki/tui: method (*ThemeType) NoColor() bool
+genki/tui: func ThumbRows(int, int, int) (int, int)
+genki/tui: func ToStatus(string) Status
+genki/tui: func ToggleAll(*RunViewState) *RunViewState
+genki/tui: func ToggleFollow(*RunViewState) *RunViewState
+genki/tui: func TopBar(string, string, int) string
+genki/tui: func TuiApp[S any](S, func(*TuiAppBuilder[S])) TuiModel
+genki/tui: type TuiAppBuilder[S any] struct
+genki/tui: field TuiAppBuilder.KeyFn func(S, string) *rt.Pair[S, func() uv.Event]
+genki/tui: field TuiAppBuilder.MessageFn func(S, any) *rt.Pair[S, func() uv.Event]
+genki/tui: field TuiAppBuilder.RenderFn func(S) string
+genki/tui: field TuiAppBuilder.StartFn func(S) func() uv.Event
+genki/tui: field TuiAppBuilder.TypedFns *[]func(S, any) *rt.Pair[S, func() uv.Event]
+genki/tui: method (*TuiAppBuilder[S]) OnKey(func(S, string) *rt.Pair[S, func() uv.Event])
+genki/tui: method (*TuiAppBuilder[S]) OnMessage(func(S, any) *rt.Pair[S, func() uv.Event])
+genki/tui: method (*TuiAppBuilder[S]) Render(func(S) string)
+genki/tui: method (*TuiAppBuilder[S]) Start(func(S) func() uv.Event)
+genki/tui: func TuiAppBuilder_on[S any, T any](*TuiAppBuilder[S], func(S, T) *rt.Pair[S, func() uv.Event])
+genki/tui: type TuiModel closed interface
+genki/tui: imethod TuiModel.AltScreen() bool
+genki/tui: imethod TuiModel.Banner() string
+genki/tui: imethod TuiModel.GuardCmd(func() func() uv.Event) func() uv.Event
+genki/tui: imethod TuiModel.GuardText(func() string) string
+genki/tui: imethod TuiModel.Init() tea.Cmd
+genki/tui: imethod TuiModel.Init_() func() uv.Event
+genki/tui: imethod TuiModel.OnKey(string) func() uv.Event
+genki/tui: imethod TuiModel.OnMessage(any) func() uv.Event
+genki/tui: imethod TuiModel.Render() string
+genki/tui: imethod TuiModel.SetBanner(string)
+genki/tui: imethod TuiModel.Start() func() uv.Event
+genki/tui: imethod TuiModel.Update(tea.Msg) (tea.Model, tea.Cmd)
+genki/tui: imethod TuiModel.Update_(uv.Event) (tea.Model, func() uv.Event)
+genki/tui: imethod TuiModel.View() tea.View
+genki/tui: imethod TuiModel.View_() *tea.View
+genki/tui: type TuiModelBase struct
+genki/tui: method (*TuiModelBase) AltScreen() bool
+genki/tui: method (*TuiModelBase) Banner() string
+genki/tui: method (*TuiModelBase) GuardCmd(func() func() uv.Event) func() uv.Event
+genki/tui: method (*TuiModelBase) GuardText(func() string) string
+genki/tui: method (*TuiModelBase) Init() tea.Cmd
+genki/tui: method (*TuiModelBase) Init_() func() uv.Event
+genki/tui: method (*TuiModelBase) OnKey(string) func() uv.Event
+genki/tui: method (*TuiModelBase) OnMessage(any) func() uv.Event
+genki/tui: method (*TuiModelBase) SetBanner(string)
+genki/tui: method (*TuiModelBase) Start() func() uv.Event
+genki/tui: method (*TuiModelBase) Update(uv.Event) (tea.Model, tea.Cmd)
+genki/tui: method (*TuiModelBase) Update_(uv.Event) (tea.Model, func() uv.Event)
+genki/tui: method (*TuiModelBase) View() tea.View
+genki/tui: method (*TuiModelBase) View_() *tea.View
+genki/tui: func UnsendInputs(*RunViewState) *RunViewState
+genki/tui: func UpdateStage(*RunViewState, string, func(*StageView) *StageView) *RunViewState
+genki/tui: func VisibleLogs(*RunViewState, *StageView) []*LogLine
+genki/tui: func VisibleStart(*RunViewState, []*LogLine) int
+genki/tui: func Window([]string, int, int) []string
+genki/tui: func WithClock(*RunViewState, int64) *RunViewState
+genki/tui: func WithFocus(*RunViewState, string) *RunViewState
+genki/tui: func WithSize(*RunViewState, int, int) *RunViewState
+genki/tui: func WrapRunes(string, int) []string
+genki/tui: func WrapText(string, int, *lipgloss.Style) string
